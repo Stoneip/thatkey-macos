@@ -192,7 +192,8 @@ bump, so the cask in `Stoneip/homebrew-tap` is updated by hand. Until that chang
    `Install ThatKey.command` (source: `installer/dmg/`) that installs the hidden `.ThatKey.app`
    and clears the quarantine flag; Finder is scripted to style its window, so run it from a
    logged-in desktop session, not over SSH or CI.
-3. `gh release create v<version> build/ThatKey-<version>.dmg build/ThatKey-<version>.zip` with
+3. `cp build/ThatKey-<version>.dmg build/ThatKey.dmg`, then `gh release create v<version> build/ThatKey-<version>.dmg build/ThatKey.dmg build/ThatKey-<version>.zip` (the stable-named
+   `ThatKey.dmg` keeps `releases/latest/download/ThatKey.dmg` — linked from stoneip.info/apps — working) with
    notes that say the build is not notarized (right-click ▸ Open on first launch of the installer).
 4. Update `version` and `sha256` in `Casks/thatkey.rb` in `Stoneip/homebrew-tap`.
 
