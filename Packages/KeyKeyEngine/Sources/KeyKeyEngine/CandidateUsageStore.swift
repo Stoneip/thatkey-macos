@@ -48,7 +48,7 @@ public final class CandidateUsageStore: @unchecked Sendable {
 
     private let fileURL: URL
     private let lock = NSLock()
-    private let saveQueue = DispatchQueue(label: "YahooKeyKey2.CandidateUsageStore.save", qos: .background)
+    private let saveQueue = DispatchQueue(label: "ThatKey.CandidateUsageStore.save", qos: .background)
     private var counts: [CandidateListKey: [String: Int]]
     private var dirty = false           // a save is pending/coalescing
     private var saveScheduled = false   // a debounced save is already queued
@@ -277,7 +277,7 @@ public final class CandidateUsageStore: @unchecked Sendable {
             // overwrite the evidence. Log it (file name only — the full path carries the user's
             // home directory) and move the bad file aside so it survives, whether it is corrupt
             // or simply written by a newer version than this build understands.
-            NSLog("YahooKeyKey: \(url.lastPathComponent) unreadable; starting with empty candidate usage")
+            NSLog("ThatKey: \(url.lastPathComponent) unreadable; starting with empty candidate usage")
             quarantine(url)
             return [:]
         }
@@ -305,7 +305,7 @@ public final class CandidateUsageStore: @unchecked Sendable {
         do {
             try FileManager.default.moveItem(at: url, to: corrupt)
         } catch {
-            NSLog("YahooKeyKey: could not set aside the unreadable candidate usage store: \(error)")
+            NSLog("ThatKey: could not set aside the unreadable candidate usage store: \(error)")
         }
     }
 
@@ -331,7 +331,7 @@ public final class CandidateUsageStore: @unchecked Sendable {
                 attributes: [.posixPermissions: 0o700])
             try data.write(to: url, options: .atomic)
         } catch {
-            NSLog("YahooKeyKey: failed to persist candidate usage: \(error)")
+            NSLog("ThatKey: failed to persist candidate usage: \(error)")
         }
     }
 }

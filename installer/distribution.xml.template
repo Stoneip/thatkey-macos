@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  productbuild distribution definition for "Yahoo! KeyKey 2".
+  productbuild distribution definition for "ThatKey".
 
   Placeholders below are substituted by tools/package-installer.sh at build time:
     __VERSION__        CFBundleShortVersionString read from the built app
@@ -15,7 +15,7 @@
     * customize="never"  -> single straightforward flow, no component selection.
 -->
 <installer-gui-script minSpecVersion="1">
-    <title>Yahoo! KeyKey 2</title>
+    <title>ThatKey</title>
 
     <welcome file="welcome.txt" mime-type="text/plain"/>
     <conclusion file="conclusion.txt" mime-type="text/plain"/>
@@ -26,16 +26,16 @@
 
     <choices-outline>
         <line choice="default">
-            <line choice="com.dragonapp.yahoo-keykey.pkg"/>
+            <line choice="com.thatkey.thatkey.pkg"/>
         </line>
     </choices-outline>
 
     <choice id="default"/>
-    <choice id="com.dragonapp.yahoo-keykey.pkg" visible="false">
-        <pkg-ref id="com.dragonapp.yahoo-keykey.pkg"/>
+    <choice id="com.thatkey.thatkey.pkg" visible="false">
+        <pkg-ref id="com.thatkey.thatkey.pkg"/>
     </choice>
 
-    <pkg-ref id="com.dragonapp.yahoo-keykey.pkg"
+    <pkg-ref id="com.thatkey.thatkey.pkg"
              version="__VERSION__"
              onConclusion="RequireLogout">__COMPONENT_PKG__</pkg-ref>
 </installer-gui-script>

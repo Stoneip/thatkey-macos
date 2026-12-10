@@ -14,7 +14,7 @@ final class ConfigContentTests: XCTestCase {
         // The test bundle carries no DragonBuildChannel, so DragonAbout.isDebugBuild() is
         // false and no " Debug" suffix is appended. (It used to sniff the bundle id's ".debug"
         // suffix; the channel the build script stamps is the kit-owned signal since 3.3.0.)
-        XCTAssertEqual(AboutConfig.appName, "Yahoo! KeyKey 2")
+        XCTAssertEqual(AboutConfig.appName, "ThatKey")
     }
 
     @MainActor
@@ -25,9 +25,9 @@ final class ConfigContentTests: XCTestCase {
     @MainActor
     func testAboutContentStructure() {
         let content = AboutConfig.content
-        XCTAssertEqual(content.appName, "Yahoo! KeyKey 2")
+        XCTAssertEqual(content.appName, "ThatKey")
         // A real copyright, not the IME description that used to sit in this slot.
-        XCTAssertEqual(content.copyright, "© 2026 Teddy Chan")
+        XCTAssertEqual(content.copyright, "© 2026 ThatKey")
         XCTAssertEqual(content.license, "MIT")
         // Both optional link slots are filled, so all four canon rows render, in kit order. The
         // titles and symbols are the kit's; what this pins is that the app fills the right slots.
@@ -35,21 +35,28 @@ final class ConfigContentTests: XCTestCase {
                        ["globe", "lifepreserver", "heart", "doc.text"])
         // Details are derived from the URLs, so asserting them pins where each row actually goes.
         XCTAssertEqual(content.linkRows.map(\.detail), [
-            "dragonapp.com/yahoo-keykey-2",
-            "teddychan/yahoo-keykey-2",
+            "Stoneip/thatkey-macos",
+            "Stoneip/thatkey-macos",
             "ninjapanda/YahooKeyKey",
-            "dragonapp.com/yahoo-keykey-2/licenses",
+            "Stoneip/thatkey-macos",
         ])
         for row in content.linkRows {
             XCTAssertEqual(row.url.scheme, "https")
         }
     }
 
-    // The Website row must address this repo's canonical page. It pointed at
-    // www.dragonapp.com/keykey, a <meta refresh> stub whose canonical is /yahoo-keykey-2/.
+    // No studio site for this app: Website, Support and Licences all address the same
+    // GitHub repo, so the rows cannot disagree. The kit's websiteMatchesSupportRepo requires a
+    // dragonapp.com website and is false by design here — what this pins instead is that both
+    // rows name the repo they actually go to.
     @MainActor
-    func testAboutWebsiteMatchesSupportRepo() {
-        XCTAssertTrue(AboutConfig.content.websiteMatchesSupportRepo)
+    func testAboutWebsiteAndSupportPointAtTheSameRepo() {
+        let content = AboutConfig.content
+        XCTAssertFalse(content.websiteMatchesSupportRepo)
+        for url in [content.websiteURL, content.supportURL, content.licensesURL] {
+            XCTAssertEqual(AboutLinkDetail.owner(of: url), "Stoneip")
+            XCTAssertEqual(AboutLinkDetail.repository(of: url), "thatkey-macos")
+        }
     }
 
     // Created by → Based on → Built with → License, then the app's own data attributions last.
@@ -66,13 +73,15 @@ final class ConfigContentTests: XCTestCase {
                                     author: "ninjapanda · zonble",
                                     url: URL(string: "https://github.com/ninjapanda/YahooKeyKey")!))
         XCTAssertEqual(content.originalProjectURL, content.originalWork?.url)
-        XCTAssertEqual(content.creditRows.count, 7)
+        XCTAssertEqual(content.creditRows.count, 8)
         // Pinned as name → licence pairs, not values alone. The kit renders an Attribution as
         // label: name, value: licence, so checking one half would let a role label ("Cangjie
         // table") or a wrong licence back in — and these rows were role labels until 3.1.0.
         // Licences track docs/THIRD-PARTY-NOTICES.md; the Cangjie table has no SPDX id.
-        XCTAssertEqual(content.creditRows.suffix(3).map { [$0.label, $0.value] },
-                       [["McBopomofo", "MIT"],
+        // yahoo-keykey-2-macos is the direct Swift rebuild ThatKey forked from (CREDITS.md).
+        XCTAssertEqual(content.creditRows.suffix(4).map { [$0.label, $0.value] },
+                       [["yahoo-keykey-2-macos", "MIT"],
+                        ["McBopomofo", "MIT"],
                         ["ibus-table-chinese", "Freely redistributable without restriction"],
                         ["OpenCC", "Apache-2.0"]])
     }
@@ -245,7 +254,7 @@ final class ConfigContentTests: XCTestCase {
     // the localized wording.
     @MainActor
     func testDragonAppMenuReturnsTheThreeItemsTheInputMenuWiresUp() {
-        let appName = "Yahoo! KeyKey 2"
+        let appName = "ThatKey"
         let items = DragonAppMenu.items(
             DragonAppMenu.Config(
                 appName: appName,

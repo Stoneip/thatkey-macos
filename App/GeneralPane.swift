@@ -2,12 +2,10 @@ import SwiftUI
 import DragonKit
 import KeyKeyEngine
 
-// KeyKey's General settings pane: the 安裝 section first (it moves this copy to /Library/Input
-// Methods — see SystemInstall), then the real input toggles (輸出簡體字 / 全形標點 / 聯想字詞 and the
-// 聯想只顯示接續字 option), the candidate font size, the 倉頡版本 picker, the 顯示字根開頭相同的字
-// and 以空白鍵確認字根 toggles, and the shared language picker. Everything but the 安裝 section binds to `SettingsModel`,
-// which forwards to the live `Preferences` the engine reads — so changes apply on the next
-// composition, no restart.
+// ThatKey's General settings pane, grouped like That* product settings (one job per section):
+// Installation first, then Typing → Associated phrases → Candidates → Cangjie & Simplex →
+// Zhuyin → Language. Everything but Installation binds to `SettingsModel`, which forwards to
+// the live `Preferences` the engine reads — so changes apply on the next composition, no restart.
 struct GeneralPane: SettingsPane {
     let id = "general"
     let title = "keykey.pane.general"
@@ -31,11 +29,14 @@ private struct GeneralPaneView: View {
                 }
             }
 
-            DragonSection(LocalizedStringKey(L("keykey.general.input"))) {
+            DragonSection(LocalizedStringKey(L("keykey.general.typing"))) {
                 Toggle(L("keykey.general.outputSimplified"), isOn: $model.outputSimplified)
                 Toggle(L("keykey.general.fullWidthPunctuation"), isOn: $model.fullWidthPunctuation)
                 Toggle(L("keykey.general.shiftSpaceFullWidthSpace"), isOn: $model.shiftSpaceFullWidthSpace)
                     .dragonAnnotation(LocalizedStringKey(L("keykey.general.shiftSpaceFullWidthSpaceHint")))
+            }
+
+            DragonSection(LocalizedStringKey(L("keykey.general.phrases"))) {
                 Toggle(L("keykey.general.associatedPhrases"), isOn: $model.associatedPhrases)
                 Toggle(L("keykey.general.associationContinuationOnly"), isOn: $model.associationContinuationOnly)
                     .dragonAnnotation(LocalizedStringKey(L("keykey.general.associationContinuationOnlyHint")))
@@ -48,7 +49,7 @@ private struct GeneralPaneView: View {
                     .dragonAnnotation(LocalizedStringKey(L("keykey.general.codeHintHint")))
             }
 
-            DragonSection(LocalizedStringKey(L("keykey.general.appearance"))) {
+            DragonSection(LocalizedStringKey(L("keykey.general.candidates"))) {
                 Slider(
                     value: $model.candidateFontSize,
                     in: model.minFontSize...model.maxFontSize,
@@ -61,14 +62,27 @@ private struct GeneralPaneView: View {
                     Text("A").font(.system(size: 17))
                 }
                 .dragonAnnotation(LocalizedStringKey("\(Int(model.candidateFontSize)) pt"))
+                // Governs every input method — list them in the hint rather than implying
+                // only the Cangjie section below.
+                Toggle(L("keykey.general.adaptiveCandidateOrder"), isOn: $model.adaptiveCandidateOrder)
+                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.adaptiveCandidateOrderHint")))
             }
 
-            DragonSection(LocalizedStringKey(L("keykey.general.inputMethod"))) {
+            DragonSection(LocalizedStringKey(L("keykey.general.cangjieAndSimplex"))) {
                 Picker(L("keykey.general.cangjieVersion"), selection: $model.cangjieVersion) {
-                    Text(L("keykey.general.cangjieV5")).tag(CangjieVersion.v5)
                     Text(L("keykey.general.cangjieV3")).tag(CangjieVersion.v3)
+                    Text(L("keykey.general.cangjieV5")).tag(CangjieVersion.v5)
                 }
                 .dragonAnnotation(LocalizedStringKey(L("keykey.general.cangjieVersionHint")))
+                Toggle(L("keykey.general.completions"), isOn: $model.completions)
+                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.completionsHint")))
+                Toggle(L("keykey.general.strokeConfirmation"), isOn: $model.strokeConfirmation)
+                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.strokeConfirmationHint")))
+                Toggle(L("keykey.general.ambiguousCodeSpaceHold"), isOn: $model.ambiguousCodeSpaceHold)
+                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.ambiguousCodeSpaceHoldHint")))
+            }
+
+            DragonSection(LocalizedStringKey(L("keykey.general.zhuyinSection"))) {
                 Picker(L("keykey.general.zhuyinLayout"), selection: $model.zhuyinLayout) {
                     Text(L("keykey.general.zhuyinLayoutDachen")).tag(ZhuyinLayout.dachen)
                     Text(L("keykey.general.zhuyinLayoutEten")).tag(ZhuyinLayout.eten)
@@ -77,16 +91,6 @@ private struct GeneralPaneView: View {
                 .dragonAnnotation(LocalizedStringKey(L("keykey.general.zhuyinLayoutHint")))
                 Toggle(L("keykey.general.zhuyinSmart"), isOn: $model.zhuyinSmart)
                     .dragonAnnotation(LocalizedStringKey(L("keykey.general.zhuyinSmartHint")))
-                Toggle(L("keykey.general.completions"), isOn: $model.completions)
-                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.completionsHint")))
-                Toggle(L("keykey.general.strokeConfirmation"), isOn: $model.strokeConfirmation)
-                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.strokeConfirmationHint")))
-                Toggle(L("keykey.general.ambiguousCodeSpaceHold"), isOn: $model.ambiguousCodeSpaceHold)
-                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.ambiguousCodeSpaceHoldHint")))
-                // Governs every input method, not just the 倉頡版本 above it — hence the explicit
-                // 倉頡/速成/注音 list in the hint rather than a position that implies otherwise.
-                Toggle(L("keykey.general.adaptiveCandidateOrder"), isOn: $model.adaptiveCandidateOrder)
-                    .dragonAnnotation(LocalizedStringKey(L("keykey.general.adaptiveCandidateOrderHint")))
             }
 
             DragonSection(LocalizedStringKey(L("keykey.general.language"))) {

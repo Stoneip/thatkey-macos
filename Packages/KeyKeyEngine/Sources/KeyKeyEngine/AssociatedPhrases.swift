@@ -20,9 +20,19 @@ public struct AssociatedPhrases {
     /// lines (e.g. to also build `LanguageModel.characterScores` from the same lines) should
     /// use this to avoid re-splitting the same multi-MB text.
     public init(lines: [Substring]) {
+        self.init(lines: lines, hkPhrases: [])
+    }
+
+    /// Builds from LM lines plus HK phrases (plain phrases, no readings).
+    /// HK phrases join their first-character buckets at `hkScore`, flowing through the same
+    /// sort/dedupe/cap as LM entries — so on ties the earlier-loaded LM order still wins.
+    public init(lines: [Substring], hkPhrases: [String],
+                hkScore: Double = HKAssociatedPhrases.defaultScore) {
+        var all = lines
+        all.append(contentsOf: hkPhrases.lazy.map { Substring("hk \($0) \(hkScore)") })
         var scored: [Character: [(phrase: String, score: Double)]] = [:]
         scored.reserveCapacity(6_000)
-        for rawLine in lines {
+        for rawLine in all {
             let line = rawLine.trimmingCharacters(in: .whitespaces)
             if line.isEmpty || line.hasPrefix("#") { continue }
             let parts = line.split(separator: " ")

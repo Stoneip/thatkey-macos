@@ -17,7 +17,7 @@ final class SharedResources {
     // which is what sweeps up BOTH learning files, so the directory must be named in one place
     // (AppMenuController.uninstallConfig reads it here).
     static let supportDirectory = CandidateUsageStore.supportDirectory(
-        named: DragonAbout.isDebugBuild() ? "YahooKeyKey2 Debug" : "YahooKeyKey2"
+        named: DragonAbout.isDebugBuild() ? "ThatKey Debug" : "ThatKey"
     )
 
     // Single-character LM ranking (higher = more common), used so Cangjie/Simplex
@@ -98,12 +98,13 @@ final class SharedResources {
             // LM: nothing at runtime needs the whole model, and streaming avoids the transient
             // ~55–80 MB table (lower launch peak memory + faster startup).
             characterRank = LanguageModel.characterScores(fromLines: lines)
-            associatedPhrases = AssociatedPhrases(lines: lines)
+            associatedPhrases = AssociatedPhrases(lines: lines,
+                                                  hkPhrases: HKAssociatedPhrases.phrases)
         } else {
-            NSLog("YahooKeyKey: data.txt missing; running with empty character ranking")
+            NSLog("ThatKey: data.txt missing; running with empty character ranking")
             characterRank = [:]
-            NSLog("YahooKeyKey: data.txt missing; running with empty associated phrases")
-            associatedPhrases = AssociatedPhrases(text: "")
+            NSLog("ThatKey: data.txt missing; running with empty associated phrases")
+            associatedPhrases = AssociatedPhrases(lines: [], hkPhrases: HKAssociatedPhrases.phrases)
         }
 
         // Placeholder empties satisfy Swift's two-phase init; the real table for the
@@ -120,7 +121,7 @@ final class SharedResources {
            let loaded = try? HanConvertTable(contentsOf: url) {
             hanConvertTable = loaded
         } else {
-            NSLog("YahooKeyKey: opencc-TSCharacters.txt missing; Simplified output disabled (pass-through)")
+            NSLog("ThatKey: opencc-TSCharacters.txt missing; Simplified output disabled (pass-through)")
             hanConvertTable = HanConvertTable(text: "")
         }
         hanConvertFilter = HanConvertFilter(direction: .traditionalToSimplified, table: hanConvertTable)
@@ -139,7 +140,7 @@ final class SharedResources {
            let loaded = try? PinyinSyllableTable(contentsOf: url) {
             pinyinSyllableTable = loaded
         } else {
-            NSLog("YahooKeyKey: pinyin-zhuyin.txt missing; Pinyin input unavailable")
+            NSLog("ThatKey: pinyin-zhuyin.txt missing; Pinyin input unavailable")
             pinyinSyllableTable = PinyinSyllableTable(text: "")
         }
         // Pinyin LM index: built lazily on first acquire (i.e. when a controller enters Pinyin),
@@ -149,7 +150,7 @@ final class SharedResources {
                let text = try? String(contentsOf: url, encoding: .utf8) {
                 return TonelessLanguageModelIndex(text: text)
             }
-            NSLog("YahooKeyKey: data.txt missing; Pinyin index empty")
+            NSLog("ThatKey: data.txt missing; Pinyin index empty")
             return TonelessLanguageModelIndex(text: "")
         }
 
@@ -158,7 +159,7 @@ final class SharedResources {
                let text = try? String(contentsOf: url, encoding: .utf8) {
                 return TonelessLanguageModelIndex(text: text, keepTones: true)
             }
-            NSLog("YahooKeyKey: data.txt missing; 智慧注音 index empty")
+            NSLog("ThatKey: data.txt missing; 智慧注音 index empty")
             return TonelessLanguageModelIndex(text: "", keepTones: true)
         }
 
@@ -206,7 +207,7 @@ final class SharedResources {
                let loaded = try? SimplexTable(quickCodeContentsOf: url) {
                 return loaded
             }
-            NSLog("YahooKeyKey: simplex-yahoo.txt missing; deriving Simplex from Cangjie")
+            NSLog("ThatKey: simplex-yahoo.txt missing; deriving Simplex from Cangjie")
             return SimplexTable(cangjie: cangjieTable)
         }
     }
@@ -258,7 +259,7 @@ final class SharedResources {
            let loaded = try? ZhuyinTable(contentsOf: url) {
             built = loaded
         } else {
-            NSLog("YahooKeyKey: zhuyin-yahoo.txt missing; 注音 input unavailable")
+            NSLog("ThatKey: zhuyin-yahoo.txt missing; 注音 input unavailable")
             built = ZhuyinTable(text: "")
         }
         cachedZhuyinTable = built
@@ -282,7 +283,7 @@ final class SharedResources {
            let loaded = try? CangjieTable(contentsOf: url) {
             return loaded
         }
-        NSLog("YahooKeyKey: \(resource).txt missing; running with empty Cangjie table")
+        NSLog("ThatKey: \(resource).txt missing; running with empty Cangjie table")
         return CangjieTable(text: "")
     }
 

@@ -1,10 +1,15 @@
-/* App-specific strings for Yahoo! KeyKey 2. DragonKit's own UI strings live in its own
+/* App-specific strings for ThatKey. DragonKit's own UI strings live in its own
    bundle (8 languages) and are not duplicated here. */
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "일반";
 
 /* General pane */
+"keykey.general.typing" = "입력";
+"keykey.general.phrases" = "연관 구문";
+"keykey.general.candidates" = "후보";
+"keykey.general.cangjieAndSimplex" = "창힐과 속성";
+"keykey.general.zhuyinSection" = "주음";
 "keykey.general.input" = "입력";
 "keykey.general.outputSimplified" = "간체자로 출력";
 "keykey.general.fullWidthPunctuation" = "전각 문장 부호";
@@ -12,7 +17,7 @@
 "keykey.general.shiftSpaceFullWidthSpaceHint" = "倉頡, 速成, 注音과 拼音에 적용됩니다. Shift + 스페이스를 누르면 일반 스페이스 대신 한자 한 글자 너비의 전각 공백(　)을 입력합니다. 조합 중인 글자는 먼저 확정됩니다.";
 "keykey.general.associatedPhrases" = "연상 입력(聯想)";
 "keykey.general.associationContinuationOnly" = "연상 후보에 이어지는 글자만 표시";
-"keykey.general.associationContinuationOnlyHint" = "「關係」 대신 「係／心／於」를 표시합니다(원래 Yahoo! KeyKey와 같음). 실제로 입력되는 글자는 바뀌지 않습니다.";
+"keykey.general.associationContinuationOnlyHint" = "「關係」 대신 「係／心／於」를 표시합니다(원래 KeyKey와 같음). 실제로 입력되는 글자는 바뀌지 않습니다.";
 "keykey.general.associationTrigger" = "연상 후보 선택 키";
 "keykey.general.associationTriggerNumber" = "숫자 키";
 "keykey.general.associationTriggerShift" = "Shift + 숫자";
@@ -24,15 +29,15 @@
 "keykey.general.inputMethod" = "입력 방식";
 "keykey.general.cangjieVersion" = "창힐 버전";
 "keykey.general.cangjieV5" = "5세대 창힐";
-"keykey.general.cangjieV3" = "3세대 창힐(Yahoo! KeyKey 호환)";
-"keykey.general.cangjieVersionHint" = "「3세대 창힐」은 원래 Yahoo! KeyKey의 코드표와 후보 순서를 사용합니다(창힐과 속성 모두에 적용). 즉시 적용됩니다.";
+"keykey.general.cangjieV3" = "3세대 창힐(KeyKey 호환)";
+"keykey.general.cangjieVersionHint" = "「3세대 창힐」은 원래 KeyKey의 코드표와 후보 순서를 사용합니다(창힐과 속성 모두에 적용). 즉시 적용됩니다.";
 "keykey.general.zhuyinLayout" = "주음 키보드";
 "keykey.general.zhuyinLayoutDachen" = "표준(大千)";
 "keykey.general.zhuyinLayoutEten" = "이톈(倚天)";
 "keykey.general.zhuyinLayoutHsu" = "쉬(許氏)";
 "keykey.general.zhuyinSmart" = "주음 스마트 선택(문장 단위)";
 "keykey.general.zhuyinSmartHint" = "주음을 문장 단위로 입력하면 언어 모델이 글자를 골라 줍니다. 성조 키(1성은 스페이스)로 각 음절을 마칩니다. 왼쪽과 오른쪽 화살표로 커서를 이동하고, 위쪽과 아래쪽 화살표로 후보를 강조한 다음 스페이스로 선택합니다. 강조된 후보가 없으면 스페이스나 Return으로 문장을 확정합니다. 끄면 한 글자씩 입력합니다.";
-"keykey.general.zhuyinLayoutHint" = "주음(ㄅ半) 기호의 키 배열이며 즉시 적용됩니다. 「표준(大千)」은 대만 키보드에 인쇄된 배열이자 원래 Yahoo! KeyKey의 기본값입니다. 스페이스가 1성이고, 후보가 표시되면 1–9로 선택합니다. 주음에서는 숫자 키로 주음을 입력하므로, 연상 어구는 위 설정과 관계없이 항상 Shift + 숫자로 선택합니다.";
+"keykey.general.zhuyinLayoutHint" = "주음(ㄅ半) 기호의 키 배열이며 즉시 적용됩니다. 「표준(大千)」은 대만 키보드에 인쇄된 배열이자 원래 KeyKey의 기본값입니다. 스페이스가 1성이고, 후보가 표시되면 1–9로 선택합니다. 주음에서는 숫자 키로 주음을 입력하므로, 연상 어구는 위 설정과 관계없이 항상 Shift + 숫자로 선택합니다.";
 "keykey.general.completions" = "입력한 코드로 시작하는 글자도 표시";
 "keykey.general.completionsHint" = "창힐과 속성에서 竹를 입력하면 我(竹手戈)도 후보에 나타납니다. 竹*를 입력한 것과 같습니다. 코드가 입력한 것과 정확히 같은 글자는 계속 맨 앞에 있으므로 스페이스로 그대로 입력됩니다. 나머지 글자는 화살표 키나 Page Down으로 넘겨 보세요.";
 "keykey.general.strokeConfirmation" = "스페이스로 코드 확정";
@@ -40,34 +45,34 @@
 "keykey.general.ambiguousCodeSpaceHold" = "중복 코드에서는 스페이스로 바로 입력하지 않음(Microsoft 창힐 방식)";
 "keykey.general.ambiguousCodeSpaceHoldHint" = "일반 창힐에서 코드에 해당하는 글자가 둘 이상이면, 첫 번째 스페이스는 첫 후보를 입력하지 않고 후보 창만 열어 둡니다. 이어서 1~9로 고르거나, 스페이스를 다시 누르면 평소처럼 동작합니다. 첫 후보를 입력하고, 후보가 여러 페이지이면 페이지를 넘깁니다. 다음 자근을 입력하면 화면의 첫 후보가 입력되고 다음 글자가 시작됩니다.";
 "keykey.general.adaptiveCandidateOrder" = "선택한 글자에 맞춰 후보 순서 조정";
-"keykey.general.adaptiveCandidateOrderHint" = "倉頡, 速成, 注音과 연상 어구에 적용됩니다. 후보 목록마다 따로 학습합니다. 같은 목록 안에서는 확정한 횟수가 많은 후보가 먼저 오고, 횟수가 같은 후보는 원래 순서를 유지합니다. 와일드카드가 있는 倉頡 코드는 완전한 코드와 별도로 학습하며, 聯想字詞에 대해 학습한 내용은 倉頡, 速成, 注音이 함께 사용합니다. 拼音의 후보 순서는 종전과 똑같이 유지됩니다. 끄면 원래 순서로 돌아갑니다(五代와 拼音은 내장 순위, 三代와 注音은 본래의 Yahoo! KeyKey 순서). 집계도 모두 멈추지만 이미 학습한 내용은 지워지지 않습니다.";
+"keykey.general.adaptiveCandidateOrderHint" = "倉頡, 速成, 注音과 연상 어구에 적용됩니다. 후보 목록마다 따로 학습합니다. 같은 목록 안에서는 확정한 횟수가 많은 후보가 먼저 오고, 횟수가 같은 후보는 원래 순서를 유지합니다. 와일드카드가 있는 倉頡 코드는 완전한 코드와 별도로 학습하며, 聯想字詞에 대해 학습한 내용은 倉頡, 速成, 注音이 함께 사용합니다. 拼音의 후보 순서는 종전과 똑같이 유지됩니다. 끄면 원래 순서로 돌아갑니다(五代와 拼音은 내장 순위, 三代와 注音은 본래의 KeyKey 순서). 집계도 모두 멈추지만 이미 학습한 내용은 지워지지 않습니다.";
 "keykey.general.language" = "언어";
 
 /* General pane ▸ Installation (2.16.0): moving to /Library/Input Methods */
 "keykey.general.installation" = "설치";
 "keykey.general.installForAllUsers" = "모든 사용자용으로 설치…";
-"keykey.general.installForAllUsersHint" = "1Password 같은 다른 앱이 「보안 입력」을 켜면 macOS는 한 사용자용으로 설치된 입력기를 흐리게 표시합니다. 모든 사용자용으로 설치하면 Yahoo! KeyKey 2가 /Library/Input Methods로 옮겨져 계속 사용할 수 있습니다. 관리자 암호가 필요하며, 이후 업데이트할 때마다 암호를 묻습니다.";
+"keykey.general.installForAllUsersHint" = "1Password 같은 다른 앱이 「보안 입력」을 켜면 macOS는 한 사용자용으로 설치된 입력기를 흐리게 표시합니다. 모든 사용자용으로 설치하면 ThatKey가 /Library/Input Methods로 옮겨져 계속 사용할 수 있습니다. 관리자 암호가 필요하며, 이후 업데이트할 때마다 암호를 묻습니다.";
 "keykey.general.installedForAllUsers" = "모든 사용자용으로 설치됨";
-"keykey.general.installedForAllUsersHint" = "/Library/Input Methods에 있으므로 다른 앱이 보안 입력을 켜도 Yahoo! KeyKey 2를 계속 사용할 수 있습니다. 업데이트할 때 관리자 암호를 묻습니다.";
+"keykey.general.installedForAllUsersHint" = "/Library/Input Methods에 있으므로 다른 앱이 보안 입력을 켜도 ThatKey를 계속 사용할 수 있습니다. 업데이트할 때 관리자 암호를 묻습니다.";
 "keykey.general.installedWithHomebrew" = "Homebrew로 설치됨";
-"keykey.general.installedWithHomebrewHint" = "모든 사용자용으로 설치해 다른 앱이 보안 입력을 켜도 Yahoo! KeyKey 2를 사용할 수 있게 하려면 터미널에서 `brew reinstall --cask yahoo-keykey-2`를 실행하십시오.";
+"keykey.general.installedWithHomebrewHint" = "모든 사용자용으로 설치해 다른 앱이 보안 입력을 켜도 ThatKey를 사용할 수 있게 하려면 터미널에서 `brew reinstall --cask thatkey`를 실행하십시오.";
 "keykey.general.installConfirmTitle" = "모든 사용자용으로 설치하겠습니까?";
-"keykey.general.installConfirmMessage" = "Yahoo! KeyKey 2가 관리자 암호를 요청하고 /Library/Input Methods로 옮겨진 다음 다시 시작됩니다. 설정과 학습한 내용은 그대로 유지됩니다.";
+"keykey.general.installConfirmMessage" = "ThatKey가 관리자 암호를 요청하고 /Library/Input Methods로 옮겨진 다음 다시 시작됩니다. 설정과 학습한 내용은 그대로 유지됩니다.";
 "keykey.general.installConfirm" = "설치";
-"keykey.general.installPrompt" = "Yahoo! KeyKey 2가 모든 사용자용으로 설치하려고 합니다.";
+"keykey.general.installPrompt" = "ThatKey가 모든 사용자용으로 설치하려고 합니다.";
 "keykey.general.installFailedTitle" = "모든 사용자용으로 설치할 수 없음";
 "keykey.general.installFailedMessage" = "아무것도 변경되지 않았습니다. %@";
 "keykey.general.installOldCopyTitle" = "모든 사용자용으로 설치됨";
 "keykey.general.installOldCopyMessage" = "%@에 있는 이전 사본을 제거할 수 없습니다. 직접 휴지통으로 옮긴 다음 로그아웃했다가 다시 로그인하십시오.";
-"keykey.general.installSignatureUnreadable" = "Yahoo! KeyKey 2가 자신의 서명을 확인할 수 없습니다. 최신 릴리스로 다시 설치한 다음 다시 시도하십시오.";
+"keykey.general.installSignatureUnreadable" = "ThatKey가 자신의 서명을 확인할 수 없습니다. 최신 릴리스로 다시 설치한 다음 다시 시도하십시오.";
 
 /* What's New pane */
 "app.whatsNew.summary" = "Yahoo 速成 후보에 물음표 상자가 표시되는 문제를 수정했습니다.";
 "app.whatsNew.changed1" = "三代倉頡을 선택하면 速成 후보에서 물음표 상자로 표시되던 지원하지 않는 문자를 제외합니다.";
 
 /* Uninstall pane checklist */
-"keykey.uninstall.item.inputSources" = "입력 소스에서 Yahoo! KeyKey 2의 입력 방식 사용 중지";
+"keykey.uninstall.item.inputSources" = "입력 소스에서 ThatKey의 입력 방식 사용 중지";
 "keykey.uninstall.item.learningAndSettings" = "사용자 학습 데이터와 환경설정 삭제";
-"keykey.uninstall.item.trash" = "Yahoo! KeyKey 2를 휴지통으로 이동";
+"keykey.uninstall.item.trash" = "ThatKey를 휴지통으로 이동";
 
 "keykey.backup.restoreConfirmation" = "현재 설정을 이 백업으로 바꾸시겠습니까? 복원한 설정은 즉시 적용됩니다.";

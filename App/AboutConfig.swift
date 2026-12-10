@@ -7,12 +7,12 @@ import DragonKit
 // upstream project credited without a link is a compile error here rather than something found
 // by putting five screenshots side by side.
 // A local debug build is re-id'd to <release-id>.debug and stamped DragonBuildChannel = Debug
-// by tools/build-debug.sh, so a test build still shows a distinct "Yahoo! KeyKey 2 Debug" name.
+// by tools/build-debug.sh, so a test build still shows a distinct "ThatKey Debug" name.
 enum AboutConfig {
     // The channel the build script stamped, not the bundle id's ".debug" suffix this used to
     // sniff. Two derivations of one fact drift; the kit owns this one as of DragonKit 3.3.0.
     private static let isDebugBuild = DragonAbout.isDebugBuild()
-    static let appName = "Yahoo! KeyKey 2" + (isDebugBuild ? " Debug" : "")
+    static let appName = "ThatKey" + (isDebugBuild ? " Debug" : "")
 
     // No " Debug" appended here any more: DragonAbout.versionString() renders the channel
     // itself from DragonBuildChannel — "v2.11.1 Debug (183) · 2026-Aug-09 17:31:39 UTC".
@@ -39,17 +39,15 @@ enum AboutConfig {
             // back points at the wrong rule entirely. The lineage is carried by
             // originalWork below, and the New BSD notice for the Yahoo-derived Cangjie tables
             // lives on the licences page.
-            copyright: DragonAbout.copyright(years: "2026", holder: "Teddy Chan"),
-            // The canonical marketing page is repo-named; /keykey/ is a <meta refresh> stub whose
-            // rel=canonical points here. The kit checks this path against supportURL's repo name.
-            websiteURL: URL(string: "https://www.dragonapp.com/yahoo-keykey-2/")!,
-            supportURL: URL(string: "https://github.com/teddychan/yahoo-keykey-2/issues")!,
+            copyright: DragonAbout.copyright(years: "2026", holder: "ThatKey"),
+            // The repo is the website: no marketing site for this app. The kit checks the
+            // support repo against this path, so both stay the same repo.
+            websiteURL: URL(string: "https://github.com/Stoneip/thatkey-macos")!,
+            supportURL: URL(string: "https://github.com/Stoneip/thatkey-macos/issues")!,
             // Third-party notices, chiefly OpenCC's Apache-2.0 licence and NOTICE, which that
-            // licence requires ship with the app. Trailing slash: it is the path Pages serves, so
-            // the row does not point at a redirect. Required as of DragonKit 4.0.0; it moved ahead
-            // of `license:` with the signature, and the two are not interchangeable — this is the
-            // third-party notices page, `license:` is this app's own licence.
-            licensesURL: URL(string: "https://www.dragonapp.com/yahoo-keykey-2/licenses/")!,
+            // licence requires ship with the app. Concept page for now (repo/…/licenses),
+            // until the notices move somewhere browsable.
+            licensesURL: URL(string: "https://github.com/Stoneip/thatkey-macos/licenses")!,
             license: "MIT",
             // One value, both rows: the upstream repository used to be a separate
             // `originalProjectURL:` argument beside this credit, and DragonKit 4.0.0 folded it in
@@ -76,6 +74,8 @@ enum AboutConfig {
             // id. It is specifically NOT GPL-3.0, which covers the surrounding ibus-table-chinese
             // repository packaging and not the one table this app bundles.
             attributions: [
+                // Direct Swift macOS rebuild ThatKey forked from; CREDITS.md also links the repo.
+                Attribution(name: "yahoo-keykey-2-macos", license: "MIT"),
                 Attribution(name: "McBopomofo", license: "MIT"),
                 Attribution(name: "ibus-table-chinese", license: "Freely redistributable without restriction"),
                 Attribution(name: "OpenCC", license: "Apache-2.0"),

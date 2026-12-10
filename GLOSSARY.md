@@ -1,4 +1,4 @@
-# Yahoo! KeyKey 2
+# ThatKey
 
 A Traditional Chinese input method for macOS: the typist types radicals or a reading, and picks
 the intended character from a candidate list.

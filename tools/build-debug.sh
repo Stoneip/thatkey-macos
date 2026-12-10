@@ -1,10 +1,10 @@
 #!/bin/bash
-# Build the LOCAL DEBUG input method, build/Yahoo KeyKey 2 Debug.app, with SwiftPM.
+# Build the LOCAL DEBUG input method, build/ThatKey Debug.app, with SwiftPM.
 #
-#   cd <the top of a yahoo-keykey-2-macos checkout or worktree> && tools/build-debug.sh
+#   cd <the top of a thatkey-macos checkout or worktree> && tools/build-debug.sh
 #
-# A SEPARATE input method named "Yahoo! KeyKey 2 Debug" with bundle id
-# com.dragonapp.inputmethod.yahoo-keykey.debug, so a local test build never collides with or shadows
+# A SEPARATE input method named "ThatKey Debug" with bundle id
+# com.thatkey.inputmethod.thatkey.debug, so a local test build never collides with or shadows
 # the installed RELEASE IME. (Two bundles sharing the release id register as duplicates in Launch
 # Services and hide the real input source from the Input Sources picker.) It only builds:
 # tools/run-debug.sh installs and launches it, and a bot installs it by hand.
@@ -23,19 +23,19 @@
 set -euo pipefail
 
 if [[ ! -f Package.swift || ! -f App/InputController.swift || ! -f tools/build-app.sh ]]; then
-  echo "error: run this from the top of a yahoo-keykey-2-macos checkout or worktree" >&2
+  echo "error: run this from the top of a thatkey-macos checkout or worktree" >&2
   exit 1
 fi
 
-RELEASE_BUNDLE_ID="com.dragonapp.inputmethod.yahoo-keykey"
+RELEASE_BUNDLE_ID="com.thatkey.inputmethod.thatkey"
 DEBUG_BUNDLE_ID="${RELEASE_BUNDLE_ID}.debug"
 # The bundle FILENAME, not the name a user sees — that comes from the plist, renamed below. No "!"
-# on purpose, like the release's YahooKeyKey2.app (#126): tools/run-debug.sh and the verify skill
+# on purpose, like the release's ThatKey.app (#126): tools/run-debug.sh and the verify skill
 # install, kill and relaunch by this exact path, and renaming it would strand the old bundle in
 # ~/Library/Input Methods beside the new one, two copies claiming the one .debug id.
-APP_BUNDLE_NAME="Yahoo KeyKey 2 Debug"
+APP_BUNDLE_NAME="ThatKey Debug"
 APP="build/${APP_BUNDLE_NAME}.app"
-EXECUTABLE_NAME="YahooKeyKey2"
+EXECUTABLE_NAME="ThatKey"
 # `swift build -c debug` keeps this link to its bin path on both SwiftPM build systems
 # (.build/arm64-apple-macosx/debug on the old one, .build/out/Products/Debug on the new).
 BIN=".build/debug"
@@ -98,7 +98,7 @@ fi
 echo "==> Building with SwiftPM (debug)"
 # Debug configuration: -Onone, so the debugger is usable and assert/precondition survive into the
 # build being tested. The release build is -O.
-swift build -c debug --product YahooKeyKey2
+swift build -c debug --product ThatKey
 
 echo "==> Assembling $APP"
 rm -rf "$APP"
@@ -132,7 +132,12 @@ echo "==> Copying resources"
 # The same files, from the same places, as tools/build-app.sh.
 for f in Resources/data.txt Resources/cangjie.txt Resources/cangjie-yahoo.txt Resources/simplex-yahoo.txt \
   Resources/pinyin-zhuyin.txt Resources/zhuyin-yahoo.txt Packages/KeyKeyEngine/Resources/opencc-TSCharacters.txt \
-  App/AppIcon.icns App/YahooKeyKey.tiff App/YahooKeyKey@2x.tiff; do
+  App/AppIcon.icns \
+  App/ThatKey.tiff App/ThatKey@2x.tiff \
+  App/ThatKey-Cangjie.tiff App/ThatKey-Cangjie@2x.tiff \
+  App/ThatKey-Pinyin.tiff App/ThatKey-Pinyin@2x.tiff \
+  App/ThatKey-Simplex.tiff App/ThatKey-Simplex@2x.tiff \
+  App/ThatKey-Zhuyin.tiff App/ThatKey-Zhuyin@2x.tiff; do
   if [ ! -f "$f" ]; then
     echo "ERROR: $f missing" >&2
     exit 1
@@ -202,7 +207,7 @@ plutil -replace SUEnableAutomaticChecks -bool false "$PLIST"
 # fine: this runs again on a rebuild into an existing bundle, where the key is already gone.
 /usr/libexec/PlistBuddy -c "Delete :SUFeedURL" "$PLIST" 2>/dev/null || true
 # Re-key the localized input-mode display names (倉頡 / 速成) to the .debug mode ids, and
-# re-label the localized app name so the picker/menu show "Yahoo! KeyKey 2 Debug" (the
+# re-label the localized app name so the picker/menu show "ThatKey Debug" (the
 # localized CFBundleDisplayName here would otherwise override the Info.plist value above).
 # Keyed on the CFBundleName / CFBundleDisplayName lines for the same reason as the plist.
 for lproj in "$APP/Contents/Resources"/*.lproj; do
@@ -264,7 +269,7 @@ for item in "$SPARKLE_FW"/Versions/B/XPCServices/*.xpc "$SPARKLE_FW/Versions/B/A
   fi
 done
 codesign --force -s "$SIGN_SHA1" "$SPARKLE_FW" || { rm -rf "$APP"; exit 1; }
-# No --entitlements, not even the empty App/YahooKeyKey2.entitlements the release build signs with
+# No --entitlements, not even the empty App/ThatKey.entitlements the release build signs with
 # (the Debug IME needs none). What the Mac Studio showed with the blob (#576): at launch taskgated
 # logged "Disallowing ... no eligible provisioning profiles found", imklaunchagent later refused the
 # bundle's InputMethodConnectionName, and the IME registered but composed nothing. Ice 2 Debug, on the

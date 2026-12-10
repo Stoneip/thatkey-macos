@@ -1,6 +1,6 @@
-Yahoo! KeyKey 2 — Traditional Chinese Input Method
+ThatKey — Traditional Chinese Input Method
 
-This installer adds Yahoo! KeyKey 2 to your Mac. It is a Traditional
+This installer adds ThatKey to your Mac. It is a Traditional
 Chinese input method offering three input modes:
 
     • Cangjie (倉頡)
@@ -8,7 +8,7 @@ Chinese input method offering three input modes:
     • Pinyin (拼音)
 
 It installs into your personal Input Methods folder
-(~/Library/Input Methods/YahooKeyKey2.app), so NO administrator
+(~/Library/Input Methods/ThatKey.app), so NO administrator
 password is required — only your own user account is affected.
 
 After installation you will need to LOG OUT and log back in so macOS

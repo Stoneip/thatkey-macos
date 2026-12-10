@@ -5,15 +5,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Yahoo! KeyKey 2</string>
+	<string>ThatKey</string>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.dragonapp.inputmethod.yahoo-keykey</string>
+	<string>com.thatkey.inputmethod.thatkey</string>
 	<key>CFBundleName</key>
-	<string>Yahoo! KeyKey 2</string>
+	<string>ThatKey</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -23,15 +23,15 @@
 	<key>ComponentInputModeDict</key>
 	<dict>
 		<key>tsInputMethodIconFileKey</key>
-		<string>YahooKeyKey.tiff</string>
+		<string>ThatKey.tiff</string>
 		<key>tsInputModeListKey</key>
 		<dict>
-			<key>com.dragonapp.inputmethod.yahoo-keykey.Cangjie</key>
+			<key>com.thatkey.inputmethod.thatkey.Cangjie</key>
 			<dict>
 				<key>TISIntendedLanguage</key>
 				<string>zh-Hant</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Cangjie.tiff</string>
 				<key>tsInputModeCharacterRepertoireKey</key>
 				<array>
 					<string>Hant</string>
@@ -39,18 +39,18 @@
 				<key>tsInputModeIsVisibleKey</key>
 				<true/>
 				<key>tsInputModeMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Cangjie.tiff</string>
 				<key>tsInputModePaletteIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Cangjie.tiff</string>
 				<key>tsInputModeScriptKey</key>
 				<string>smTradChinese</string>
 			</dict>
-			<key>com.dragonapp.inputmethod.yahoo-keykey.Pinyin</key>
+			<key>com.thatkey.inputmethod.thatkey.Pinyin</key>
 			<dict>
 				<key>TISIntendedLanguage</key>
 				<string>zh-Hant</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Pinyin.tiff</string>
 				<key>tsInputModeCharacterRepertoireKey</key>
 				<array>
 					<string>Hant</string>
@@ -58,18 +58,18 @@
 				<key>tsInputModeIsVisibleKey</key>
 				<true/>
 				<key>tsInputModeMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Pinyin.tiff</string>
 				<key>tsInputModePaletteIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Pinyin.tiff</string>
 				<key>tsInputModeScriptKey</key>
 				<string>smTradChinese</string>
 			</dict>
-			<key>com.dragonapp.inputmethod.yahoo-keykey.Simplex</key>
+			<key>com.thatkey.inputmethod.thatkey.Simplex</key>
 			<dict>
 				<key>TISIntendedLanguage</key>
 				<string>zh-Hant</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Simplex.tiff</string>
 				<key>tsInputModeCharacterRepertoireKey</key>
 				<array>
 					<string>Hant</string>
@@ -77,18 +77,18 @@
 				<key>tsInputModeIsVisibleKey</key>
 				<true/>
 				<key>tsInputModeMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Simplex.tiff</string>
 				<key>tsInputModePaletteIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Simplex.tiff</string>
 				<key>tsInputModeScriptKey</key>
 				<string>smTradChinese</string>
 			</dict>
-			<key>com.dragonapp.inputmethod.yahoo-keykey.Zhuyin</key>
+			<key>com.thatkey.inputmethod.thatkey.Zhuyin</key>
 			<dict>
 				<key>TISIntendedLanguage</key>
 				<string>zh-Hant</string>
 				<key>tsInputModeAlternateMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Zhuyin.tiff</string>
 				<key>tsInputModeCharacterRepertoireKey</key>
 				<array>
 					<string>Hant</string>
@@ -96,23 +96,23 @@
 				<key>tsInputModeIsVisibleKey</key>
 				<true/>
 				<key>tsInputModeMenuIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Zhuyin.tiff</string>
 				<key>tsInputModePaletteIconFileKey</key>
-				<string>YahooKeyKey.tiff</string>
+				<string>ThatKey-Zhuyin.tiff</string>
 				<key>tsInputModeScriptKey</key>
 				<string>smTradChinese</string>
 			</dict>
 		</dict>
 		<key>tsVisibleInputModeOrderedArrayKey</key>
 		<array>
-			<string>com.dragonapp.inputmethod.yahoo-keykey.Cangjie</string>
-			<string>com.dragonapp.inputmethod.yahoo-keykey.Simplex</string>
-			<string>com.dragonapp.inputmethod.yahoo-keykey.Zhuyin</string>
-			<string>com.dragonapp.inputmethod.yahoo-keykey.Pinyin</string>
+			<string>com.thatkey.inputmethod.thatkey.Cangjie</string>
+			<string>com.thatkey.inputmethod.thatkey.Simplex</string>
+			<string>com.thatkey.inputmethod.thatkey.Zhuyin</string>
+			<string>com.thatkey.inputmethod.thatkey.Pinyin</string>
 		</array>
 	</dict>
 	<key>InputMethodConnectionName</key>
-	<string>com.dragonapp.inputmethod.yahoo-keykey_Connection</string>
+	<string>com.thatkey.inputmethod.thatkey_Connection</string>
 	<key>InputMethodServerControllerClass</key>
 	<string>InputController</string>
 	<key>InputMethodServerDelegateClass</key>
@@ -122,19 +122,19 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Teddy Chan</string>
+	<string>© 2026 ThatKey</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/teddychan/yahoo-keykey-2-macos/main/docs/yahoo-keykey-2/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/thatkey/thatkey-macos/main/docs/thatkey/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>p+F/ivF5bAYcmuNuCMNHcRv123A6LHFpCBagFm7Adu8=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 	<key>TISInputSourceID</key>
-	<string>com.dragonapp.inputmethod.yahoo-keykey</string>
+	<string>com.thatkey.inputmethod.thatkey</string>
 	<key>TISIntendedLanguage</key>
 	<string>zh-Hant</string>
 	<key>tsInputMethodCharacterRepertoireKey</key>

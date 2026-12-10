@@ -1,19 +1,19 @@
 <div align="center">
-  <img src="App/AppIcon.png" width="160" height="160" alt="Yahoo! KeyKey 2 app icon">
-  <h1>Yahoo! KeyKey 2</h1>
+  <img src="App/AppIcon.png" width="160" height="160" alt="ThatKey app icon">
+  <h1>ThatKey</h1>
   <p><strong>Four Traditional-Chinese input methods for macOS: Cangjie (倉頡), Simplex (速成), Zhuyin (注音) &amp; Pinyin (拼音)</strong></p>
 </div>
 
-**Yahoo! KeyKey 2** is an independent, open-source rebuild — in Swift — of the classic
+**ThatKey** is an independent, open-source rebuild — in Swift — of the classic
 **Yahoo! KeyKey (Yahoo!奇摩輸入法)** Traditional-Chinese input method that many Mac users
 loved. It brings that typing experience back to modern macOS with four input methods — **倉頡**
 (Cangjie), **速成** (Simplex), **注音** (Zhuyin, ㄅ半) and **拼音** (Pinyin) — native, fast, and
 free.
 
-[![Download](https://img.shields.io/badge/download-latest-brightgreen?style=flat-square)](https://github.com/teddychan/yahoo-keykey-2-macos/releases/latest)
+[![Download](https://img.shields.io/badge/download-latest-brightgreen?style=flat-square)](https://github.com/Stoneip/thatkey-macos/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-macOS-blue?style=flat-square)
 ![Requirements](https://img.shields.io/badge/requirements-macOS%2026%2B-fa4e49?style=flat-square)
-[![Website](https://img.shields.io/badge/Website-dragonapp.com-015FBA?style=flat-square)](https://www.dragonapp.com/yahoo-keykey-2/)
+[![GitHub](https://img.shields.io/badge/GitHub-ThatKey-015FBA?style=flat-square)](https://github.com/Stoneip/thatkey-macos)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 ## Contents
@@ -43,27 +43,30 @@ free.
 
 ### Homebrew
 
+> [!NOTE]
+> The Homebrew tap does not exist yet — this is a TODO placeholder, not a working cask.
+
 ```sh
-brew install --cask teddychan/tap/yahoo-keykey-2
+brew install --cask thatkey/tap/thatkey
 ```
 
-The cask lives in [teddychan/homebrew-tap](https://github.com/teddychan/homebrew-tap) and is
-updated automatically on every release. It installs for all users, in `/Library/Input Methods`, so
-Homebrew asks for your password — that is what keeps Yahoo! KeyKey 2 working when another app turns
+<!-- TODO: create thatkey/homebrew-tap and wire the release workflow's cask bump to it. -->
+Once the tap is live, the cask installs for all users, in `/Library/Input Methods`, so
+Homebrew asks for your password — that is what keeps ThatKey working when another app turns
 on secure input (see [known issue #2](known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on)).
 
 ### Manual
 
 1. Download the `.zip` from the
-   [latest release](https://github.com/teddychan/yahoo-keykey-2-macos/releases/latest) and unzip it.
+   [latest release](https://github.com/Stoneip/thatkey-macos/releases/latest) and unzip it.
    There is no installer, so no admin password is needed to get started.
-2. Move `YahooKeyKey2.app` into `~/Library/Input Methods/` — create the folder if it is not
+2. Move `ThatKey.app` into `~/Library/Input Methods/` — create the folder if it is not
    there.
 3. **Log out and back in.**
 4. Add the input source: **System Settings ▸ Keyboard**, then **Edit…** beside **Input Sources**
    (the `+` is inside that sheet, not on the settings page), **+ ▸ Chinese, Traditional** →
    **倉頡**, **速成**, **注音** and/or **拼音**.
-5. Press **⌃Space** to switch to Yahoo! KeyKey 2 and start typing. Space or `1–9` picks a
+5. Press **⌃Space** to switch to ThatKey and start typing. Space or `1–9` picks a
    candidate; the arrow keys page through them.
 6. **Recommended:** open **設定… ▸ 一般** and choose **為所有使用者安裝…** (*Install for All
    Users…*). After asking for an administrator password it moves itself to
@@ -71,13 +74,13 @@ on secure input (see [known issue #2](known_issues.md#2-倉頡-is-greyed-out-and
    secure input — see [known issue #2](known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on).
 
 Not showing up? See
-[known issues](known_issues.md#1-yahoo-keykey-2-does-not-show-up-after-installing).
+[known issues](known_issues.md#1-thatkey-does-not-show-up-after-installing).
 
 ### Update
 
 - **In-app:** open the input menu from the menu bar and choose **檢查更新…**
-- **Homebrew:** `brew upgrade --cask yahoo-keykey-2`. A copy Homebrew installed before 2.16.0
-  stays in `~/Library/Input Methods` until you run `brew reinstall --cask yahoo-keykey-2` once,
+- **Homebrew:** `brew upgrade --cask thatkey`. A copy Homebrew installed before 2.16.0
+  stays in `~/Library/Input Methods` until you run `brew reinstall --cask thatkey` once,
   which moves it to `/Library/Input Methods`.
 - **Manual:** download the newest `.zip` and replace the app in `~/Library/Input Methods`.
   Installed for all users? Update with **檢查更新…** instead — copying the zip's app into
@@ -89,11 +92,11 @@ update asks for an administrator password.
 ### Uninstall
 
 1. **Remove the input source first:** **System Settings ▸ Keyboard ▸ Input Sources**, select
-   Yahoo! KeyKey 2 and remove it. The app's own Uninstall pane cannot do this part for you.
-2. **Then remove the app** — Homebrew: `brew uninstall --cask teddychan/tap/yahoo-keykey-2`.
+   ThatKey and remove it. The app's own Uninstall pane cannot do this part for you.
+2. **Then remove the app** — Homebrew: `brew uninstall --cask thatkey/tap/thatkey`.
    Otherwise, for a copy in `~/Library/Input Methods`, open **設定… ▸ 解除安裝** or drag
-   `~/Library/Input Methods/YahooKeyKey2.app` to the Trash. Installed for all users, drag
-   `/Library/Input Methods/YahooKeyKey2.app` to the Trash in Finder, which asks for an
+   `~/Library/Input Methods/ThatKey.app` to the Trash. Installed for all users, drag
+   `/Library/Input Methods/ThatKey.app` to the Trash in Finder, which asks for an
    administrator password. **解除安裝** cannot remove such a copy: it stops before removing
    anything and tells you the same.
 3. **Log out and back in.**
@@ -102,10 +105,10 @@ The **解除安裝** pane also clears your settings, learning data and cache. If
 by hand — which is the only way for a copy installed for all users — and want those gone too:
 
 ```sh
-rm -rf ~/Library/Application\ Support/YahooKeyKey2
-rm -f  ~/Library/Preferences/com.dragonapp.inputmethod.yahoo-keykey.plist
-rm -rf ~/Library/Caches/com.dragonapp.inputmethod.yahoo-keykey
-rm -rf ~/Library/HTTPStorages/com.dragonapp.inputmethod.yahoo-keykey
+rm -rf ~/Library/Application\ Support/ThatKey
+rm -f  ~/Library/Preferences/com.thatkey.inputmethod.thatkey.plist
+rm -rf ~/Library/Caches/com.thatkey.inputmethod.thatkey
+rm -rf ~/Library/HTTPStorages/com.thatkey.inputmethod.thatkey
 ```
 
 ## Features
@@ -141,13 +144,13 @@ rm -rf ~/Library/HTTPStorages/com.dragonapp.inputmethod.yahoo-keykey
 - **Free and open source** — MIT licensed, signed and notarized, with in-app updates.
 
 > [!NOTE]
-> Yahoo! KeyKey 2 is not affiliated with, or endorsed by, Yahoo. It is an independent project
+> ThatKey is not affiliated with, or endorsed by, Yahoo. It is an independent project
 > that exists to honor the original work and keep a KeyKey-style experience alive on modern
 > macOS.
 
 ## Input methods
 
-Yahoo! KeyKey 2 installs **four input methods**. Each one is a separate entry under **Input
+ThatKey installs **four input methods**. Each one is a separate entry under **Input
 Sources** (Chinese, Traditional), so add only the ones you use and switch between them with
 **⌃Space**.
 
@@ -167,10 +170,10 @@ immediately.
 
 | Mode | Based on | Candidate order | Example codes |
 |---|---|---|---|
-| **五代倉頡** (default) | ibus `cangjie5` | corpus frequency | 面 `一田尸中`, 鬼 `竹山戈` |
-| **三代倉頡** (Yahoo! KeyKey compatible) | original Yahoo! KeyKey tables | Yahoo's original order | 面 `一田卜中`, 鬼 `竹戈` |
+| **三代倉頡** (ThatKey default, Yahoo! KeyKey compatible) | original Yahoo! KeyKey tables | Yahoo's original order | 面 `一田卜中`, 鬼 `竹戈` |
+| **五代倉頡** | ibus `cangjie5` | corpus frequency | 面 `一田尸中`, 鬼 `竹山戈` |
 
-**五代** is the default, so existing users are unaffected until they opt in. Both orders are
+**三代** is the default, for Hong Kong users coming from Yahoo! KeyKey. Both orders are
 fixed, and in 倉頡/速成 each is the tie-breaker rather than a score the learning layer adjusts:
 with **依選字習慣調整候選字順序** on, every candidate list is ordered by how often you have
 committed each candidate *in that list*, and the table order decides between candidates you have
@@ -245,7 +248,7 @@ Common problems, and what each one turns out to be, are collected in
 
 | Problem | |
 |---|---|
-| It does not show up after installing | [#1](known_issues.md#1-yahoo-keykey-2-does-not-show-up-after-installing) |
+| It does not show up after installing | [#1](known_issues.md#1-thatkey-does-not-show-up-after-installing) |
 | 倉頡 is greyed out and will not turn on | [#2](known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on) |
 | A character's code is not what you expect | [#3](known_issues.md#3-a-characters-code-is-not-what-i-expect) |
 | Space pages instead of accepting your code | [#4](known_issues.md#4-space-pages-instead-of-accepting-my-code) |
@@ -255,7 +258,7 @@ Common problems, and what each one turns out to be, are collected in
 
 That file also lists what has **[already been fixed](known_issues.md#8-already-fixed-in-earlier-versions)**,
 so check your version before reporting a bug. Anything else —
-[open an issue](https://github.com/teddychan/yahoo-keykey-2-macos/issues).
+[open an issue](https://github.com/Stoneip/thatkey-macos/issues).
 
 ## Building from source
 
@@ -263,15 +266,15 @@ There is no Xcode project: the app is assembled by shell scripts around `swiftc`
 suites are SwiftPM packages. Requires the **Xcode 26 toolchain** on Apple Silicon.
 
 ```sh
-git clone https://github.com/teddychan/yahoo-keykey-2-macos.git
-cd yahoo-keykey-2
+git clone https://github.com/Stoneip/thatkey-macos.git
+cd thatkey-macos
 ./tools/build-lm.sh    # build the language model into Resources/data.txt (first time only)
-./tools/build-app.sh   # assemble + ad-hoc sign build/YahooKeyKey2.app
+./tools/build-app.sh   # assemble + ad-hoc sign build/ThatKey.app
 ```
 
 For hands-on testing, `./tools/run-debug.sh` builds (with SwiftPM, via `./tools/build-debug.sh`
 and the root `Package.swift`) and installs a separate
-**Yahoo! KeyKey 2 Debug** input method with its own bundle id, so it never collides with an
+**ThatKey Debug** input method with its own bundle id, so it never collides with an
 installed release copy. It reports the **target version** — the release being developed toward —
 so a fix for 2.13.0 builds as `v2.13.1 Debug` and no modified code ever wears a released number.
 See [Versioning convention](docs/RELEASE.md#versioning-convention). Signed release builds come
@@ -287,7 +290,7 @@ segmentation, and 繁 → 簡 conversion. **KeyKeyApp** covers preferences, key-
 input-engine conformance across all four modes. CI runs both
 on every push and pull request to `main`.
 
-[![Tests](https://github.com/teddychan/yahoo-keykey-2-macos/actions/workflows/tests.yml/badge.svg)](https://github.com/teddychan/yahoo-keykey-2-macos/actions/workflows/tests.yml)
+[![Tests](https://github.com/Stoneip/thatkey-macos/actions/workflows/tests.yml/badge.svg)](https://github.com/Stoneip/thatkey-macos/actions/workflows/tests.yml)
 
 ```bash
 swift test --package-path Packages/KeyKeyEngine
@@ -308,19 +311,20 @@ dependency.
 ## Contributing
 
 Bug reports and pull requests are welcome on the
-[issue tracker](https://github.com/teddychan/yahoo-keykey-2-macos/issues). Before opening a pull
+[issue tracker](https://github.com/Stoneip/thatkey-macos/issues). Before opening a pull
 request, run both test suites (see [Building from source](#building-from-source)) and add a
 plain-language entry to [CHANGELOG.md](CHANGELOG.md) describing the user-visible change.
 Release mechanics are documented in [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Credits
 
-Yahoo! KeyKey 2 is built in tribute to the original **Yahoo! KeyKey (Yahoo!奇摩輸入法)**.
+ThatKey is built on [teddychan/yahoo-keykey-2-macos](https://github.com/teddychan/yahoo-keykey-2-macos),
+in tribute to the original **Yahoo! KeyKey (Yahoo!奇摩輸入法)**.
 See [CREDITS.md](CREDITS.md) for the original projects, data sources, and engine
 attributions, and [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md) for full
 third-party license details.
 
 ## License
 
-Yahoo! KeyKey 2 is released under the [MIT License](LICENSE). Bundled third-party data keeps
+ThatKey is released under the [MIT License](LICENSE). Bundled third-party data keeps
 its own permissive license — see [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md).

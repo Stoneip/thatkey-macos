@@ -1,38 +1,43 @@
-/* App-specific strings for Yahoo! KeyKey 2. DragonKit's own UI strings live in its own
+/* App-specific strings for ThatKey. DragonKit's own UI strings live in its own
    bundle (8 languages) and are not duplicated here. */
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "General";
 
 /* General pane */
-"keykey.general.input" = "Input";
+"keykey.general.typing" = "Typing";
+"keykey.general.phrases" = "Associated phrases";
+"keykey.general.candidates" = "Candidates";
+"keykey.general.cangjieAndSimplex" = "Cangjie & Simplex";
+"keykey.general.zhuyinSection" = "Zhuyin";
+"keykey.general.input" = "Typing";
 "keykey.general.outputSimplified" = "Output Simplified Chinese";
 "keykey.general.fullWidthPunctuation" = "Full-width punctuation";
 "keykey.general.shiftSpaceFullWidthSpace" = "Shift + Space types a full-width space";
 "keykey.general.shiftSpaceFullWidthSpaceHint" = "Applies to 倉頡, 速成, 注音 and 拼音: Shift + Space types a full-width space (　), the width of one Chinese character, instead of acting like Space. Anything you are composing is committed first.";
 "keykey.general.associatedPhrases" = "Associated phrases (聯想)";
 "keykey.general.associationContinuationOnly" = "Show only the continuation in associated phrases";
-"keykey.general.associationContinuationOnlyHint" = "Show 係／心／於 instead of 關係, like the original Yahoo! KeyKey. What you commit is unchanged.";
+"keykey.general.associationContinuationOnlyHint" = "Show 係／心／於 instead of 關係, like the original KeyKey. What you commit is unchanged.";
 "keykey.general.associationTrigger" = "Associated-phrase selection key";
 "keykey.general.associationTriggerNumber" = "Number key";
 "keykey.general.associationTriggerShift" = "Shift + Number";
 "keykey.general.associationTriggerHint" = "With “Shift + Number”, a plain number key types the digit instead of picking an associated phrase — handy for typing numbers right after a character (e.g. 這周有7天).";
 "keykey.general.codeHint" = "Show Cangjie code hint";
 "keykey.general.codeHintHint" = "Show each character's Cangjie code beside the candidate (e.g. 倉 → 人口竹口) to help you learn and verify its decomposition.";
-"keykey.general.appearance" = "Appearance";
+"keykey.general.appearance" = "Candidates";
 "keykey.general.candidateFontSize" = "Candidate text size";
-"keykey.general.inputMethod" = "Input Method";
+"keykey.general.inputMethod" = "Cangjie & Simplex";
 "keykey.general.cangjieVersion" = "Cangjie version";
 "keykey.general.cangjieV5" = "5th-generation Cangjie";
-"keykey.general.cangjieV3" = "3rd-generation Cangjie (Yahoo! KeyKey compatible)";
-"keykey.general.cangjieVersionHint" = "3rd-generation Cangjie uses the original Yahoo! KeyKey code table and candidate order (applied to both Cangjie and Simplex), effective immediately.";
+"keykey.general.cangjieV3" = "3rd-generation Cangjie (classic KeyKey compatible)";
+"keykey.general.cangjieVersionHint" = "3rd-generation Cangjie uses the classic KeyKey code table and candidate order (applied to both Cangjie and Simplex), effective immediately.";
 "keykey.general.zhuyinLayout" = "Zhuyin keyboard";
 "keykey.general.zhuyinLayoutDachen" = "Standard (大千)";
 "keykey.general.zhuyinLayoutEten" = "倚天 (ETen)";
 "keykey.general.zhuyinLayoutHsu" = "許氏 (Hsu)";
 "keykey.general.zhuyinSmart" = "Smart selection for 注音 (whole sentences)";
 "keykey.general.zhuyinSmartHint" = "Type a sentence of 注音 and let the language model pick the characters. End each syllable with a tone key, or Space for the first tone. Left and Right move the cursor. Up and Down highlight a candidate; Space accepts it. With no candidate highlighted, Space or Return commits the sentence. When off, 注音 types one character at a time.";
-"keykey.general.zhuyinLayoutHint" = "Where the 注音 symbols sit on the keyboard, effective immediately. Standard (大千) is the layout printed on Taiwanese keyboards and the one the original Yahoo! KeyKey shipped. Space is the first tone; 1–9 pick a candidate once the window is up. In 注音, associated phrases are always picked with Shift + a number — whatever the setting above says — because the number keys type 注音 there.";
+"keykey.general.zhuyinLayoutHint" = "Where the 注音 symbols sit on the keyboard, effective immediately. Standard (大千) is the layout printed on Taiwanese keyboards and the classic KeyKey default. Space is the first tone; 1–9 pick a candidate once the window is up. In 注音, associated phrases are always picked with Shift + a number — whatever the setting above says — because the number keys type 注音 there.";
 "keykey.general.completions" = "Show characters that start with the typed radicals";
 "keykey.general.completionsHint" = "In 倉頡 and 速成, typing 竹 also lists 我 (竹手戈), as if you had typed 竹*. Characters whose code is exactly what you typed stay first, so Space still types them. Use the arrow keys or Page Down to reach the rest.";
 "keykey.general.strokeConfirmation" = "Press Space to confirm the code";
@@ -40,34 +45,34 @@
 "keykey.general.ambiguousCodeSpaceHold" = "When a code matches several characters, Space waits (Microsoft 倉頡 style)";
 "keykey.general.ambiguousCodeSpaceHoldHint" = "In plain 倉頡, when a code matches more than one character, the first Space doesn’t type the first candidate; it only keeps the candidate window open. Then press 1–9 to pick, or Space again, which works as usual: it types the first candidate, or turns the page when the matches fill more than one page. Typing the next radical types the first candidate on screen and starts the next character.";
 "keykey.general.adaptiveCandidateOrder" = "Adapt candidate order based on your selections";
-"keykey.general.adaptiveCandidateOrderHint" = "Applies to 倉頡, 速成, 注音 and associated phrases. Every candidate list is learned on its own: within a list, the candidates you have committed more often come first, and candidates you have committed equally often keep their built-in order. A 倉頡 code with a wildcard is learned separately from a complete code, and what is learned about 聯想字詞 is shared by 倉頡, 速成 and 注音. 拼音 keeps ranking candidates exactly as it did before. Turn it off for the built-in order — 五代 and 拼音 use their built-in rankings, 三代 and 注音 the original Yahoo! KeyKey order — which also pauses counting everywhere, without erasing what you have already learned.";
+"keykey.general.adaptiveCandidateOrderHint" = "Applies to 倉頡, 速成, 注音 and associated phrases. Every candidate list is learned on its own: within a list, the candidates you have committed more often come first, and candidates you have committed equally often keep their built-in order. A 倉頡 code with a wildcard is learned separately from a complete code, and what is learned about 聯想字詞 is shared by 倉頡, 速成 and 注音. 拼音 keeps ranking candidates exactly as it did before. Turn it off for the built-in order — 五代 and 拼音 use their built-in rankings, 三代 and 注音 the classic KeyKey order — which also pauses counting everywhere, without erasing what you have already learned.";
 "keykey.general.language" = "Language";
 
 /* General pane ▸ Installation (2.16.0): moving to /Library/Input Methods */
 "keykey.general.installation" = "Installation";
 "keykey.general.installForAllUsers" = "Install for All Users…";
-"keykey.general.installForAllUsersHint" = "Keeps Yahoo! KeyKey 2 working when another app, such as 1Password, turns on secure input — macOS then greys out input methods installed for just one user. Moves it to /Library/Input Methods and asks for an administrator password; every later update asks for one too.";
+"keykey.general.installForAllUsersHint" = "Keeps ThatKey working when another app, such as 1Password, turns on secure input — macOS then greys out input methods installed for just one user. Moves it to /Library/Input Methods and asks for an administrator password; every later update asks for one too.";
 "keykey.general.installedForAllUsers" = "Installed for all users";
-"keykey.general.installedForAllUsersHint" = "In /Library/Input Methods, so Yahoo! KeyKey 2 keeps working when another app turns on secure input. Updates ask for an administrator password.";
+"keykey.general.installedForAllUsersHint" = "In /Library/Input Methods, so ThatKey keeps working when another app turns on secure input. Updates ask for an administrator password.";
 "keykey.general.installedWithHomebrew" = "Installed with Homebrew";
-"keykey.general.installedWithHomebrewHint" = "To install for all users, so Yahoo! KeyKey 2 keeps working when another app turns on secure input, run `brew reinstall --cask yahoo-keykey-2` in Terminal.";
+"keykey.general.installedWithHomebrewHint" = "To install for all users, so ThatKey keeps working when another app turns on secure input, run `brew reinstall --cask thatkey` in Terminal.";
 "keykey.general.installConfirmTitle" = "Install for all users?";
-"keykey.general.installConfirmMessage" = "Yahoo! KeyKey 2 will ask for an administrator password, move itself to /Library/Input Methods and restart. Your settings and everything it has learned are kept.";
+"keykey.general.installConfirmMessage" = "ThatKey will ask for an administrator password, move itself to /Library/Input Methods and restart. Your settings and everything it has learned are kept.";
 "keykey.general.installConfirm" = "Install";
-"keykey.general.installPrompt" = "Yahoo! KeyKey 2 wants to install itself for all users.";
+"keykey.general.installPrompt" = "ThatKey wants to install itself for all users.";
 "keykey.general.installFailedTitle" = "Could not install for all users";
 "keykey.general.installFailedMessage" = "Nothing was changed. %@";
 "keykey.general.installOldCopyTitle" = "Installed for all users";
 "keykey.general.installOldCopyMessage" = "The old copy at %@ could not be removed. Move it to the Trash yourself, then log out and back in.";
-"keykey.general.installSignatureUnreadable" = "Yahoo! KeyKey 2 could not confirm its own signature. Reinstall it from the latest release and try again.";
+"keykey.general.installSignatureUnreadable" = "ThatKey could not confirm its own signature. Reinstall it from the latest release and try again.";
 
 /* What's New pane */
 "app.whatsNew.summary" = "Fixed missing characters in Yahoo 速成 candidates.";
 "app.whatsNew.changed1" = "With 三代倉頡 selected, 速成 no longer lists unsupported characters that appear as boxed question marks.";
 
 /* Uninstall pane checklist */
-"keykey.uninstall.item.inputSources" = "Disable Yahoo! KeyKey 2's input methods from Input Sources";
+"keykey.uninstall.item.inputSources" = "Disable ThatKey's input methods from Input Sources";
 "keykey.uninstall.item.learningAndSettings" = "Delete user-learning data and preferences";
-"keykey.uninstall.item.trash" = "Move Yahoo! KeyKey 2 to the Trash";
+"keykey.uninstall.item.trash" = "Move ThatKey to the Trash";
 
 "keykey.backup.restoreConfirmation" = "Replace your current settings with this backup? The restored settings apply immediately.";

@@ -436,9 +436,9 @@ final class CandidateUsageStoreTests: XCTestCase {
     // resolving where it always did. Both names are spelled out because neither is a default:
     // the parameter is required so no build can reach the release directory by omitting one.
     func testNamedSupportDirectoryIsDistinctFromTheReleaseDefault() {
-        let release = CandidateUsageStore.supportDirectory(named: "YahooKeyKey2")
-        let debug = CandidateUsageStore.supportDirectory(named: "YahooKeyKey2 Debug")
-        XCTAssertEqual(release.lastPathComponent, "YahooKeyKey2")
+        let release = CandidateUsageStore.supportDirectory(named: "ThatKey")
+        let debug = CandidateUsageStore.supportDirectory(named: "ThatKey Debug")
+        XCTAssertEqual(release.lastPathComponent, "ThatKey")
         XCTAssertNotEqual(release, debug)
         XCTAssertEqual(release.deletingLastPathComponent(), debug.deletingLastPathComponent())
         XCTAssertEqual(CandidateUsageStore.defaultFileURL(directory: debug),
@@ -448,7 +448,7 @@ final class CandidateUsageStoreTests: XCTestCase {
     // The Uninstall pane removes SharedResources.supportDirectory, one directory. Both learning
     // files must therefore sit directly inside it, or uninstalling would leave one behind.
     func testBothLearningFilesLiveInTheDirectoryUninstallRemoves() {
-        let dir = CandidateUsageStore.supportDirectory(named: "YahooKeyKey2")
+        let dir = CandidateUsageStore.supportDirectory(named: "ThatKey")
         let new = CandidateUsageStore.defaultFileURL(directory: dir)
         let legacy = CandidateUsageStore.legacyFileURL(directory: dir)
         XCTAssertEqual(new.lastPathComponent, "candidate-usage.json")

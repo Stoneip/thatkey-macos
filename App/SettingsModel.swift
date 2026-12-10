@@ -17,7 +17,7 @@ import DragonKit
 final class SettingsModel {
     // The domain KeyKey has always persisted into: the IME process's standard defaults, whose
     // name is the app's bundle id. Backup snapshots this whole domain.
-    static var suiteName: String { Bundle.main.bundleIdentifier ?? "com.dragonapp.inputmethod.yahoo-keykey" }
+    static var suiteName: String { Bundle.main.bundleIdentifier ?? "com.thatkey.inputmethod.thatkey" }
 
     private var preferencesRevision: UInt = 0
 

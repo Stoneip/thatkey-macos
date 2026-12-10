@@ -1,10 +1,15 @@
-/* App-specific strings for Yahoo! KeyKey 2. DragonKit's own UI strings live in its own
+/* App-specific strings for ThatKey. DragonKit's own UI strings live in its own
    bundle (8 languages) and are not duplicated here. */
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "通用";
 
 /* General pane */
+"keykey.general.typing" = "打字";
+"keykey.general.phrases" = "联想词";
+"keykey.general.candidates" = "候选字";
+"keykey.general.cangjieAndSimplex" = "仓颉与速成";
+"keykey.general.zhuyinSection" = "注音";
 "keykey.general.input" = "输入";
 "keykey.general.outputSimplified" = "输出简体字";
 "keykey.general.fullWidthPunctuation" = "全角标点";
@@ -12,7 +17,7 @@
 "keykey.general.shiftSpaceFullWidthSpaceHint" = "适用于仓颉、速成、注音与拼音：按 Shift + 空格键会输入一个全角空格（　），宽度与一个汉字相同，而不是当作普通的空格键。正在组字时，会先确认当前的字。";
 "keykey.general.associatedPhrases" = "联想词（聯想）";
 "keykey.general.associationContinuationOnly" = "联想只显示后续字";
-"keykey.general.associationContinuationOnlyHint" = "显示「系／心／于」而非「关系」，与原版 Yahoo! KeyKey 一致。实际输入的字不变。";
+"keykey.general.associationContinuationOnlyHint" = "显示「系／心／于」而非「关系」，与原版 KeyKey 一致。实际输入的字不变。";
 "keykey.general.associationTrigger" = "联想选字键";
 "keykey.general.associationTriggerNumber" = "数字键";
 "keykey.general.associationTriggerShift" = "Shift + 数字";
@@ -24,15 +29,15 @@
 "keykey.general.inputMethod" = "输入方式";
 "keykey.general.cangjieVersion" = "仓颉版本";
 "keykey.general.cangjieV5" = "五代仓颉";
-"keykey.general.cangjieV3" = "三代仓颉（兼容 Yahoo! KeyKey）";
-"keykey.general.cangjieVersionHint" = "「三代仓颉」使用 Yahoo! KeyKey 原版的拆码与候选字顺序（同时应用于仓颉与速成），立即生效。";
+"keykey.general.cangjieV3" = "三代仓颉（兼容 KeyKey）";
+"keykey.general.cangjieVersionHint" = "「三代仓颉」使用 KeyKey 原版的拆码与候选字顺序（同时应用于仓颉与速成），立即生效。";
 "keykey.general.zhuyinLayout" = "注音键盘";
 "keykey.general.zhuyinLayoutDachen" = "标准（大千）";
 "keykey.general.zhuyinLayoutEten" = "倚天";
 "keykey.general.zhuyinLayoutHsu" = "许氏";
 "keykey.general.zhuyinSmart" = "注音智能选字（整句）";
 "keykey.general.zhuyinSmartHint" = "整句输入注音，由语言模型挑选用字。声调键（一声按空格）结束一个音节。左右方向键移动光标，上下方向键选中候选字，空格确认所选候选。没有选中候选字时，空格或 Return 送出整句。关闭后，注音一次只打一个字。";
-"keykey.general.zhuyinLayoutHint" = "注音（ㄅ半）符号在键盘上的位置，立即生效。「标准（大千）」就是台湾键盘上印的那一套，也是原版 Yahoo! KeyKey 的默认设置。空格键是一声；候选字出现后按 1–9 选字。在注音中，联想字词固定以 Shift + 数字选取（不受「联想选字键」影响），因为数字键要用来打注音。";
+"keykey.general.zhuyinLayoutHint" = "注音（ㄅ半）符号在键盘上的位置，立即生效。「标准（大千）」就是台湾键盘上印的那一套，也是原版 KeyKey 的默认设置。空格键是一声；候选字出现后按 1–9 选字。在注音中，联想字词固定以 Shift + 数字选取（不受「联想选字键」影响），因为数字键要用来打注音。";
 "keykey.general.completions" = "显示字根开头相同的字";
 "keykey.general.completionsHint" = "在仓颉和速成中，输入“竹”也会列出“我”（竹手戈），就像输入“竹*”一样。字根完全相同的字仍排在最前面，空格键照样输入它们；其余的字可用方向键或 Page Down 翻页查看。";
 "keykey.general.strokeConfirmation" = "以空格键确认字根";
@@ -40,34 +45,34 @@
 "keykey.general.ambiguousCodeSpaceHold" = "重码时，空格键先不出字（微软仓颉习惯）";
 "keykey.general.ambiguousCodeSpaceHoldHint" = "普通仓颉的编码对应多于一个字时，第一次按空格键不会输出第一个字，只会停在候选字窗口；再按 1–9 选字，或再按空格键，照平常一样：输出第一个字，候选字多于一页时则翻页。直接打下一个字根，会输出屏幕上的第一个字，并开始打下一个字。";
 "keykey.general.adaptiveCandidateOrder" = "依选字习惯调整候选字顺序";
-"keykey.general.adaptiveCandidateOrderHint" = "适用于仓颉、速成、注音与联想词。每个候选字列表各自独立学习：在同一个列表内，你确认次数较多的候选字排在前面；确认次数相同时，保持原本的顺序。含万用字元的仓颉码与完整的码分开学习；联想词学到的内容由仓颉、速成与注音共用。拼音的候选字顺序与以往完全相同，没有改变。关闭后会显示原本的顺序（五代与拼音使用内建排序，三代与注音使用原本的 Yahoo! KeyKey 顺序），同时全部暂停计次，但不会清除已经学到的内容。";
+"keykey.general.adaptiveCandidateOrderHint" = "适用于仓颉、速成、注音与联想词。每个候选字列表各自独立学习：在同一个列表内，你确认次数较多的候选字排在前面；确认次数相同时，保持原本的顺序。含万用字元的仓颉码与完整的码分开学习；联想词学到的内容由仓颉、速成与注音共用。拼音的候选字顺序与以往完全相同，没有改变。关闭后会显示原本的顺序（五代与拼音使用内建排序，三代与注音使用原本的 KeyKey 顺序），同时全部暂停计次，但不会清除已经学到的内容。";
 "keykey.general.language" = "语言";
 
 /* General pane ▸ Installation (2.16.0): moving to /Library/Input Methods */
 "keykey.general.installation" = "安装";
 "keykey.general.installForAllUsers" = "为所有用户安装…";
-"keykey.general.installForAllUsersHint" = "其他 App（例如 1Password）开启「安全输入」时，macOS 会把只为单个用户安装的输入法变成灰色。为所有用户安装后，Yahoo! KeyKey 2 会移到 /Library/Input Methods，照常可以使用。需要输入管理员密码，之后每次更新也会要求输入。";
+"keykey.general.installForAllUsersHint" = "其他 App（例如 1Password）开启「安全输入」时，macOS 会把只为单个用户安装的输入法变成灰色。为所有用户安装后，ThatKey 会移到 /Library/Input Methods，照常可以使用。需要输入管理员密码，之后每次更新也会要求输入。";
 "keykey.general.installedForAllUsers" = "已为所有用户安装";
-"keykey.general.installedForAllUsersHint" = "位于 /Library/Input Methods，其他 App 开启「安全输入」时仍可使用 Yahoo! KeyKey 2。更新时会要求输入管理员密码。";
+"keykey.general.installedForAllUsersHint" = "位于 /Library/Input Methods，其他 App 开启「安全输入」时仍可使用 ThatKey。更新时会要求输入管理员密码。";
 "keykey.general.installedWithHomebrew" = "通过 Homebrew 安装";
-"keykey.general.installedWithHomebrewHint" = "若要为所有用户安装，让其他 App 开启「安全输入」时仍可使用 Yahoo! KeyKey 2，请在「终端」中运行 `brew reinstall --cask yahoo-keykey-2`。";
+"keykey.general.installedWithHomebrewHint" = "若要为所有用户安装，让其他 App 开启「安全输入」时仍可使用 ThatKey，请在「终端」中运行 `brew reinstall --cask thatkey`。";
 "keykey.general.installConfirmTitle" = "要为所有用户安装吗？";
-"keykey.general.installConfirmMessage" = "Yahoo! KeyKey 2 会要求输入管理员密码，将自己移到 /Library/Input Methods，然后重新启动。你的设置和学到的选字习惯都会保留。";
+"keykey.general.installConfirmMessage" = "ThatKey 会要求输入管理员密码，将自己移到 /Library/Input Methods，然后重新启动。你的设置和学到的选字习惯都会保留。";
 "keykey.general.installConfirm" = "安装";
-"keykey.general.installPrompt" = "Yahoo! KeyKey 2 要为所有用户安装。";
+"keykey.general.installPrompt" = "ThatKey 要为所有用户安装。";
 "keykey.general.installFailedTitle" = "无法为所有用户安装";
 "keykey.general.installFailedMessage" = "未做任何更改。%@";
 "keykey.general.installOldCopyTitle" = "已为所有用户安装";
 "keykey.general.installOldCopyMessage" = "无法移除位于 %@ 的旧副本。请自行将它移到废纸篓，然后注销并重新登录。";
-"keykey.general.installSignatureUnreadable" = "Yahoo! KeyKey 2 无法确认自己的签名。请从最新版本重新安装后再试一次。";
+"keykey.general.installSignatureUnreadable" = "ThatKey 无法确认自己的签名。请从最新版本重新安装后再试一次。";
 
 /* What's New pane */
 "app.whatsNew.summary" = "修复 Yahoo 速成候选字显示问号方框的问题。";
 "app.whatsNew.changed1" = "选用三代仓颉时，速成不再列出会显示为问号方框的不支持字符。";
 
 /* Uninstall pane checklist */
-"keykey.uninstall.item.inputSources" = "从输入源中停用 Yahoo! KeyKey 2 的输入方式";
+"keykey.uninstall.item.inputSources" = "从输入源中停用 ThatKey 的输入方式";
 "keykey.uninstall.item.learningAndSettings" = "删除用户学习数据与偏好设置";
-"keykey.uninstall.item.trash" = "将 Yahoo! KeyKey 2 移到废纸篓";
+"keykey.uninstall.item.trash" = "将 ThatKey 移到废纸篓";
 
 "keykey.backup.restoreConfirmation" = "要用此备份替换当前设置吗？恢复的设置会立即应用。";

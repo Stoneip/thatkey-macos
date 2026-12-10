@@ -2,8 +2,8 @@ name: Release
 
 # Thin caller: delegates to the shared macOS release pipeline
 # (teddychan/dragon-release-ci). Build via tools/build-lm.sh + tools/build-app.sh
-# (swiftc), Developer ID-sign, notarize, staple, publish Yahoo! KeyKey 2, push the
-# EdDSA-signed Sparkle appcast to docs/yahoo-keykey-2/, and bump the Homebrew
+# (swiftc), Developer ID-sign, notarize, staple, publish ThatKey, push the
+# EdDSA-signed Sparkle appcast to docs/thatkey/, and bump the Homebrew
 # cask. Triggered by a v* tag on this repo.
 #
 # Secrets are inherited from this repo's Actions secrets:
@@ -61,9 +61,9 @@ jobs:
         App/zh-Hans.lproj/Localizable.strings
         App/zh-Hant.lproj/Localizable.strings
       build_kind: script
-      # Yahoo! KeyKey 2 now targets the macOS 26 SDK, so build on the macos-26 image.
+      # ThatKey now targets the macOS 26 SDK, so build on the macos-26 image.
       swiftpm_runner: macos-26
-      app_slug: yahoo-keykey-2
+      app_slug: thatkey
       # Moving the appcast off the marketing site. DONE as of 2.12.0 — all three steps.
       #
       # MAC-APP-RELEASE-LIFECYCLE.md: "Sparkle appcasts are update infrastructure, not marketing
@@ -114,15 +114,15 @@ jobs:
       # and cross-repo is what needed PUBLIC_RELEASE_TOKEN. That secret is still required, just not
       # for the appcast: dragon-release-ci uses it for the Homebrew cask bump and the site-changelog
       # dispatch, and skips both with a warning when it is unset. So keep inheriting it.
-      appcast_repo: teddychan/yahoo-keykey-2-macos
-      release_title_prefix: 'Yahoo! KeyKey 2'
+      appcast_repo: thatkey/thatkey-macos
+      release_title_prefix: 'ThatKey'
       bot_name: KeyKey Release Bot
       assert_tag_matches_plist: true
-      script_entitlements_path: App/YahooKeyKey2.entitlements
-      zip_name_template: 'YahooKeyKey2-{VERSION}.zip'
+      script_entitlements_path: App/ThatKey.entitlements
+      zip_name_template: 'ThatKey-{VERSION}.zip'
       zip_keep_parent: false
       stage_install_txt: true
-      staged_app_name: YahooKeyKey2.app
+      staged_app_name: ThatKey.app
       generate_appcast_glob: keykey-cache
       appcast_maximum_deltas_zero: true
       appcast_inject_keykey_requirements: true

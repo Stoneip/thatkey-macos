@@ -1,10 +1,15 @@
-/* App-specific strings for Yahoo! KeyKey 2. DragonKit's own UI strings live in its own
+/* App-specific strings for ThatKey. DragonKit's own UI strings live in its own
    bundle (8 languages) and are not duplicated here. */
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "Général";
 
 /* General pane */
+"keykey.general.typing" = "Saisie";
+"keykey.general.phrases" = "Expressions associées";
+"keykey.general.candidates" = "Candidats";
+"keykey.general.cangjieAndSimplex" = "Cangjie et Simplex";
+"keykey.general.zhuyinSection" = "Zhuyin";
 "keykey.general.input" = "Saisie";
 "keykey.general.outputSimplified" = "Écrire en chinois simplifié";
 "keykey.general.fullWidthPunctuation" = "Ponctuation pleine largeur";
@@ -12,7 +17,7 @@
 "keykey.general.shiftSpaceFullWidthSpaceHint" = "S’applique à 倉頡, 速成, 注音 et 拼音 : Maj + Espace saisit une espace pleine largeur (　), de la largeur d’un caractère chinois, au lieu d’agir comme Espace. Ce que vous êtes en train de composer est d’abord validé.";
 "keykey.general.associatedPhrases" = "Expressions associées (聯想)";
 "keykey.general.associationContinuationOnly" = "N’afficher que la suite dans les expressions associées";
-"keykey.general.associationContinuationOnlyHint" = "Affiche 係／心／於 au lieu de 關係, comme le Yahoo! KeyKey d’origine. Ce qui est validé ne change pas.";
+"keykey.general.associationContinuationOnlyHint" = "Affiche 係／心／於 au lieu de 關係, comme le KeyKey d’origine. Ce qui est validé ne change pas.";
 "keykey.general.associationTrigger" = "Touche de sélection des expressions associées";
 "keykey.general.associationTriggerNumber" = "Touche numérique";
 "keykey.general.associationTriggerShift" = "Maj + chiffre";
@@ -24,15 +29,15 @@
 "keykey.general.inputMethod" = "Méthode de saisie";
 "keykey.general.cangjieVersion" = "Version de Cangjie";
 "keykey.general.cangjieV5" = "Cangjie de 5e génération";
-"keykey.general.cangjieV3" = "Cangjie de 3e génération (compatible Yahoo! KeyKey)";
-"keykey.general.cangjieVersionHint" = "Le « Cangjie de 3e génération » utilise la table de codes et l’ordre des candidats du Yahoo! KeyKey d’origine (appliqué à 倉頡 comme à 速成), avec effet immédiat.";
+"keykey.general.cangjieV3" = "Cangjie de 3e génération (compatible KeyKey)";
+"keykey.general.cangjieVersionHint" = "Le « Cangjie de 3e génération » utilise la table de codes et l’ordre des candidats du KeyKey d’origine (appliqué à 倉頡 comme à 速成), avec effet immédiat.";
 "keykey.general.zhuyinLayout" = "Clavier 注音";
 "keykey.general.zhuyinLayoutDachen" = "Standard (大千)";
 "keykey.general.zhuyinLayoutEten" = "倚天 (ETen)";
 "keykey.general.zhuyinLayoutHsu" = "許氏 (Hsu)";
 "keykey.general.zhuyinSmart" = "Sélection intelligente en 注音 (phrases entières)";
 "keykey.general.zhuyinSmartHint" = "Saisissez une phrase en 注音 et laissez le modèle de langue choisir les caractères. Terminez chaque syllabe par une touche de ton, ou Espace pour le premier ton. Gauche et Droite déplacent le curseur. Haut et Bas sélectionnent un candidat ; Espace l'accepte. Sans candidat sélectionné, Espace ou Retour valide la phrase. Désactivé, 注音 saisit un caractère à la fois.";
-"keykey.general.zhuyinLayoutHint" = "L’emplacement des symboles 注音 (ㄅ半) sur le clavier, avec effet immédiat. « Standard (大千) » est la disposition imprimée sur les claviers taïwanais, celle du Yahoo! KeyKey d’origine. Espace donne le premier ton ; les touches 1–9 choisissent un candidat une fois la fenêtre affichée. En 注音, les expressions associées se choisissent toujours avec Maj + un chiffre, quel que soit le réglage ci-dessus, car les chiffres y servent à saisir le 注音.";
+"keykey.general.zhuyinLayoutHint" = "L’emplacement des symboles 注音 (ㄅ半) sur le clavier, avec effet immédiat. « Standard (大千) » est la disposition imprimée sur les claviers taïwanais, celle du KeyKey d’origine. Espace donne le premier ton ; les touches 1–9 choisissent un candidat une fois la fenêtre affichée. En 注音, les expressions associées se choisissent toujours avec Maj + un chiffre, quel que soit le réglage ci-dessus, car les chiffres y servent à saisir le 注音.";
 "keykey.general.completions" = "Afficher aussi les caractères qui commencent par les radicaux tapés";
 "keykey.general.completionsHint" = "En 倉頡 et 速成, taper 竹 propose aussi 我 (竹手戈), comme si vous aviez tapé 竹*. Les caractères dont le code est exactement celui que vous avez tapé restent en tête, donc Espace les tape toujours. Utilisez les flèches ou Page suivante pour voir les autres.";
 "keykey.general.strokeConfirmation" = "Appuyer sur Espace pour valider le code";
@@ -40,34 +45,34 @@
 "keykey.general.ambiguousCodeSpaceHold" = "Si un code correspond à plusieurs caractères, Espace attend (style 倉頡 de Microsoft)";
 "keykey.general.ambiguousCodeSpaceHoldHint" = "En 倉頡 normal, quand un code correspond à plus d’un caractère, le premier Espace ne tape pas le premier candidat : il laisse simplement la fenêtre des candidats ouverte. Appuyez ensuite sur 1–9 pour choisir, ou de nouveau sur Espace, qui fonctionne comme d’habitude : il tape le premier candidat, ou passe à la page suivante quand les correspondances tiennent sur plusieurs pages. Taper le radical suivant tape le premier candidat affiché et commence le caractère suivant.";
 "keykey.general.adaptiveCandidateOrder" = "Adapter l’ordre des candidats à vos sélections";
-"keykey.general.adaptiveCandidateOrderHint" = "S’applique à 倉頡, 速成, 注音 et aux phrases associées. Chaque liste de candidats est apprise séparément : au sein d’une liste, les candidats que vous avez validés le plus souvent viennent en premier, et ceux validés autant de fois conservent leur ordre d’origine. Un code 倉頡 avec joker est appris indépendamment d’un code complet, et ce qui est appris sur les 聯想字詞 est partagé entre 倉頡, 速成 et 注音. 拼音 continue de classer les candidats exactement comme avant. Désactivez cette option pour retrouver l’ordre d’origine — 五代 et 拼音 utilisent leurs propres classements, 三代 et 注音 l’ordre original de Yahoo! KeyKey — ce qui met aussi le comptage en pause partout, sans effacer ce qui a déjà été appris.";
+"keykey.general.adaptiveCandidateOrderHint" = "S’applique à 倉頡, 速成, 注音 et aux phrases associées. Chaque liste de candidats est apprise séparément : au sein d’une liste, les candidats que vous avez validés le plus souvent viennent en premier, et ceux validés autant de fois conservent leur ordre d’origine. Un code 倉頡 avec joker est appris indépendamment d’un code complet, et ce qui est appris sur les 聯想字詞 est partagé entre 倉頡, 速成 et 注音. 拼音 continue de classer les candidats exactement comme avant. Désactivez cette option pour retrouver l’ordre d’origine — 五代 et 拼音 utilisent leurs propres classements, 三代 et 注音 l’ordre original de KeyKey — ce qui met aussi le comptage en pause partout, sans effacer ce qui a déjà été appris.";
 "keykey.general.language" = "Langue";
 
 /* General pane ▸ Installation (2.16.0): moving to /Library/Input Methods */
 "keykey.general.installation" = "Installation";
 "keykey.general.installForAllUsers" = "Installer pour tous les utilisateurs…";
-"keykey.general.installForAllUsersHint" = "Lorsqu’une autre app, comme 1Password, active la saisie sécurisée, macOS grise les méthodes de saisie installées pour un seul utilisateur. Une fois installé pour tous les utilisateurs, Yahoo! KeyKey 2 est déplacé dans /Library/Input Methods et continue de fonctionner. Un mot de passe administrateur est demandé, puis à chaque mise à jour.";
+"keykey.general.installForAllUsersHint" = "Lorsqu’une autre app, comme 1Password, active la saisie sécurisée, macOS grise les méthodes de saisie installées pour un seul utilisateur. Une fois installé pour tous les utilisateurs, ThatKey est déplacé dans /Library/Input Methods et continue de fonctionner. Un mot de passe administrateur est demandé, puis à chaque mise à jour.";
 "keykey.general.installedForAllUsers" = "Installé pour tous les utilisateurs";
-"keykey.general.installedForAllUsersHint" = "Dans /Library/Input Methods, Yahoo! KeyKey 2 continue de fonctionner lorsqu’une autre app active la saisie sécurisée. Les mises à jour demandent un mot de passe administrateur.";
+"keykey.general.installedForAllUsersHint" = "Dans /Library/Input Methods, ThatKey continue de fonctionner lorsqu’une autre app active la saisie sécurisée. Les mises à jour demandent un mot de passe administrateur.";
 "keykey.general.installedWithHomebrew" = "Installé avec Homebrew";
-"keykey.general.installedWithHomebrewHint" = "Pour l’installer pour tous les utilisateurs, afin que Yahoo! KeyKey 2 continue de fonctionner lorsqu’une autre app active la saisie sécurisée, exécutez `brew reinstall --cask yahoo-keykey-2` dans Terminal.";
+"keykey.general.installedWithHomebrewHint" = "Pour l’installer pour tous les utilisateurs, afin que ThatKey continue de fonctionner lorsqu’une autre app active la saisie sécurisée, exécutez `brew reinstall --cask thatkey` dans Terminal.";
 "keykey.general.installConfirmTitle" = "Installer pour tous les utilisateurs ?";
-"keykey.general.installConfirmMessage" = "Yahoo! KeyKey 2 va demander un mot de passe administrateur, se déplacer dans /Library/Input Methods, puis redémarrer. Vos réglages et tout ce qu’il a appris sont conservés.";
+"keykey.general.installConfirmMessage" = "ThatKey va demander un mot de passe administrateur, se déplacer dans /Library/Input Methods, puis redémarrer. Vos réglages et tout ce qu’il a appris sont conservés.";
 "keykey.general.installConfirm" = "Installer";
-"keykey.general.installPrompt" = "Yahoo! KeyKey 2 souhaite s’installer pour tous les utilisateurs.";
+"keykey.general.installPrompt" = "ThatKey souhaite s’installer pour tous les utilisateurs.";
 "keykey.general.installFailedTitle" = "Impossible d’installer pour tous les utilisateurs";
 "keykey.general.installFailedMessage" = "Rien n’a été modifié. %@";
 "keykey.general.installOldCopyTitle" = "Installé pour tous les utilisateurs";
 "keykey.general.installOldCopyMessage" = "L’ancienne copie située dans %@ n’a pas pu être supprimée. Placez-la vous-même dans la corbeille, puis fermez la session et rouvrez-la.";
-"keykey.general.installSignatureUnreadable" = "Yahoo! KeyKey 2 n’a pas pu vérifier sa propre signature. Réinstallez-le depuis la dernière version, puis réessayez.";
+"keykey.general.installSignatureUnreadable" = "ThatKey n’a pas pu vérifier sa propre signature. Réinstallez-le depuis la dernière version, puis réessayez.";
 
 /* What's New pane */
 "app.whatsNew.summary" = "Correction des points d’interrogation encadrés dans les candidats Yahoo 速成.";
 "app.whatsNew.changed1" = "Avec 三代倉頡, 速成 ne propose plus les caractères non pris en charge qui apparaissaient comme des points d’interrogation encadrés.";
 
 /* Uninstall pane checklist */
-"keykey.uninstall.item.inputSources" = "Désactiver les méthodes de saisie de Yahoo! KeyKey 2 dans les sources de saisie";
+"keykey.uninstall.item.inputSources" = "Désactiver les méthodes de saisie de ThatKey dans les sources de saisie";
 "keykey.uninstall.item.learningAndSettings" = "Supprimer les données d’apprentissage et les préférences";
-"keykey.uninstall.item.trash" = "Placer Yahoo! KeyKey 2 dans la corbeille";
+"keykey.uninstall.item.trash" = "Placer ThatKey dans la corbeille";
 
 "keykey.backup.restoreConfirmation" = "Remplacer vos réglages actuels par cette sauvegarde ? Les réglages restaurés s’appliquent immédiatement.";

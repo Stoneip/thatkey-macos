@@ -1,10 +1,10 @@
 # Known issues
 
 Common problems and what to do about them. If yours is not here, please
-[open an issue](https://github.com/teddychan/yahoo-keykey-2-macos/issues) — say which macOS version
+[open an issue](https://github.com/Stoneip/thatkey-macos/issues) — say which macOS version
 you are on and which mode you were typing in.
 
-1. [Yahoo! KeyKey 2 does not show up after installing](#1-yahoo-keykey-2-does-not-show-up-after-installing)
+1. [ThatKey does not show up after installing](#1-thatkey-does-not-show-up-after-installing)
 2. [倉頡 is greyed out and will not turn on](#2-倉頡-is-greyed-out-and-will-not-turn-on)
 3. [A character's code is not what I expect](#3-a-characters-code-is-not-what-i-expect)
 4. [Space pages instead of accepting my code](#4-space-pages-instead-of-accepting-my-code)
@@ -16,7 +16,7 @@ you are on and which mode you were typing in.
 Also: [documentation gaps](#documentation-gaps) — things missing from these docs rather than
 problems with the app.
 
-## 1. Yahoo! KeyKey 2 does not show up after installing
+## 1. ThatKey does not show up after installing
 
 macOS only looks for new input methods when you log in.
 
@@ -30,16 +30,16 @@ has nothing to switch to.
 Another app has switched on a macOS privacy feature called **secure input**, the one normally
 used while you type a password, and has not switched it off again. While it is on, macOS only
 lets through its own input methods and the ones **installed for all users**, in
-`/Library/Input Methods`. A copy of Yahoo! KeyKey 2 in your own `~/Library/Input Methods` — where
+`/Library/Input Methods`. A copy of ThatKey in your own `~/Library/Input Methods` — where
 every install used to put it — goes grey, while the U.S. keyboard keeps working. That is also why
 some other input methods, such as Google Japanese Input, carry on as if nothing happened: they
 install for all users.
 
 **Permanent fix (2.16.0 and later):** open **設定… ▸ 一般** and choose **為所有使用者安裝…**
-(*Install for All Users…*). It asks for an administrator password once, moves Yahoo! KeyKey 2 to
+(*Install for All Users…*). It asks for an administrator password once, moves ThatKey to
 `/Library/Input Methods` and restarts it, keeping your settings and everything it has learned. From
 then on it keeps working whichever app turns secure input on. Each later update asks for an
-administrator password too. Installed with Homebrew? Run `brew reinstall --cask yahoo-keykey-2`
+administrator password too. Installed with Homebrew? Run `brew reinstall --cask thatkey`
 instead — the cask now installs for all users.
 
 **Right now, without changing anything:** bring the app holding secure input to the front, or quit
@@ -50,7 +50,7 @@ this in its beta, 8.12.38 and later (**1Password ▸ Settings ▸ Advanced ▸ R
 regular release should follow. Chrome, Dropbox, WeChat and similar apps can do the same; if 1Password
 is not it, quit apps one at a time until 倉頡 lights up.
 
-While secure input is on, an all-users Yahoo! KeyKey 2 keeps typing but stops learning from what you
+While secure input is on, an all-users ThatKey keeps typing but stops learning from what you
 pick, so nothing typed then is saved; it picks up again once secure input is off.
 
 Be aware that tools claiming to name the responsible app are unreliable — they tend to report
@@ -75,7 +75,7 @@ the code and stays on page 1, a second Space pages, and `1–9` picks.
 
 ## 5. Typing a number inserts a word instead
 
-After you commit a character, Yahoo! KeyKey 2 suggests words that commonly follow it
+After you commit a character, ThatKey suggests words that commonly follow it
 (**聯想字詞**), and `1–9` picks one of those suggestions.
 
 **Fix:** in **設定… ▸ 一般**, change the 聯想 selection key to **Shift + 1–9**. A plain `1–9`
@@ -136,5 +136,5 @@ forgotten.
   Dragon app a `## Screenshots` section above the badge row, but this repo has no `docs/images/`
   and has never had that heading — `clipmenu-2` is in the same position. Filling it needs real
   captures from an **installed release build**, not a local debug build, which would render as
-  "Yahoo! KeyKey 2 Debug" in the menus and About pane. Worth showing: the candidate window mid-code
+  "ThatKey Debug" in the menus and About pane. Worth showing: the candidate window mid-code
   with 反查提示 on, the input menu, and the 設定… 一般 pane.

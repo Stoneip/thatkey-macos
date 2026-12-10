@@ -2,7 +2,7 @@
 import PackageDescription
 
 // The LOCAL DEBUG build of the input method: tools/build-debug.sh runs `swift build` on this
-// package and assembles "Yahoo KeyKey 2 Debug.app" from the executable it produces. The release
+// package and assembles "ThatKey Debug.app" from the executable it produces. The release
 // app is still built by tools/build-app.sh with swiftc (release.yml calls that script), and this
 // package is never part of that path.
 //
@@ -12,9 +12,9 @@ import PackageDescription
 // SPARKLE_VERSION in tools/fetch-sparkle.sh. tools/build-debug.sh refuses to build when they
 // differ.
 let package = Package(
-    name: "YahooKeyKey2",
+    name: "ThatKey",
     platforms: [.macOS(.v26)],
-    products: [.executable(name: "YahooKeyKey2", targets: ["YahooKeyKey2"])],
+    products: [.executable(name: "ThatKey", targets: ["ThatKey"])],
     dependencies: [
         .package(path: "Packages/KeyKeyEngine"),
         .package(url: "https://github.com/teddychan/dragon-kit", exact: "4.5.1"),
@@ -22,7 +22,7 @@ let package = Package(
     ],
     targets: [
         .executableTarget(
-            name: "YahooKeyKey2",
+            name: "ThatKey",
             dependencies: [
                 "KeyKeyEngine",
                 .product(name: "DragonKit", package: "dragon-kit"),
@@ -33,8 +33,12 @@ let package = Package(
             // The same file list tools/build-app.sh compiles. Everything else in App/ (Info.plist,
             // icons, entitlements, .lproj) is copied into the bundle by tools/build-debug.sh.
             exclude: [
-                "Info.plist", "YahooKeyKey2.entitlements", "AppIcon.icns", "AppIcon.png",
-                "YahooKeyKey.tiff", "YahooKeyKey@2x.tiff",
+                "Info.plist", "ThatKey.entitlements", "AppIcon.icns", "AppIcon.png",
+                "ThatKey.tiff", "ThatKey@2x.tiff",
+                "ThatKey-Cangjie.tiff", "ThatKey-Cangjie@2x.tiff",
+                "ThatKey-Pinyin.tiff", "ThatKey-Pinyin@2x.tiff",
+                "ThatKey-Simplex.tiff", "ThatKey-Simplex@2x.tiff",
+                "ThatKey-Zhuyin.tiff", "ThatKey-Zhuyin@2x.tiff",
                 "en.lproj", "es.lproj", "fr.lproj", "ja.lproj", "ko.lproj", "ru.lproj",
                 "zh-Hans.lproj", "zh-Hant.lproj",
             ],

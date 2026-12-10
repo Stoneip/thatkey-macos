@@ -584,7 +584,7 @@ start "a stale checkout that is a linked WORKTREE is neither fetched into nor ch
 # that owns it, so the fetch writes the pin's tag into that clone, and the checkout then moves the
 # worktree's HEAD. Reproduced against 6995a0b — owning clone's tags [v3.0.1] before the run and
 # [v3.0.1 v3.1.0] after, worktree left detached at v3.1.0, status 0. Nor is the layout contrived:
-# ice-2 and yahoo-keykey-2 both keep linked worktrees inside their own repo roots.
+# ice-2 and thatkey both keep linked worktrees inside their own repo roots.
 owner="$WORK/worktree-owner"
 # A FULL clone: `git worktree add` needs the ref history, and an operator's own kit clone is one.
 git clone -q --branch "$OLD_TAG" "$REMOTE_URL" "$owner" 2>/dev/null

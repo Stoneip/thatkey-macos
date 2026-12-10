@@ -1,8 +1,8 @@
 #!/bin/bash
-# Build a GUI .pkg installer for "Yahoo! KeyKey 2" (an InputMethodKit input method).
+# Build a GUI .pkg installer for "ThatKey" (an InputMethodKit input method).
 #
 # The resulting double-clickable .pkg drives the native macOS Installer.app flow,
-# installs YahooKeyKey2.app into the CURRENT user's ~/Library/Input Methods/
+# installs ThatKey.app into the CURRENT user's ~/Library/Input Methods/
 # (NO admin password required), and ends with a "Log Out" button so the user can
 # log out/in to activate the input method (macOS only scans Input Methods at login).
 #
@@ -23,14 +23,14 @@
 #                           (Also used by package-release.sh to notarize the app.)
 #
 # Requires: tools/build-app.sh deps, plus pkgbuild, productbuild, plutil, xcrun.
-# Produces ./build/YahooKeyKey2-<version>.pkg.
+# Produces ./build/ThatKey-<version>.pkg.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/build"
-APP="$BUILD/YahooKeyKey2.app"
+APP="$BUILD/ThatKey.app"
 INSTALLER_SRC="$ROOT/installer"
-PKG_IDENTIFIER="com.dragonapp.yahoo-keykey.pkg"
+PKG_IDENTIFIER="com.thatkey.thatkey.pkg"
 
 # --- 1. Build the .app (signed/notarized if env set, else ad-hoc) -----------
 if [ -n "${DEVELOPER_ID_APP:-}" ]; then
@@ -53,7 +53,7 @@ if [ -z "$VERSION" ]; then
 fi
 echo "==> Version: $VERSION"
 
-PKG="$BUILD/YahooKeyKey2-$VERSION.pkg"
+PKG="$BUILD/ThatKey-$VERSION.pkg"
 COMPONENT_PKG="$BUILD/component.pkg"
 
 # --- 2. Component pkg: payload installed to ~/Library/Input Methods/ --------
@@ -65,7 +65,7 @@ STAGE="$BUILD/pkg-stage"
 SCRIPTS="$BUILD/pkg-scripts"
 rm -rf "$STAGE" "$SCRIPTS"
 mkdir -p "$STAGE/Library/Input Methods" "$SCRIPTS"
-cp -R "$APP" "$STAGE/Library/Input Methods/YahooKeyKey2.app"
+cp -R "$APP" "$STAGE/Library/Input Methods/ThatKey.app"
 
 cp "$INSTALLER_SRC/postinstall" "$SCRIPTS/postinstall"
 chmod +x "$SCRIPTS/postinstall"
@@ -155,7 +155,7 @@ echo "Version          : $VERSION"
 echo "Installer pkg    : $PKG"
 echo "Pkg signing      : $SIGN_STATUS"
 echo "Notarization     : $NOTARY_STATUS"
-echo "Install location : ~/Library/Input Methods/YahooKeyKey2.app (current user, no admin)"
+echo "Install location : ~/Library/Input Methods/ThatKey.app (current user, no admin)"
 echo "Activation       : Installer ends with a Log Out button; user logs out/in,"
 echo "                   then enables it in System Settings > Keyboard > Input Sources."
 echo "========================================================"

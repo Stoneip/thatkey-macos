@@ -1,12 +1,15 @@
 # Credits
 
-**Yahoo! KeyKey 2** is an independent, open reimplementation of the discontinued
+**ThatKey** is an independent fork and continuation of **Yahoo! KeyKey 2**
+(`teddychan/yahoo-keykey-2-macos`), which itself is an open reimplementation of the discontinued
 **Yahoo! KeyKey** Traditional-Chinese input method. It is not affiliated with or
 endorsed by Yahoo. This project exists to honor the original work and keep a
 KeyKey-style experience alive on modern macOS.
 
-## Original Yahoo! KeyKey
+## Upstream & Original Yahoo! KeyKey
 
+- **teddychan/yahoo-keykey-2-macos** — the Swift macOS rebuild that ThatKey is based on.
+  https://github.com/teddychan/yahoo-keykey-2-macos
 - **ninjapanda/YahooKeyKey** — the original Yahoo! KeyKey application.
   https://github.com/ninjapanda/YahooKeyKey
 - **zonble/ykk_installer** — the original Yahoo! KeyKey installer project.

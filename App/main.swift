@@ -7,7 +7,7 @@ var server: IMKServer?
 
 guard let connectionName = Bundle.main.infoDictionary?["InputMethodConnectionName"] as? String,
       let bundleID = Bundle.main.bundleIdentifier else {
-    NSLog("YahooKeyKey: missing Info.plist keys"); exit(EXIT_FAILURE)
+    NSLog("ThatKey: missing Info.plist keys"); exit(EXIT_FAILURE)
 }
 Preferences.registerDefaults()
 // KeyKey ships loose .lproj in the .app, so its own app-specific strings (pane titles, About
@@ -17,7 +17,7 @@ MainActor.assumeIsolated {
     LocalizationManager.shared.appStringsBundle = .main
 }
 server = IMKServer(name: connectionName, bundleIdentifier: bundleID)
-if server == nil { NSLog("YahooKeyKey: failed to create IMKServer"); exit(EXIT_FAILURE) }
+if server == nil { NSLog("ThatKey: failed to create IMKServer"); exit(EXIT_FAILURE) }
 // Prewarm the shared resources off the main thread during IMK startup so the one-time
 // data.txt parse happens before the first controller is created (later inits are instant).
 DispatchQueue.global(qos: .userInitiated).async { _ = SharedResources.shared }

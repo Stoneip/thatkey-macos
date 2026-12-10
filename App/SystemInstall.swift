@@ -26,16 +26,16 @@ enum SystemInstall {
     /// all, so it is compared the same way here.
     static let directory = "/Library/Input Methods"
 
-    /// The Homebrew cask that installs KeyKey — the token `Casks/yahoo-keykey-2.rb` in
-    /// teddychan/homebrew-tap declares.
-    static let homebrewCask = "yahoo-keykey-2"
+    /// The Homebrew cask that installs KeyKey — the token `Casks/thatkey.rb` in
+    /// thatkey/homebrew-tap declares.
+    static let homebrewCask = "thatkey"
 
     enum Location: Equatable {
         /// Under /Library/Input Methods already: nothing to do.
         case allUsers
         /// Directly in the user's own ~/Library/Input Methods, put there by hand: KeyKey can move it.
         case currentUser
-        /// Homebrew's cask target. `brew reinstall --cask yahoo-keykey-2` moves it; KeyKey must not,
+        /// Homebrew's cask target. `brew reinstall --cask thatkey` moves it; KeyKey must not,
         /// or brew's record points at nothing — `brew upgrade` then fails with "source is not
         /// there" and `brew uninstall` leaves the moved copy behind.
         case homebrew
@@ -236,7 +236,7 @@ enum SystemInstall {
     @MainActor
     static func relaunch(from newCopy: URL) {
         let status = TISRegisterInputSource(newCopy as CFURL)
-        if status != noErr { NSLog("YahooKeyKey: TISRegisterInputSource(%@) returned %d", newCopy.path, status) }
+        if status != noErr { NSLog("ThatKey: TISRegisterInputSource(%@) returned %d", newCopy.path, status) }
         NSApp.terminate(nil)
     }
 }

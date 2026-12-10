@@ -5,8 +5,8 @@ import KeyKeyEngine
 // 倉頡/速成 engines use. 五代 keeps the standard McBopomofo LM ranking; 三代 uses the
 // original Yahoo! KeyKey table (cj-ext.cin) and its native candidate order.
 enum CangjieVersion: String {
-    case v5 = "5"          // 五代倉頡 (default) — bundled ibus cangjie5 table + LM ranking
-    case v3 = "3"          // 三代倉頡 — Yahoo! KeyKey cj-ext table + native order
+    case v5 = "5"          // 五代倉頡 — bundled ibus cangjie5 table + LM ranking
+    case v3 = "3"          // 三代倉頡 (ThatKey default) — Yahoo! KeyKey cj-ext table + native order
 }
 
 // Which key selects an associated phrase (聯想) in the numbered candidate window.
@@ -56,7 +56,7 @@ enum Preferences {
             Key.associatedPhrasesEnabled: true,
             Key.fullWidthPunctuationEnabled: true,
             Key.outputSimplifiedEnabled: false,
-            Key.cangjieVersion: CangjieVersion.v5.rawValue,
+            Key.cangjieVersion: CangjieVersion.v3.rawValue,
             Key.associationContinuationOnly: false,
             Key.codeHintEnabled: false,
             Key.associationSelectionTrigger: AssociationTrigger.number.rawValue,
@@ -96,9 +96,9 @@ enum Preferences {
         set { UserDefaults.standard.set(newValue, forKey: Key.outputSimplifiedEnabled) }
     }
 
-    // Selected Cangjie table; unknown/absent falls back to 五代 (the registered default).
+    // Selected Cangjie table; unknown/absent falls back to 三代 (the registered default).
     static var cangjieVersion: CangjieVersion {
-        get { CangjieVersion(rawValue: UserDefaults.standard.string(forKey: Key.cangjieVersion) ?? "") ?? .v5 }
+        get { CangjieVersion(rawValue: UserDefaults.standard.string(forKey: Key.cangjieVersion) ?? "") ?? .v3 }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: Key.cangjieVersion) }
     }
 
@@ -187,9 +187,9 @@ enum Preferences {
 
 extension Notification.Name {
     // Posted after SharedResources rebuilds its Cangjie/Simplex tables for a new version.
-    static let cangjieVersionChanged = Notification.Name("YahooKeyKeyCangjieVersionChanged")
+    static let cangjieVersionChanged = Notification.Name("ThatKeyCangjieVersionChanged")
     // Posted after the 注音鍵盤 setting changes, from Settings or the input menu. Nothing is
     // rebuilt in SharedResources for it — the ㄅ半 table is the same whichever keyboard types it,
     // so only the live engines need swapping (see InputController.rebuildActiveEngine).
-    static let zhuyinLayoutChanged = Notification.Name("YahooKeyKeyZhuyinLayoutChanged")
+    static let zhuyinLayoutChanged = Notification.Name("ThatKeyZhuyinLayoutChanged")
 }

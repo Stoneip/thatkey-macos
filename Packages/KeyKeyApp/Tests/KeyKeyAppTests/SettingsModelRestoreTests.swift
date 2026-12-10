@@ -69,7 +69,7 @@ final class SettingsModelRestoreTests: XCTestCase {
         model.syncFromPreferences()
 
         XCTAssertEqual(model.candidateFontSize, 18)
-        XCTAssertEqual(model.cangjieVersion, .v5)
+        XCTAssertEqual(model.cangjieVersion, .v3)   // ThatKey HK default
         XCTAssertEqual(model.zhuyinLayout, .dachen)
         XCTAssertEqual(model.associationTrigger, .number)
         XCTAssertEqual(defaults.persistentDomain(forName: domain)! as NSDictionary, restored)
@@ -112,7 +112,7 @@ final class SettingsModelRestoreTests: XCTestCase {
             XCTAssertEqual(model[keyPath: binding.0], binding.2)
         }
         XCTAssertEqual(model.candidateFontSize, 18)
-        XCTAssertEqual(model.cangjieVersion, .v5)
+        XCTAssertEqual(model.cangjieVersion, .v3)   // ThatKey HK default
         XCTAssertEqual(model.zhuyinLayout, .dachen)
         XCTAssertEqual(model.associationTrigger, .number)
         XCTAssertEqual(defaults.persistentDomain(forName: domain)! as NSDictionary, restored as NSDictionary)
@@ -141,12 +141,12 @@ final class SettingsModelRestoreTests: XCTestCase {
         let model = SettingsModel(onCangjieVersionChange: { tableReloads += 1 })
 
         model.candidateFontSize = 22
-        model.cangjieVersion = .v3
+        model.cangjieVersion = .v5
         model.zhuyinLayout = .eten
         model.associationTrigger = .shift
 
         XCTAssertEqual(Preferences.candidateFontSize, 22)
-        XCTAssertEqual(Preferences.cangjieVersion, .v3)
+        XCTAssertEqual(Preferences.cangjieVersion, .v5)
         XCTAssertEqual(Preferences.zhuyinLayout, .eten)
         XCTAssertEqual(Preferences.associationSelectionTrigger, .shift)
         XCTAssertEqual(tableReloads, 1)

@@ -3,7 +3,7 @@ import XCTest
 
 final class SystemInstallTests: XCTestCase {
     private static let home = "/Users/someone"
-    private static let userCopy = "/Users/someone/Library/Input Methods/YahooKeyKey2.app"
+    private static let userCopy = "/Users/someone/Library/Input Methods/ThatKey.app"
 
     // MARK: location
 
@@ -11,10 +11,10 @@ final class SystemInstallTests: XCTestCase {
     // exactly "/Library/Input Methods/" (HIToolbox compares the text, case and all), so that is the
     // one test for "already installed for all users".
     func testABundleUnderLibraryInputMethodsIsInstalledForAllUsers() {
-        XCTAssertEqual(SystemInstall.location(ofBundleAt: "/Library/Input Methods/YahooKeyKey2.app",
+        XCTAssertEqual(SystemInstall.location(ofBundleAt: "/Library/Input Methods/ThatKey.app",
                                               homeDirectory: Self.home, homebrewTargets: []),
                        .allUsers)
-        XCTAssertEqual(SystemInstall.location(ofBundleAt: "/library/input methods/YahooKeyKey2.app",
+        XCTAssertEqual(SystemInstall.location(ofBundleAt: "/library/input methods/ThatKey.app",
                                               homeDirectory: Self.home, homebrewTargets: []),
                        .elsewhere)
     }
@@ -25,7 +25,7 @@ final class SystemInstallTests: XCTestCase {
                        .currentUser)
         // The Debug build lives there too, under its own name, and moves to its own name.
         XCTAssertEqual(SystemInstall.location(
-            ofBundleAt: "/Users/someone/Library/Input Methods/Yahoo KeyKey 2 Debug.app",
+            ofBundleAt: "/Users/someone/Library/Input Methods/ThatKey Debug.app",
             homeDirectory: Self.home, homebrewTargets: []), .currentUser)
     }
 
@@ -40,10 +40,10 @@ final class SystemInstallTests: XCTestCase {
 
     func testABuildFolderOrANestedCopyOffersNothing() {
         XCTAssertEqual(SystemInstall.location(
-            ofBundleAt: "/Users/someone/git/yahoo-keykey-2/build/YahooKeyKey2.app",
+            ofBundleAt: "/Users/someone/git/thatkey/build/ThatKey.app",
             homeDirectory: Self.home, homebrewTargets: []), .elsewhere)
         XCTAssertEqual(SystemInstall.location(
-            ofBundleAt: "/Users/someone/Library/Input Methods/old/YahooKeyKey2.app",
+            ofBundleAt: "/Users/someone/Library/Input Methods/old/ThatKey.app",
             homeDirectory: Self.home, homebrewTargets: []), .elsewhere)
     }
 
@@ -53,20 +53,20 @@ final class SystemInstallTests: XCTestCase {
         let caskroom = FileManager.default.temporaryDirectory
             .appendingPathComponent("SystemInstallTests-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: caskroom) }
-        let versionDir = caskroom.appendingPathComponent("yahoo-keykey-2/2.15.0")
+        let versionDir = caskroom.appendingPathComponent("thatkey/2.15.0")
         try FileManager.default.createDirectory(at: versionDir, withIntermediateDirectories: true)
         // Homebrew links Caskroom/<token>/<version>/<app> to the installed target; the target need
         // not exist for the record to count.
         try FileManager.default.createSymbolicLink(
-            atPath: versionDir.appendingPathComponent("YahooKeyKey2.app").path,
+            atPath: versionDir.appendingPathComponent("ThatKey.app").path,
             withDestinationPath: Self.userCopy)
 
-        XCTAssertEqual(SystemInstall.homebrewTargets(cask: "yahoo-keykey-2",
-                                                     appName: "YahooKeyKey2.app",
+        XCTAssertEqual(SystemInstall.homebrewTargets(cask: "thatkey",
+                                                     appName: "ThatKey.app",
                                                      caskrooms: [caskroom.path]),
                        [Self.userCopy])
-        XCTAssertEqual(SystemInstall.homebrewTargets(cask: "yahoo-keykey-2",
-                                                     appName: "YahooKeyKey2.app",
+        XCTAssertEqual(SystemInstall.homebrewTargets(cask: "thatkey",
+                                                     appName: "ThatKey.app",
                                                      caskrooms: ["/nonexistent/Caskroom"]),
                        [])
     }
@@ -151,7 +151,7 @@ final class SystemInstallTests: XCTestCase {
     // The checks that run BEFORE the script touches the disk, exercised for real: a bundle name
     // that could leave /Library/Input Methods, and a source that is not a plain folder.
     func testThePrivilegedScriptRefusesANameThatLeavesTheFolder() throws {
-        for name in ["../YahooKeyKey2.app", "a/b.app", ".hidden.app", "YahooKeyKey2", ""] {
+        for name in ["../ThatKey.app", "a/b.app", ".hidden.app", "ThatKey", ""] {
             XCTAssertEqual(try runScript(arguments: ["/nonexistent", name, "=anything"]), 64, name)
         }
     }
@@ -162,8 +162,8 @@ final class SystemInstallTests: XCTestCase {
         try FileManager.default.createSymbolicLink(atPath: link.path, withDestinationPath: "/etc")
         defer { try? FileManager.default.removeItem(at: link) }
 
-        XCTAssertEqual(try runScript(arguments: [link.path, "YahooKeyKey2.app", "=anything"]), 65)
-        XCTAssertEqual(try runScript(arguments: ["/nonexistent", "YahooKeyKey2.app", "=anything"]), 65)
+        XCTAssertEqual(try runScript(arguments: [link.path, "ThatKey.app", "=anything"]), 65)
+        XCTAssertEqual(try runScript(arguments: ["/nonexistent", "ThatKey.app", "=anything"]), 65)
     }
 
     // The whole copy, run for real as the user against a scratch folder instead of

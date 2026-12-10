@@ -91,25 +91,25 @@ final class AppMenuController {
     /// `com.dragonapp.yahoo-keykey` through v2.0.0, and this one since. The cask's `zap trash:`
     /// still lists both legacy ids, so "which id is current" is not a question to answer by
     /// retyping a literal.
-    static let releaseBundleID = "com.dragonapp.inputmethod.yahoo-keykey"
+    static let releaseBundleID = "com.thatkey.inputmethod.thatkey"
 
     /// The Homebrew cask token, or `nil` when this bundle is not the one brew installed.
     ///
-    /// KeyKey ships as the cask `yahoo-keykey-2` — the token declared by `Casks/yahoo-keykey-2.rb`
-    /// in teddychan/homebrew-tap, not inferred from the repo name. Homebrew never watches the
+    /// KeyKey ships as the cask `thatkey` — the token declared by `Casks/thatkey.rb`
+    /// in thatkey/homebrew-tap, not inferred from the repo name. Homebrew never watches the
     /// filesystem, so an IME that deletes itself leaves brew's receipt still claiming the cask is
-    /// installed and `Caskroom/yahoo-keykey-2/<version>/YahooKeyKey2.app` a dangling symlink;
-    /// `brew install --cask yahoo-keykey-2` then refuses outright — "already installed" — for an
+    /// installed and `Caskroom/thatkey/<version>/ThatKey.app` a dangling symlink;
+    /// `brew install --cask thatkey` then refuses outright — "already installed" — for an
     /// app that isn't there, pointing at nothing that would fix it. Naming the token lets the kit's
-    /// post-exit shell run `brew uninstall --cask --force yahoo-keykey-2` and clear that record.
+    /// post-exit shell run `brew uninstall --cask --force thatkey` and clear that record.
     /// The cask installs to `/Library/Input Methods/` (before 2.16.0, `~/Library/Input Methods/`)
     /// rather than `/Applications`, which changes nothing here: brew removes whatever its receipt
     /// points at.
     ///
     /// **Never a flat token.** `brew uninstall --cask` is not bundle-scoped, and
-    /// `Casks/yahoo-keykey-2.rb` carries `uninstall quit: "com.dragonapp.inputmethod.yahoo-keykey"`
+    /// `Casks/thatkey.rb` carries `uninstall quit: "com.thatkey.inputmethod.thatkey"`
     /// — so from the local Debug build, which `tools/build-debug.sh` re-ids
-    /// `…yahoo-keykey.debug` precisely so it cannot reach the installed IME's learning data or
+    /// `…thatkey.debug` precisely so it cannot reach the installed IME's learning data or
     /// updater, a flat token would quit and delete the installed IME instead.
     ///
     /// The comparison is the kit's ``UninstallConfig/caskToken(_:ifBundleIs:actual:)`` rather than
@@ -119,7 +119,7 @@ final class AppMenuController {
     /// `bundleID`, which answers the release id for the one build with no business authorising a
     /// delete. ice-2 and the sample app each shipped that bug.
     private var homebrewCaskToken: String? {
-        UninstallConfig.caskToken("yahoo-keykey-2", ifBundleIs: Self.releaseBundleID)
+        UninstallConfig.caskToken("thatkey", ifBundleIs: Self.releaseBundleID)
     }
 
     private var uninstallConfig: UninstallConfig {

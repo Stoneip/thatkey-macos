@@ -106,7 +106,7 @@ elif [ ! -d "$KIT_DIR" ]; then
 else
   # Test for .git rather than asking git: `git -C <dir>` walks UP to the first enclosing
   # repository, so on a vendor/dragon-kit that is a plain directory (an interrupted clone) every
-  # query below would be answered by yahoo-keykey-2 itself — the branch check reported THIS repo's
+  # query below would be answered by thatkey itself — the branch check reported THIS repo's
   # branch and the build went ahead against a directory holding no kit at all, failing later and
   # further away with "Could not find Package.swift".
   if [ ! -e "$KIT_DIR/.git" ]; then
@@ -233,7 +233,7 @@ else
     # refs/tags with the clone that owns it, so the fetch writes refs/tags/$DRAGONKIT_TAG into that
     # clone, and the checkout then moves the worktree's HEAD. Reproduced against the round-5 script
     # — the owning clone's tags read [v3.0.1] before the run and [v3.0.1 v3.1.0] after, the worktree
-    # left detached at v3.1.0, status 0. The layout is not contrived: ice-2 and yahoo-keykey-2 both
+    # left detached at v3.1.0, status 0. The layout is not contrived: ice-2 and thatkey both
     # keep linked worktrees inside their own repo roots.
     #
     # `-f` on .git also catches a git SUBMODULE and a --separate-git-dir checkout, which wear the

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build "Yahoo! KeyKey 2" (YahooKeyKey2.app) headlessly with swiftc, assemble the .app
+# Build "ThatKey" (ThatKey.app) headlessly with swiftc, assemble the .app
 # bundle, ad-hoc sign it.
 #
 # This is a deliberate deviation from the plan's "create the Xcode project in the IDE"
@@ -7,9 +7,9 @@
 # The artifact is identical in shape to what Xcode would produce: an LSUIElement IMK
 # host app containing the engine, data.txt, and the IMK Info.plist.
 #
-# Requires: swiftc (Xcode toolchain), codesign, plutil. Produces ./build/YahooKeyKey2.app.
+# Requires: swiftc (Xcode toolchain), codesign, plutil. Produces ./build/ThatKey.app.
 #
-# This is the RELEASE build (release.yml runs it). The local Debug build, "Yahoo KeyKey 2
+# This is the RELEASE build (release.yml runs it). The local Debug build, "ThatKey
 # Debug.app", is tools/build-debug.sh, a SwiftPM build the bot guards let a bot run; they refuse
 # this script's raw swiftc, and its helpers' git fetch/checkout and tar.
 set -euo pipefail
@@ -20,13 +20,13 @@ if [[ -n "${KEYKEY_DEBUG_ID:-}" ]]; then
   echo "error: KEYKEY_DEBUG_ID is gone; build the Debug IME with tools/build-debug.sh (or tools/run-debug.sh)" >&2
   exit 1
 fi
-APP_BUNDLE_NAME="YahooKeyKey2"
+APP_BUNDLE_NAME="ThatKey"
 APP="$BUILD/${APP_BUNDLE_NAME}.app"
 ENGINE_SRC="$ROOT/Packages/KeyKeyEngine/Sources/KeyKeyEngine"
 APP_SRC="$ROOT/App"
 MODULE_DIR="$BUILD/modules"
-EXECUTABLE_NAME="YahooKeyKey2"
-ENTITLEMENTS="$APP_SRC/YahooKeyKey2.entitlements"
+EXECUTABLE_NAME="ThatKey"
+ENTITLEMENTS="$APP_SRC/ThatKey.entitlements"
 SPARKLE_CACHE="$ROOT/build/sparkle"
 # Pinned DragonKit checkout. Cloned under vendor/ (see the adoption notes) at the tag in
 # DRAGONKIT_TAG below — that assignment is the pin, so it is not repeated here. Its SwiftPM
@@ -36,7 +36,7 @@ KIT_DIR="$ROOT/vendor/dragon-kit"
 
 SDK=$(xcrun --sdk macosx --show-sdk-path)
 # Apple Silicon only: pin the target to arm64 regardless of the build host's
-# architecture. Yahoo! KeyKey 2 does not ship an Intel (x86_64) slice. macOS 26 minimum.
+# architecture. ThatKey does not ship an Intel (x86_64) slice. macOS 26 minimum.
 TARGET="arm64-apple-macosx26.0"
 
 # Optimization. swiftc defaults to -Onone, so until now every build — including the notarized
@@ -209,13 +209,15 @@ if [ ! -f "$APP_SRC/AppIcon.icns" ]; then
 fi
 cp "$APP_SRC/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
-echo "==> Copying input-mode icons (YahooKeyKey.tiff + @2x)"
-for tiff in "$APP_SRC/YahooKeyKey.tiff" "$APP_SRC/YahooKeyKey@2x.tiff"; do
-  if [ ! -f "$tiff" ]; then
-    echo "ERROR: $(basename "$tiff") missing; run tools/make-icon.sh first" >&2
-    exit 1
-  fi
-  cp "$tiff" "$APP/Contents/Resources/"
+echo "==> Copying input-mode icons (ThatKey*.tiff)"
+for base in ThatKey ThatKey-Cangjie ThatKey-Pinyin ThatKey-Simplex ThatKey-Zhuyin; do
+  for tiff in "$APP_SRC/${base}.tiff" "$APP_SRC/${base}@2x.tiff"; do
+    if [ ! -f "$tiff" ]; then
+      echo "ERROR: $(basename "$tiff") missing; run tools/make-icon.sh first" >&2
+      exit 1
+    fi
+    cp "$tiff" "$APP/Contents/Resources/"
+  done
 done
 
 echo "==> Copying localized strings (.lproj)"

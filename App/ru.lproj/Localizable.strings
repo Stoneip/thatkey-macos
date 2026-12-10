@@ -1,10 +1,15 @@
-/* App-specific strings for Yahoo! KeyKey 2. DragonKit's own UI strings live in its own
+/* App-specific strings for ThatKey. DragonKit's own UI strings live in its own
    bundle (8 languages) and are not duplicated here. */
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "Основные";
 
 /* General pane */
+"keykey.general.typing" = "Ввод";
+"keykey.general.phrases" = "Ассоциации";
+"keykey.general.candidates" = "Кандидаты";
+"keykey.general.cangjieAndSimplex" = "Cangjie и Simplex";
+"keykey.general.zhuyinSection" = "Zhuyin";
 "keykey.general.input" = "Ввод";
 "keykey.general.outputSimplified" = "Выводить упрощённые иероглифы";
 "keykey.general.fullWidthPunctuation" = "Полноширинная пунктуация";
@@ -12,7 +17,7 @@
 "keykey.general.shiftSpaceFullWidthSpaceHint" = "Для 倉頡, 速成, 注音 и 拼音: Shift + Пробел вводит полноширинный пробел (　) шириной в один китайский иероглиф, а не действует как обычный Пробел. Всё, что вы набираете в этот момент, сначала подтверждается.";
 "keykey.general.associatedPhrases" = "Ассоциативные фразы (聯想)";
 "keykey.general.associationContinuationOnly" = "Показывать в ассоциативных фразах только продолжение";
-"keykey.general.associationContinuationOnlyHint" = "Показывать 係／心／於 вместо 關係, как в оригинальном Yahoo! KeyKey. Вводимый текст не меняется.";
+"keykey.general.associationContinuationOnlyHint" = "Показывать 係／心／於 вместо 關係, как в оригинальном KeyKey. Вводимый текст не меняется.";
 "keykey.general.associationTrigger" = "Клавиша выбора ассоциативной фразы";
 "keykey.general.associationTriggerNumber" = "Цифровая клавиша";
 "keykey.general.associationTriggerShift" = "Shift + цифра";
@@ -24,15 +29,15 @@
 "keykey.general.inputMethod" = "Метод ввода";
 "keykey.general.cangjieVersion" = "Версия Цанцзе";
 "keykey.general.cangjieV5" = "Цанцзе 5-го поколения";
-"keykey.general.cangjieV3" = "Цанцзе 3-го поколения (совместимо с Yahoo! KeyKey)";
-"keykey.general.cangjieVersionHint" = "«Цанцзе 3-го поколения» использует таблицу кодов и порядок вариантов оригинального Yahoo! KeyKey (и для 倉頡, и для 速成); изменение действует сразу.";
+"keykey.general.cangjieV3" = "Цанцзе 3-го поколения (совместимо с KeyKey)";
+"keykey.general.cangjieVersionHint" = "«Цанцзе 3-го поколения» использует таблицу кодов и порядок вариантов оригинального KeyKey (и для 倉頡, и для 速成); изменение действует сразу.";
 "keykey.general.zhuyinLayout" = "Клавиатура 注音";
 "keykey.general.zhuyinLayoutDachen" = "Стандартная (大千)";
 "keykey.general.zhuyinLayoutEten" = "倚天 (ETen)";
 "keykey.general.zhuyinLayoutHsu" = "許氏 (Hsu)";
 "keykey.general.zhuyinSmart" = "Умный выбор для 注音 (целые предложения)";
 "keykey.general.zhuyinSmartHint" = "Вводите предложение на 注音, а языковая модель подберёт иероглифы. Завершайте каждый слог клавишей тона или Пробелом для первого тона. Стрелки влево и вправо перемещают курсор. Стрелки вверх и вниз выделяют вариант, а Пробел выбирает его. Если вариант не выделен, Пробел или Return вводит предложение. Когда параметр выключен, 注音 вводит по одному иероглифу.";
-"keykey.general.zhuyinLayoutHint" = "Расположение символов 注音 на клавиатуре; изменение действует сразу. Стандартная (大千) — раскладка, напечатанная на тайваньских клавиатурах, и та, с которой поставлялся оригинальный Yahoo! KeyKey. Пробел — первый тон; когда окно вариантов открыто, клавиши 1–9 выбирают вариант. В 注音 ассоциативные фразы всегда выбираются сочетанием Shift + цифра — что бы ни было выбрано выше, — потому что цифровые клавиши там вводят 注音.";
+"keykey.general.zhuyinLayoutHint" = "Расположение символов 注音 на клавиатуре; изменение действует сразу. Стандартная (大千) — раскладка, напечатанная на тайваньских клавиатурах, и та, с которой поставлялся оригинальный KeyKey. Пробел — первый тон; когда окно вариантов открыто, клавиши 1–9 выбирают вариант. В 注音 ассоциативные фразы всегда выбираются сочетанием Shift + цифра — что бы ни было выбрано выше, — потому что цифровые клавиши там вводят 注音.";
 "keykey.general.completions" = "Показывать иероглифы, чей код начинается с набранного";
 "keykey.general.completionsHint" = "В 倉頡 и 速成 при наборе 竹 в списке появляется и 我 (竹手戈), как если бы вы набрали 竹*. Иероглифы, код которых в точности совпадает с набранным, остаются первыми, поэтому Пробел по-прежнему вводит их. Остальные доступны клавишами со стрелками или Page Down.";
 "keykey.general.strokeConfirmation" = "Подтверждать код клавишей Пробел";
@@ -40,34 +45,34 @@
 "keykey.general.ambiguousCodeSpaceHold" = "Если у кода несколько вариантов, Пробел ждёт (как в 倉頡 от Microsoft)";
 "keykey.general.ambiguousCodeSpaceHoldHint" = "В обычном 倉頡, если набранному коду соответствует больше одного иероглифа, первое нажатие Пробела не вводит первый вариант, а только оставляет окно вариантов открытым. Затем нажмите 1–9, чтобы выбрать, или Пробел ещё раз — он работает как обычно: вводит первый вариант или листает страницу, если вариантов больше чем на одну страницу. Следующий набранный радикал вводит первый вариант на экране и начинает следующий иероглиф.";
 "keykey.general.adaptiveCandidateOrder" = "Менять порядок вариантов с учётом вашего выбора";
-"keykey.general.adaptiveCandidateOrderHint" = "Для 倉頡, 速成, 注音 и ассоциативных фраз. Каждый список вариантов обучается отдельно: внутри списка чаще выбираемые варианты идут первыми, а выбранные одинаково часто сохраняют встроенный порядок. Код 倉頡 с подстановочным знаком обучается отдельно от полного кода, а то, что выучено о 聯想字詞, общее для 倉頡, 速成 и 注音. 拼音 упорядочивает варианты точно так же, как раньше. Выключите параметр, чтобы вернуть встроенный порядок — 五代 и 拼音 используют свои встроенные рейтинги, 三代 и 注音 — порядок оригинального Yahoo! KeyKey; при этом подсчёт везде приостанавливается, а уже выученное не стирается.";
+"keykey.general.adaptiveCandidateOrderHint" = "Для 倉頡, 速成, 注音 и ассоциативных фраз. Каждый список вариантов обучается отдельно: внутри списка чаще выбираемые варианты идут первыми, а выбранные одинаково часто сохраняют встроенный порядок. Код 倉頡 с подстановочным знаком обучается отдельно от полного кода, а то, что выучено о 聯想字詞, общее для 倉頡, 速成 и 注音. 拼音 упорядочивает варианты точно так же, как раньше. Выключите параметр, чтобы вернуть встроенный порядок — 五代 и 拼音 используют свои встроенные рейтинги, 三代 и 注音 — порядок оригинального KeyKey; при этом подсчёт везде приостанавливается, а уже выученное не стирается.";
 "keykey.general.language" = "Язык";
 
 /* General pane ▸ Installation (2.16.0): moving to /Library/Input Methods */
 "keykey.general.installation" = "Установка";
 "keykey.general.installForAllUsers" = "Установить для всех пользователей…";
-"keykey.general.installForAllUsersHint" = "Yahoo! KeyKey 2 продолжит работать, когда другое приложение, например 1Password, включает защищённый ввод, — macOS в этом случае делает недоступными методы ввода, установленные только для одного пользователя. Приложение переместится в /Library/Input Methods и запросит пароль администратора; каждое следующее обновление тоже будет его запрашивать.";
+"keykey.general.installForAllUsersHint" = "ThatKey продолжит работать, когда другое приложение, например 1Password, включает защищённый ввод, — macOS в этом случае делает недоступными методы ввода, установленные только для одного пользователя. Приложение переместится в /Library/Input Methods и запросит пароль администратора; каждое следующее обновление тоже будет его запрашивать.";
 "keykey.general.installedForAllUsers" = "Установлено для всех пользователей";
-"keykey.general.installedForAllUsersHint" = "Находится в /Library/Input Methods, поэтому Yahoo! KeyKey 2 продолжает работать, когда другое приложение включает защищённый ввод. Обновления запрашивают пароль администратора.";
+"keykey.general.installedForAllUsersHint" = "Находится в /Library/Input Methods, поэтому ThatKey продолжает работать, когда другое приложение включает защищённый ввод. Обновления запрашивают пароль администратора.";
 "keykey.general.installedWithHomebrew" = "Установлено через Homebrew";
-"keykey.general.installedWithHomebrewHint" = "Чтобы установить для всех пользователей и Yahoo! KeyKey 2 продолжал работать, когда другое приложение включает защищённый ввод, выполните в Терминале `brew reinstall --cask yahoo-keykey-2`.";
+"keykey.general.installedWithHomebrewHint" = "Чтобы установить для всех пользователей и ThatKey продолжал работать, когда другое приложение включает защищённый ввод, выполните в Терминале `brew reinstall --cask thatkey`.";
 "keykey.general.installConfirmTitle" = "Установить для всех пользователей?";
-"keykey.general.installConfirmMessage" = "Yahoo! KeyKey 2 запросит пароль администратора, переместится в /Library/Input Methods и перезапустится. Ваши настройки и всё, что он выучил, сохранятся.";
+"keykey.general.installConfirmMessage" = "ThatKey запросит пароль администратора, переместится в /Library/Input Methods и перезапустится. Ваши настройки и всё, что он выучил, сохранятся.";
 "keykey.general.installConfirm" = "Установить";
-"keykey.general.installPrompt" = "Yahoo! KeyKey 2 хочет установиться для всех пользователей.";
+"keykey.general.installPrompt" = "ThatKey хочет установиться для всех пользователей.";
 "keykey.general.installFailedTitle" = "Не удалось установить для всех пользователей";
 "keykey.general.installFailedMessage" = "Ничего не изменено. %@";
 "keykey.general.installOldCopyTitle" = "Установлено для всех пользователей";
 "keykey.general.installOldCopyMessage" = "Не удалось удалить старую копию в %@. Переместите её в Корзину вручную, затем выйдите из системы и войдите снова.";
-"keykey.general.installSignatureUnreadable" = "Yahoo! KeyKey 2 не удалось подтвердить собственную подпись. Переустановите его из последнего выпуска и повторите попытку.";
+"keykey.general.installSignatureUnreadable" = "ThatKey не удалось подтвердить собственную подпись. Переустановите его из последнего выпуска и повторите попытку.";
 
 /* What's New pane */
 "app.whatsNew.summary" = "Исправлены вопросительные знаки в рамках в списке кандидатов Yahoo 速成.";
 "app.whatsNew.changed1" = "При выборе 三代倉頡 метод 速成 больше не предлагает неподдерживаемые символы, которые отображались как вопросительные знаки в рамках.";
 
 /* Uninstall pane checklist */
-"keykey.uninstall.item.inputSources" = "Отключить методы ввода Yahoo! KeyKey 2 в источниках ввода";
+"keykey.uninstall.item.inputSources" = "Отключить методы ввода ThatKey в источниках ввода";
 "keykey.uninstall.item.learningAndSettings" = "Удалить данные обучения и настройки";
-"keykey.uninstall.item.trash" = "Переместить Yahoo! KeyKey 2 в Корзину";
+"keykey.uninstall.item.trash" = "Переместить ThatKey в Корзину";
 
 "keykey.backup.restoreConfirmation" = "Заменить текущие настройки этой резервной копией? Восстановленные настройки применятся сразу.";

@@ -178,9 +178,9 @@ final class UserFrequencyTests: XCTestCase {
     }
 
     func testDefaultFileURLPointsAtAppSupport() {
-        let url = UserFrequency.defaultFileURL(directory: UserFrequency.supportDirectory(named: "YahooKeyKey2"))
+        let url = UserFrequency.defaultFileURL(directory: UserFrequency.supportDirectory(named: "ThatKey"))
         XCTAssertEqual(url.lastPathComponent, "user-frequency.json")
-        XCTAssertEqual(url.deletingLastPathComponent().lastPathComponent, "YahooKeyKey2")
+        XCTAssertEqual(url.deletingLastPathComponent().lastPathComponent, "ThatKey")
     }
 
     // A local debug build passes its own directory name so it can't read, train, or (via the
@@ -191,9 +191,9 @@ final class UserFrequencyTests: XCTestCase {
     // Both names are spelled out here because neither is a default any more: the parameters were
     // required in 2.11.3 so no build can reach the release directory by simply omitting one.
     func testNamedSupportDirectoryIsDistinctFromTheReleaseDefault() {
-        let release = UserFrequency.supportDirectory(named: "YahooKeyKey2")
-        let debug = UserFrequency.supportDirectory(named: "YahooKeyKey2 Debug")
-        XCTAssertEqual(release.lastPathComponent, "YahooKeyKey2")
+        let release = UserFrequency.supportDirectory(named: "ThatKey")
+        let debug = UserFrequency.supportDirectory(named: "ThatKey Debug")
+        XCTAssertEqual(release.lastPathComponent, "ThatKey")
         XCTAssertNotEqual(release, debug)
         XCTAssertEqual(release.deletingLastPathComponent(), debug.deletingLastPathComponent())
         XCTAssertEqual(UserFrequency.defaultFileURL(directory: debug),

@@ -191,7 +191,7 @@ final class InputController: IMKInputController {
     // shared Dragon-App app-menu standard (liquid-glass-macos SKILL §5A) for an IME:
     //   1. quick-toggles zone (輸出簡體字 / 全形標點 / 聯想字詞), checkmarks reflect live prefs;
     //   2. any settings specific to the active input method (none for Cangjie/Simplex today);
-    //   3. App menu grouping (§5A) — About Yahoo! KeyKey 2 · 檢查更新… · 設定….
+    //   3. App menu grouping (§5A) — About ThatKey · 檢查更新… · 設定….
     //      Candidate-window font size (候選字大小) is no longer offered here — the coarse
     //      小/中/大 choices were superseded by the fine-grained slider in 設定….
     //      解除安裝… is no longer offered here either — a rarely-used destructive action does
@@ -298,7 +298,7 @@ final class InputController: IMKInputController {
             ]
             for item in items {
                 guard let action = selectorsByTitle[item.title] else {
-                    NSLog("YahooKeyKey: no selector for DragonAppMenu item \"\(item.title)\"; "
+                    NSLog("ThatKey: no selector for DragonAppMenu item \"\(item.title)\"; "
                           + "left on the kit's own dispatch and it may not fire")
                     menu.addItem(item)
                     continue

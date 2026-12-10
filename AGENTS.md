@@ -4,7 +4,7 @@
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues on `teddychan/yahoo-keykey-2-macos`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues are tracked in GitHub Issues on `Stoneip/thatkey-macos`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
@@ -16,7 +16,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazi
 
 ## Project rules
 
-- Keep a dot-separated `inputmethod` component in the bundle id (`com.dragonapp.inputmethod.yahoo-keykey`,
+- Keep a dot-separated `inputmethod` component in the bundle id (`com.thatkey.inputmethod.thatkey`,
   and in any future input method's id). Without it macOS never registers the bundle as an input source: it
   never appears in Input Sources, nothing is logged, and `TISRegisterInputSource` still returns `noErr`.
   v2.0.0 shipped broken this way. If the id ever has to change, change every copy in one go: `App/Info.plist`
@@ -34,8 +34,8 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazi
   Ice 2 Debug builds) so privacy grants survive rebuilds, and stops if that identity is missing. Never
   switch it to ad-hoc (`-s -`) or a new certificate, and keep the `.debug` bundle id: either change makes
   Teddy grant the Debug IME again.
-- Only the About support link in `App/AboutConfig.swift` keeps the pre-rename repo name
-  `teddychan/yahoo-keykey-2`, on purpose: DragonKit CONFORMANCE §R15 requires the support repo to equal
-  the website path `/yahoo-keykey-2/`, so leave it until DragonKit accepts the `-macos` suffix. `SUFeedURL`
-  in `App/Info.plist` uses the current name `teddychan/yahoo-keykey-2-macos`. Never create a new repo
-  named `teddychan/yahoo-keykey-2`; it would break the support link.
+- About, website, support and licences all point at the same repo (`Stoneip/thatkey-macos`):
+  no marketing site, no pre-rename repo name kept anywhere. `SUFeedURL` in `App/Info.plist` points at
+  the future `docs/thatkey/appcast.xml` in that repo; the feed does not exist yet (known TODO), so
+  do not delete the Sparkle mechanism. Upstream lineage stays in CREDITS / About (`ninjapanda/YahooKeyKey`
+  and `teddychan/yahoo-keykey-2-macos`).

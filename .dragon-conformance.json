@@ -1,5 +1,5 @@
 {
-  "app": "Yahoo! KeyKey 2",
+  "app": "ThatKey",
   "sources": ["App", "Packages"],
   "strings": ["App/**/*.lproj/Localizable.strings"],
   "pin": { "file": "tools/build-app.sh", "pattern": "DRAGONKIT_TAG=\"v([0-9.]+)\"" },

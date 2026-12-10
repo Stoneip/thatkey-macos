@@ -1,10 +1,15 @@
-/* App-specific strings for Yahoo! KeyKey 2. DragonKit's own UI strings live in its own
+/* App-specific strings for ThatKey. DragonKit's own UI strings live in its own
    bundle (8 languages) and are not duplicated here. */
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "一般";
 
 /* General pane */
+"keykey.general.typing" = "入力";
+"keykey.general.phrases" = "連想フレーズ";
+"keykey.general.candidates" = "候補";
+"keykey.general.cangjieAndSimplex" = "倉頡と速成";
+"keykey.general.zhuyinSection" = "注音";
 "keykey.general.input" = "入力";
 "keykey.general.outputSimplified" = "簡体字で出力";
 "keykey.general.fullWidthPunctuation" = "全角の句読点";
@@ -12,7 +17,7 @@
 "keykey.general.shiftSpaceFullWidthSpaceHint" = "倉頡・速成・注音・拼音に適用されます。Shift + スペースキーで、通常のスペースの代わりに漢字 1 文字分の幅の全角スペース（　）を入力します。入力中の文字は先に確定されます。";
 "keykey.general.associatedPhrases" = "連想入力（聯想）";
 "keykey.general.associationContinuationOnly" = "連想候補に続きの文字だけを表示";
-"keykey.general.associationContinuationOnlyHint" = "「關係」ではなく「係／心／於」を表示します（オリジナルの Yahoo! KeyKey と同じ）。確定される文字は変わりません。";
+"keykey.general.associationContinuationOnlyHint" = "「關係」ではなく「係／心／於」を表示します（オリジナルの KeyKey と同じ）。確定される文字は変わりません。";
 "keykey.general.associationTrigger" = "連想候補の選択キー";
 "keykey.general.associationTriggerNumber" = "数字キー";
 "keykey.general.associationTriggerShift" = "Shift + 数字";
@@ -24,15 +29,15 @@
 "keykey.general.inputMethod" = "入力方式";
 "keykey.general.cangjieVersion" = "倉頡のバージョン";
 "keykey.general.cangjieV5" = "第5世代倉頡";
-"keykey.general.cangjieV3" = "第3世代倉頡（Yahoo! KeyKey 互換）";
-"keykey.general.cangjieVersionHint" = "「第3世代倉頡」はオリジナルの Yahoo! KeyKey のコード表と候補順を使います（倉頡と速成の両方に適用）。すぐに反映されます。";
+"keykey.general.cangjieV3" = "第3世代倉頡（KeyKey 互換）";
+"keykey.general.cangjieVersionHint" = "「第3世代倉頡」はオリジナルの KeyKey のコード表と候補順を使います（倉頡と速成の両方に適用）。すぐに反映されます。";
 "keykey.general.zhuyinLayout" = "注音キーボード";
 "keykey.general.zhuyinLayoutDachen" = "標準（大千）";
 "keykey.general.zhuyinLayoutEten" = "倚天（ETen）";
 "keykey.general.zhuyinLayoutHsu" = "許氏（Hsu）";
 "keykey.general.zhuyinSmart" = "注音のスマート変換（文単位）";
 "keykey.general.zhuyinSmartHint" = "注音を文単位で入力すると、言語モデルが漢字を選びます。声調キー（第1声はスペース）で各音節を確定します。左右キーでカーソルを移動し、上下キーで候補を選び、スペースで採用します。候補を選んでいないときは、スペースまたは Return で文を確定します。オフにすると1文字ずつ入力します。";
-"keykey.general.zhuyinLayoutHint" = "注音（ㄅ半）記号のキー配置です。すぐに反映されます。「標準（大千）」は台湾のキーボードに印字されている配置で、オリジナルの Yahoo! KeyKey の初期設定でもあります。スペースキーが第1声、候補が出たら 1–9 で選びます。注音では数字キーが注音の入力に使われるため、連想語句の選択は上の設定にかかわらず常に Shift + 数字です。";
+"keykey.general.zhuyinLayoutHint" = "注音（ㄅ半）記号のキー配置です。すぐに反映されます。「標準（大千）」は台湾のキーボードに印字されている配置で、オリジナルの KeyKey の初期設定でもあります。スペースキーが第1声、候補が出たら 1–9 で選びます。注音では数字キーが注音の入力に使われるため、連想語句の選択は上の設定にかかわらず常に Shift + 数字です。";
 "keykey.general.completions" = "入力した字根で始まる文字も表示";
 "keykey.general.completionsHint" = "倉頡と速成で「竹」と打つと、「我」（竹手戈）も候補に出ます。「竹*」と打ったときと同じです。コードが入力どおりの文字は先頭のままなので、スペースキーでこれまでどおり入力できます。それ以外の文字は矢印キーか Page Down で表示します。";
 "keykey.general.strokeConfirmation" = "スペースキーでコードを確定";
@@ -40,34 +45,34 @@
 "keykey.general.ambiguousCodeSpaceHold" = "重複コードではスペースですぐ入力しない（Microsoft 倉頡式）";
 "keykey.general.ambiguousCodeSpaceHoldHint" = "通常の倉頡でコードに複数の文字が当てはまるとき、最初のスペースキーでは先頭の候補を入力せず、候補ウインドウを開いたままにします。続けて 1〜9 で選ぶか、もう一度スペースキーを押すといつもどおり動きます。先頭の候補を入力し、候補が複数ページにわたるときはページをめくります。次の字根を入力すると、表示中の先頭の候補が入力され、次の文字が始まります。";
 "keykey.general.adaptiveCandidateOrder" = "選んだ字に合わせて候補の順序を調整";
-"keykey.general.adaptiveCandidateOrderHint" = "倉頡・速成・注音と聯想字詞に適用されます。候選字リストごとに個別に学習します。同じリスト内では、確定した回数が多い候補が先に並び、回数が同じ候補は元の順序を保ちます。ワイルドカードを含む倉頡コードは完全なコードとは別に学習し、聯想字詞について学習した内容は倉頡・速成・注音で共有されます。拼音の候補の並び順は従来どおりで変わりません。オフにすると元の順序に戻ります（五代と拼音は内蔵の順位、三代と注音は本来の Yahoo! KeyKey の順序）。集計もすべて一時停止しますが、すでに学習した内容は消えません。";
+"keykey.general.adaptiveCandidateOrderHint" = "倉頡・速成・注音と聯想字詞に適用されます。候選字リストごとに個別に学習します。同じリスト内では、確定した回数が多い候補が先に並び、回数が同じ候補は元の順序を保ちます。ワイルドカードを含む倉頡コードは完全なコードとは別に学習し、聯想字詞について学習した内容は倉頡・速成・注音で共有されます。拼音の候補の並び順は従来どおりで変わりません。オフにすると元の順序に戻ります（五代と拼音は内蔵の順位、三代と注音は本来の KeyKey の順序）。集計もすべて一時停止しますが、すでに学習した内容は消えません。";
 "keykey.general.language" = "言語";
 
 /* General pane ▸ Installation (2.16.0): moving to /Library/Input Methods */
 "keykey.general.installation" = "インストール";
 "keykey.general.installForAllUsers" = "すべてのユーザ用にインストール…";
-"keykey.general.installForAllUsersHint" = "1Password などほかのアプリが「セキュア入力」をオンにすると、macOS は1人のユーザ用にインストールされた入力方式をグレイ表示にします。すべてのユーザ用にインストールすると、Yahoo! KeyKey 2 は /Library/Input Methods に移動し、そのまま使えます。管理者パスワードが必要で、以後のアップデートでも毎回求められます。";
+"keykey.general.installForAllUsersHint" = "1Password などほかのアプリが「セキュア入力」をオンにすると、macOS は1人のユーザ用にインストールされた入力方式をグレイ表示にします。すべてのユーザ用にインストールすると、ThatKey は /Library/Input Methods に移動し、そのまま使えます。管理者パスワードが必要で、以後のアップデートでも毎回求められます。";
 "keykey.general.installedForAllUsers" = "すべてのユーザ用にインストール済み";
-"keykey.general.installedForAllUsersHint" = "/Library/Input Methods にあるため、ほかのアプリがセキュア入力をオンにしても Yahoo! KeyKey 2 を使えます。アップデート時に管理者パスワードが求められます。";
+"keykey.general.installedForAllUsersHint" = "/Library/Input Methods にあるため、ほかのアプリがセキュア入力をオンにしても ThatKey を使えます。アップデート時に管理者パスワードが求められます。";
 "keykey.general.installedWithHomebrew" = "Homebrew でインストール済み";
-"keykey.general.installedWithHomebrewHint" = "すべてのユーザ用にインストールして、ほかのアプリがセキュア入力をオンにしても Yahoo! KeyKey 2 を使えるようにするには、ターミナルで `brew reinstall --cask yahoo-keykey-2` を実行してください。";
+"keykey.general.installedWithHomebrewHint" = "すべてのユーザ用にインストールして、ほかのアプリがセキュア入力をオンにしても ThatKey を使えるようにするには、ターミナルで `brew reinstall --cask thatkey` を実行してください。";
 "keykey.general.installConfirmTitle" = "すべてのユーザ用にインストールしますか？";
-"keykey.general.installConfirmMessage" = "Yahoo! KeyKey 2 は管理者パスワードを求め、/Library/Input Methods に移動してから再起動します。設定と学習した内容はそのまま残ります。";
+"keykey.general.installConfirmMessage" = "ThatKey は管理者パスワードを求め、/Library/Input Methods に移動してから再起動します。設定と学習した内容はそのまま残ります。";
 "keykey.general.installConfirm" = "インストール";
-"keykey.general.installPrompt" = "Yahoo! KeyKey 2 がすべてのユーザ用にインストールしようとしています。";
+"keykey.general.installPrompt" = "ThatKey がすべてのユーザ用にインストールしようとしています。";
 "keykey.general.installFailedTitle" = "すべてのユーザ用にインストールできませんでした";
 "keykey.general.installFailedMessage" = "何も変更されていません。%@";
 "keykey.general.installOldCopyTitle" = "すべてのユーザ用にインストールしました";
 "keykey.general.installOldCopyMessage" = "%@ にある古いコピーを削除できませんでした。ご自分でゴミ箱に入れてから、ログアウトしてもう一度ログインしてください。";
-"keykey.general.installSignatureUnreadable" = "Yahoo! KeyKey 2 は自身の署名を確認できませんでした。最新のリリースから再インストールして、もう一度お試しください。";
+"keykey.general.installSignatureUnreadable" = "ThatKey は自身の署名を確認できませんでした。最新のリリースから再インストールして、もう一度お試しください。";
 
 /* What's New pane */
 "app.whatsNew.summary" = "Yahoo 速成の候補に疑問符の四角が表示される問題を修正しました。";
 "app.whatsNew.changed1" = "三代倉頡を選択した際、速成の候補に疑問符の四角で表示される未対応の文字が出なくなりました。";
 
 /* Uninstall pane checklist */
-"keykey.uninstall.item.inputSources" = "入力ソースから Yahoo! KeyKey 2 の入力方式を無効にする";
+"keykey.uninstall.item.inputSources" = "入力ソースから ThatKey の入力方式を無効にする";
 "keykey.uninstall.item.learningAndSettings" = "学習データと環境設定を削除する";
-"keykey.uninstall.item.trash" = "Yahoo! KeyKey 2 をゴミ箱に入れる";
+"keykey.uninstall.item.trash" = "ThatKey をゴミ箱に入れる";
 
 "keykey.backup.restoreConfirmation" = "現在の設定をこのバックアップで置き換えますか？復元した設定はすぐに適用されます。";

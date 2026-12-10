@@ -13,7 +13,7 @@ OUT="${3:?missing output appcast path}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GENERATE_APPCAST="$ROOT/build/sparkle/bin/generate_appcast"
-REPO="teddychan/yahoo-keykey-2-macos"
+REPO="thatkey/thatkey-macos"
 DL_BASE="https://github.com/$REPO/releases/download"
 
 test -x "$GENERATE_APPCAST" || { echo "ERROR: run tools/fetch-sparkle.sh first" >&2; exit 1; }
@@ -40,4 +40,4 @@ if ! grep -q "sparkle:minimumSystemVersion" "$OUT"; then
 fi
 
 echo "==> Wrote appcast: $OUT"
-echo "    Copy it to the website repo at docs/yahoo-keykey-2/appcast.xml and commit."
+echo "    Copy it to the website repo at docs/thatkey/appcast.xml and commit."

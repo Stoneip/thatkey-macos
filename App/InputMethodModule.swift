@@ -5,7 +5,7 @@ import Cocoa
 // method is a single addition to that registry plus an Info.plist input mode —
 // no scattered switches.
 struct InputMethodModule {
-    // Matches the Info.plist mode-id suffix (…YahooKeyKey2.<modeSuffix>), e.g. "Cangjie".
+    // Matches the Info.plist mode-id suffix (…ThatKey.<modeSuffix>), e.g. "Cangjie".
     let modeSuffix: String
     // Human-readable name (e.g. "倉頡"); reserved for future menu/UI use.
     let displayName: String

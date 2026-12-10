@@ -1,7 +1,7 @@
 #!/bin/bash
-# Package "Yahoo! KeyKey 2" for non-App-Store distribution.
+# Package "ThatKey" for non-App-Store distribution.
 #
-# Produces a downloadable .zip containing YahooKeyKey2.app + Install.txt, which
+# Produces a downloadable .zip containing ThatKey.app + Install.txt, which
 # users copy into ~/Library/Input Methods/ and enable in System Settings. No DMG.
 #
 # This is the LOCAL packaging path. The tagged release is published by
@@ -21,18 +21,18 @@
 #                      was Developer-ID-signed, the app is notarized and stapled.
 #
 # Requires: tools/build-app.sh deps, plus codesign, xcrun (notarytool/stapler),
-# ditto, plutil. Produces ./build/YahooKeyKey2-<version>.zip, plus build/appcast.xml
+# ditto, plutil. Produces ./build/ThatKey-<version>.zip, plus build/appcast.xml
 # when DEVELOPER_ID_APP is set.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/build"
-APP="$BUILD/YahooKeyKey2.app"
-APP_NAME="YahooKeyKey2.app"
-ENTITLEMENTS="$ROOT/App/YahooKeyKey2.entitlements"
+APP="$BUILD/ThatKey.app"
+APP_NAME="ThatKey.app"
+ENTITLEMENTS="$ROOT/App/ThatKey.entitlements"
 
 # --- 1. Build the .app ------------------------------------------------------
-echo "==> Building YahooKeyKey2.app"
+echo "==> Building ThatKey.app"
 "$ROOT/tools/build-app.sh"
 
 if [ ! -d "$APP" ]; then
@@ -48,7 +48,7 @@ if [ -z "$VERSION" ]; then
 fi
 echo "==> Version: $VERSION"
 
-ZIP="$BUILD/YahooKeyKey2-$VERSION.zip"
+ZIP="$BUILD/ThatKey-$VERSION.zip"
 
 # --- 3. Code signing (optional) ---------------------------------------------
 # Track signing status for the final summary.
@@ -84,7 +84,7 @@ NOTARY_STATUS="skipped"
 if [ -n "${NOTARY_PROFILE:-}" ]; then
   if [ -n "${DEVELOPER_ID_APP:-}" ]; then
     echo "==> Notarizing with keychain profile: $NOTARY_PROFILE"
-    NOTARIZE_ZIP="$BUILD/YahooKeyKey2-notarize.zip"
+    NOTARIZE_ZIP="$BUILD/ThatKey-notarize.zip"
     rm -f "$NOTARIZE_ZIP"
     # notarytool wants an archive; ditto preserves the bundle structure.
     ditto -c -k --keepParent "$APP" "$NOTARIZE_ZIP"
@@ -106,7 +106,7 @@ fi
 # --- 5. Package: ZIP (app + Install.txt) ------------------------------------
 # Stage a clean directory holding the app and a plain-text install guide, then
 # zip its CONTENTS at the archive root. The same zip is BOTH the user download
-# and the Sparkle update payload — Sparkle locates YahooKeyKey2.app inside it,
+# and the Sparkle update payload — Sparkle locates ThatKey.app inside it,
 # the extra Install.txt is ignored. (No DMG/.pkg: the release ships the .zip only.)
 echo "==> Staging zip contents (app + Install.txt)"
 STAGE="$BUILD/zip-stage"
@@ -115,18 +115,18 @@ mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/$APP_NAME"
 
 cat > "$STAGE/Install.txt" <<EOF
-Yahoo! KeyKey 2 — Install
+ThatKey — Install
 
 Install from this zip by copying the app into your Input Methods folder:
 
-1. Copy "YahooKeyKey2.app" into your Input Methods folder:
+1. Copy "ThatKey.app" into your Input Methods folder:
        ~/Library/Input Methods/
    (Create the folder if it does not exist. No admin password needed.)
 
 2. Log out and log back in. macOS only scans input methods at login.
 
 3. Open System Settings > Keyboard > Input Sources > "+",
-   choose Traditional Chinese, and add any of the Yahoo! KeyKey 2 modes:
+   choose Traditional Chinese, and add any of the ThatKey modes:
        倉頡 (Cangjie)   速成 (Simplex)   注音 (Zhuyin)   拼音 (Pinyin)
 
    In 注音, pick the keyboard (大千 / 倚天 / 許氏) from the input-method menu
@@ -137,12 +137,12 @@ Install from this zip by copying the app into your Input Methods folder:
 
 If macOS reports the app is damaged or from an unidentified developer
 (ad-hoc / un-notarized builds only), remove the quarantine flag:
-       xattr -dr com.apple.quarantine "~/Library/Input Methods/YahooKeyKey2.app"
+       xattr -dr com.apple.quarantine "~/Library/Input Methods/ThatKey.app"
 EOF
 
 echo "==> Creating ZIP: $ZIP"
 rm -f "$ZIP"
-# No --keepParent: archive root holds YahooKeyKey2.app + Install.txt side by side.
+# No --keepParent: archive root holds ThatKey.app + Install.txt side by side.
 ditto -c -k "$STAGE" "$ZIP"
 
 rm -rf "$STAGE"
@@ -152,7 +152,7 @@ if [ -n "${DEVELOPER_ID_APP:-}" ]; then
   echo "==> Generating Sparkle appcast"
   APPCAST="$BUILD/appcast.xml"
   "$ROOT/tools/update-appcast.sh" "$ZIP" "$VERSION" "$APPCAST"
-  echo "==> Appcast ready: $APPCAST (commit to www.dragonapp.com:docs/yahoo-keykey-2/appcast.xml)"
+  echo "==> Appcast ready: $APPCAST (commit to www.dragonapp.com:docs/thatkey/appcast.xml)"
 else
   echo "==> Skipping appcast (ad-hoc build; Sparkle needs the Developer ID zip)"
 fi

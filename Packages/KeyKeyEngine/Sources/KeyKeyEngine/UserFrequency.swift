@@ -33,7 +33,7 @@ public final class UserFrequency: @unchecked Sendable {
     // debug build deleted it, which MAC-APP-RELEASE-LIFECYCLE.md forbids outright ("uninstall
     // operations must never target the public bundle from Debug").
     //
-    // 2.11.2 fixed that by threading an explicit name through from the app. It left `= "YahooKeyKey2"`
+    // 2.11.2 fixed that by threading an explicit name through from the app. It left `= "ThatKey"`
     // here, and matching defaults on `defaultFileURL(directory:)` and `init(fileURL:)` below, so the
     // chain still bottomed out on the RELEASE directory: a bare `UserFrequency()` from any build
     // reopened the installed IME's learning data, and the safe value was one omitted argument away.
@@ -65,7 +65,7 @@ public final class UserFrequency: @unchecked Sendable {
 
     private let fileURL: URL
     private let lock = NSLock()
-    private let saveQueue = DispatchQueue(label: "YahooKeyKey2.UserFrequency.save", qos: .background)
+    private let saveQueue = DispatchQueue(label: "ThatKey.UserFrequency.save", qos: .background)
     private var counts: [Character: Int]
     private var dirty = false           // a save is pending/coalescing
     private var saveScheduled = false   // a debounced save is already queued
@@ -144,7 +144,7 @@ public final class UserFrequency: @unchecked Sendable {
             // learning with no signal, and the next debounced save then overwrote the evidence.
             // Log it (file name only — the full path carries the user's home directory) and move
             // the bad file aside so it survives for diagnosis.
-            NSLog("YahooKeyKey: \(url.lastPathComponent) unreadable; starting with empty user frequency")
+            NSLog("ThatKey: \(url.lastPathComponent) unreadable; starting with empty user frequency")
             quarantine(url)
             return [:]
         }
@@ -165,7 +165,7 @@ public final class UserFrequency: @unchecked Sendable {
         do {
             try FileManager.default.moveItem(at: url, to: corrupt)
         } catch {
-            NSLog("YahooKeyKey: could not set aside the unreadable user frequency store: \(error)")
+            NSLog("ThatKey: could not set aside the unreadable user frequency store: \(error)")
         }
     }
 
@@ -179,7 +179,7 @@ public final class UserFrequency: @unchecked Sendable {
                 attributes: [.posixPermissions: 0o700])
             try data.write(to: url, options: .atomic)
         } catch {
-            NSLog("YahooKeyKey: failed to persist user frequency: \(error)")
+            NSLog("ThatKey: failed to persist user frequency: \(error)")
         }
     }
 }

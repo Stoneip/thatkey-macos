@@ -1,6 +1,6 @@
-# Releasing Yahoo! KeyKey 2
+# Releasing ThatKey
 
-This describes how to produce a downloadable build of **Yahoo! KeyKey 2** (an
+This describes how to produce a downloadable build of **ThatKey** (an
 InputMethodKit input method) for distribution **outside the Mac App Store**.
 App Store distribution is **not** used for this version.
 
@@ -14,8 +14,8 @@ the `whats_new_path` input, so a release whose What's New text never changed is 
 see the caller's comments for why that input names the `.strings` files too.
 
 **A release ships exactly one file: the `.zip`. No `.pkg`, no `.dmg`.** That `.zip`
-(`YahooKeyKey2-<version>.zip`) is the user download, the Sparkle update payload, and
-what the Homebrew cask `Casks/yahoo-keykey-2.rb` installs from.
+(`ThatKey-<version>.zip`) is the user download, the Sparkle update payload, and
+what the Homebrew cask `Casks/thatkey.rb` installs from.
 
 Two scripts still package the app **locally**, outside CI: `tools/package-release.sh`
 (builds + signs + notarizes the app and produces the same `.zip` containing the app +
@@ -144,14 +144,14 @@ env vars:
 
 `tools/package-release.sh` produces, in `build/`:
 
-- `build/YahooKeyKey2-<version>.zip` — contains `YahooKeyKey2.app` + `Install.txt`
+- `build/ThatKey-<version>.zip` — contains `ThatKey.app` + `Install.txt`
   (the user download **and** the Sparkle update payload).
 - `build/appcast.xml` — Developer ID-signed builds only (see
   [Sparkle auto-update](#sparkle-auto-update-appcast)).
 
 `tools/package-installer.sh` additionally produces:
 
-- `build/YahooKeyKey2-<version>.pkg` — a GUI installer for local use
+- `build/ThatKey-<version>.pkg` — a GUI installer for local use
   ([details below](#gui-installer-pkg-legacy-not-shipped)).
 
 Only the `.zip` belongs on a release; the `.pkg` is **not** published. Neither
@@ -181,24 +181,24 @@ who installed directly (not via Homebrew) get updates automatically.
 ### Per release (automated)
 
 The recommended path is CI: bump the version (step 1 below), commit, then push a
-`v<version>` tag to `teddychan/yahoo-keykey-2-macos`. `.github/workflows/release.yml`
+`v<version>` tag to `thatkey/thatkey-macos`. `.github/workflows/release.yml`
 (GitHub-hosted macOS runner) builds, Developer ID-signs, notarizes, staples, zips,
 uploads the `.zip` to the GitHub release, publishes the EdDSA-signed appcast to
-`docs/yahoo-keykey-2/appcast.xml` **in this repo**, and bumps the Homebrew cask.
+`docs/thatkey/appcast.xml` **in this repo**, and bumps the Homebrew cask.
 It requires these repository secrets: `DEVELOPER_ID_CERT_P12_BASE64`,
 `DEVELOPER_ID_CERT_PASSWORD`, `NOTARY_KEY_P8_BASE64`, `NOTARY_KEY_ID`,
 `NOTARY_ISSUER_ID`, `PUBLIC_RELEASE_TOKEN`, `SPARKLE_EDDSA_PRIVATE_KEY` (the same
 set used by clipmenu-2 / ice-2).
 
 The cask bump only rewrites the `version` and `sha256` lines of the tap's
-`Casks/yahoo-keykey-2.rb`, on whatever `main` holds when the job runs. So a change to the
+`Casks/thatkey.rb`, on whatever `main` holds when the job runs. So a change to the
 rest of the cask — its install target, `postflight_steps`, caveats — has to be **merged in
-teddychan/homebrew-tap before the tag is pushed**, or that release ships the old cask.
+thatkey/homebrew-tap before the tag is pushed**, or that release ships the old cask.
 (Since 2.16.0 the cask installs to `/Library/Input Methods` as root:wheel; see
 [known issue #2](../known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on).)
 
 The appcast became app-owned across 2.11.3 and 2.11.4 — the caller passes `appcast_repo:
-teddychan/yahoo-keykey-2-macos`, where it used to take the default of the marketing-site repo. A
+thatkey/thatkey-macos`, where it used to take the default of the marketing-site repo. A
 Sparkle appcast is update infrastructure, not marketing content, so it belongs in the app's
 own repository: an outage, a permission problem, or a rejected change on the marketing site
 then cannot interfere with update delivery.
@@ -233,14 +233,15 @@ If running locally instead of CI:
    (EdDSA-signed; enclosure URL → the GitHub release zip).
 3. Create the GitHub release at tag `v<version>` and upload the `.zip` — that single
    file is the entire release (first-time users download it; Sparkle updates from it).
-   It must be named `YahooKeyKey2-<version>.zip` so the appcast URL matches.
-4. **Publish the appcast:** copy `build/appcast.xml` over `docs/yahoo-keykey-2/appcast.xml`
+   It must be named `ThatKey-<version>.zip` so the appcast URL matches.
+4. **Publish the appcast:** copy `build/appcast.xml` over `docs/thatkey/appcast.xml`
    **in this repo**, commit, and push. That is the file the app reads — `App/Info.plist`'s
    `SUFeedURL` is
-   `https://raw.githubusercontent.com/teddychan/yahoo-keykey-2-macos/main/docs/yahoo-keykey-2/appcast.xml`.
+   `https://raw.githubusercontent.com/thatkey/thatkey-macos/main/docs/thatkey/appcast.xml`.
+   (TODO: that feed does not exist yet — the first ThatKey release creates it.)
    This repo is the only destination: do **not** also copy it into the website repo. That
    mirror was retired in 2.12.0 ([above](#per-release-automated)).
-5. Bump the Homebrew cask `Casks/yahoo-keykey-2.rb` in `teddychan/homebrew-tap`
+5. Bump the Homebrew cask `Casks/thatkey.rb` in `thatkey/homebrew-tap`
    (version + the `.zip` sha256; the cask installs the app from the `.zip`).
 
 ### Notes
@@ -258,13 +259,13 @@ If running locally instead of CI:
 (These belong on the download page. The GitHub Release notes are the version's CHANGELOG entry
 and nothing else.)
 
-1. Download `YahooKeyKey2-<version>.zip` from the release and unzip it.
-2. **Copy `YahooKeyKey2.app`** (from the zip) into `~/Library/Input Methods/`
+1. Download `ThatKey-<version>.zip` from the release and unzip it.
+2. **Copy `ThatKey.app`** (from the zip) into `~/Library/Input Methods/`
    (create the folder if it doesn't exist). No admin password needed.
 3. **Log out and log back in** — macOS only scans for input methods at login.
 4. Open **System Settings ▸ Keyboard ▸ Input Sources ▸ `+`**, choose
-   **Traditional Chinese**, and add **Yahoo! KeyKey 2 — Cangjie** and/or
-   **Yahoo! KeyKey 2 — Simplex**.
+   **Traditional Chinese**, and add **ThatKey — Cangjie** and/or
+   **ThatKey — Simplex**.
 5. Switch input source with **Ctrl-Space** and start typing.
 
 ---
@@ -276,7 +277,7 @@ and nothing else.)
   first time, or remove the quarantine attribute:
 
   ```sh
-  xattr -dr com.apple.quarantine ~/Library/Input\ Methods/YahooKeyKey2.app
+  xattr -dr com.apple.quarantine ~/Library/Input\ Methods/ThatKey.app
   ```
 
   A **signed + notarized** build (the recommended public release) avoids this
@@ -296,7 +297,7 @@ and nothing else.)
 
 For a native double-click experience, `tools/package-installer.sh` builds a
 **GUI `.pkg`** that drives the macOS **Installer.app** flow: it installs
-`YahooKeyKey2.app` into **`~/Library/Input Methods/`** (the **current user's
+`ThatKey.app` into **`~/Library/Input Methods/`** (the **current user's
 home — no admin password**) and ends with a **Log Out** button so the user can
 log out/in to activate the input method.
 
@@ -342,7 +343,7 @@ For a quick **local / unsigned** installer, run it with no env vars:
 
 Either way it produces, in `build/`:
 
-- `build/YahooKeyKey2-<version>.pkg` — the GUI installer.
+- `build/ThatKey-<version>.pkg` — the GUI installer.
 
 The installer resources (`distribution.xml.template`, `welcome.txt`,
 `conclusion.txt`, `postinstall`) live in `installer/`; the script materializes
@@ -353,13 +354,13 @@ version, pkg signing status, and notarization status.
 
 ### End-user experience
 
-1. **Double-click `YahooKeyKey2-<version>.pkg`** → the macOS Installer GUI opens.
+1. **Double-click `ThatKey-<version>.pkg`** → the macOS Installer GUI opens.
    (For an unsigned pkg, right-click ▸ **Open** the first time.)
 2. Click through; it installs **without** an admin password into
    **`~/Library/Input Methods/`**.
 3. At the end, click **Log Out** (then log back in) — required so macOS
    registers the new input method.
 4. Open **System Settings ▸ Keyboard ▸ Input Sources ▸ `+`**, choose
-   **Traditional Chinese**, and add **Yahoo! KeyKey 2 — Cangjie** and/or
-   **Yahoo! KeyKey 2 — Simplex**.
+   **Traditional Chinese**, and add **ThatKey — Cangjie** and/or
+   **ThatKey — Simplex**.
 5. Switch input source with **Ctrl-Space** and start typing.
