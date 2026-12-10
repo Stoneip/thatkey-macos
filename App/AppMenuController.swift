@@ -96,7 +96,7 @@ final class AppMenuController {
     /// The Homebrew cask token, or `nil` when this bundle is not the one brew installed.
     ///
     /// KeyKey ships as the cask `thatkey` — the token declared by `Casks/thatkey.rb`
-    /// in thatkey/homebrew-tap, not inferred from the repo name. Homebrew never watches the
+    /// in Stoneip/homebrew-tap, not inferred from the repo name. Homebrew never watches the
     /// filesystem, so an IME that deletes itself leaves brew's receipt still claiming the cask is
     /// installed and `Caskroom/thatkey/<version>/ThatKey.app` a dangling symlink;
     /// `brew install --cask thatkey` then refuses outright — "already installed" — for an

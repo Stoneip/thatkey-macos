@@ -178,10 +178,29 @@ who installed directly (not via Homebrew) get updates automatically.
    longer ship signed updates. (KeyKey reuses the same Sparkle signing key as
    ClipMenu 2.)
 
-### Per release (automated)
+### Current state: manual, ad-hoc signed releases
+
+ThatKey does not have a Developer ID certificate or notarization key yet, so
+`.github/workflows/release.yml` only runs on manual dispatch and **does not fire on tags**.
+The shared `dragon-release-ci` pipeline also hard-codes `teddychan/homebrew-tap` for the Homebrew
+bump, so the cask in `Stoneip/homebrew-tap` is updated by hand. Until that changes, a release is:
+
+1. Bump `CFBundleShortVersionString` / `CFBundleVersion` in `App/Info.plist`, the What's New
+   strings and `CHANGELOG.md`.
+2. `tools/package-release.sh` → `build/ThatKey-<version>.zip` (ad-hoc signed).
+3. `gh release create v<version> build/ThatKey-<version>.zip` with notes that say the build is not
+   notarized.
+4. Update `version` and `sha256` in `Casks/thatkey.rb` in `Stoneip/homebrew-tap`.
+
+The Sparkle EdDSA key pair exists: the public half is `SUPublicEDKey` in `App/Info.plist`, the
+private half is in the login keychain of the machine that generated it and in the repository
+secret `SPARKLE_EDDSA_PRIVATE_KEY`. `docs/thatkey/appcast.xml` is an empty feed, so in-app
+**檢查更新…** reports no update until a signed release publishes an appcast entry.
+
+### Per release (automated — needs the secrets below)
 
 The recommended path is CI: bump the version (step 1 below), commit, then push a
-`v<version>` tag to `thatkey/thatkey-macos`. `.github/workflows/release.yml`
+`v<version>` tag to `Stoneip/thatkey-macos`. `.github/workflows/release.yml`
 (GitHub-hosted macOS runner) builds, Developer ID-signs, notarizes, staples, zips,
 uploads the `.zip` to the GitHub release, publishes the EdDSA-signed appcast to
 `docs/thatkey/appcast.xml` **in this repo**, and bumps the Homebrew cask.
@@ -193,12 +212,12 @@ set used by clipmenu-2 / ice-2).
 The cask bump only rewrites the `version` and `sha256` lines of the tap's
 `Casks/thatkey.rb`, on whatever `main` holds when the job runs. So a change to the
 rest of the cask — its install target, `postflight_steps`, caveats — has to be **merged in
-thatkey/homebrew-tap before the tag is pushed**, or that release ships the old cask.
+Stoneip/homebrew-tap before the tag is pushed**, or that release ships the old cask.
 (Since 2.16.0 the cask installs to `/Library/Input Methods` as root:wheel; see
 [known issue #2](../known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on).)
 
 The appcast became app-owned across 2.11.3 and 2.11.4 — the caller passes `appcast_repo:
-thatkey/thatkey-macos`, where it used to take the default of the marketing-site repo. A
+Stoneip/thatkey-macos`, where it used to take the default of the marketing-site repo. A
 Sparkle appcast is update infrastructure, not marketing content, so it belongs in the app's
 own repository: an outage, a permission problem, or a rejected change on the marketing site
 then cannot interfere with update delivery.
@@ -237,11 +256,11 @@ If running locally instead of CI:
 4. **Publish the appcast:** copy `build/appcast.xml` over `docs/thatkey/appcast.xml`
    **in this repo**, commit, and push. That is the file the app reads — `App/Info.plist`'s
    `SUFeedURL` is
-   `https://raw.githubusercontent.com/thatkey/thatkey-macos/main/docs/thatkey/appcast.xml`.
+   `https://raw.githubusercontent.com/Stoneip/thatkey-macos/main/docs/thatkey/appcast.xml`.
    (TODO: that feed does not exist yet — the first ThatKey release creates it.)
    This repo is the only destination: do **not** also copy it into the website repo. That
    mirror was retired in 2.12.0 ([above](#per-release-automated)).
-5. Bump the Homebrew cask `Casks/thatkey.rb` in `thatkey/homebrew-tap`
+5. Bump the Homebrew cask `Casks/thatkey.rb` in `Stoneip/homebrew-tap`
    (version + the `.zip` sha256; the cask installs the app from the `.zip`).
 
 ### Notes

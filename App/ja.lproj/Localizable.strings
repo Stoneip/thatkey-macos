@@ -67,8 +67,10 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey は自身の署名を確認できませんでした。最新のリリースから再インストールして、もう一度お試しください。";
 
 /* What's New pane */
-"app.whatsNew.summary" = "Yahoo 速成の候補に疑問符の四角が表示される問題を修正しました。";
-"app.whatsNew.changed1" = "三代倉頡を選択した際、速成の候補に疑問符の四角で表示される未対応の文字が出なくなりました。";
+"app.whatsNew.summary" = "ThatKey 初のリリース：香港広東語の連想フレーズ、入力方式ごとのメニューバーアイコン、整理された設定画面。";
+"app.whatsNew.added1" = "連想フレーズに香港広東語のフレーズを約 1,500 件追加。倉頡と速成では 嘅・咗・啲 などの日常的な文字を先頭に表示します。";
+"app.whatsNew.added2" = "入力方式ごとに別のメニューバーアイコン（倉・速・注・拼）を用意し、Retina 対応のアプリアイコンも刷新しました。";
+"app.whatsNew.changed1" = "設定の「一般」を、入力・連想フレーズ・候補・倉頡と速成・注音のセクションに整理しました。";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "入力ソースから ThatKey の入力方式を無効にする";

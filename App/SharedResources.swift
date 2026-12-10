@@ -97,7 +97,10 @@ final class SharedResources {
             // Derive the character ranking straight from the lines WITHOUT building the full
             // LM: nothing at runtime needs the whole model, and streaming avoids the transient
             // ~55–80 MB table (lower launch peak memory + faster startup).
-            characterRank = LanguageModel.characterScores(fromLines: lines)
+            // Everyday Cantonese characters (嘅 咗 啲 …) are unranked or very low in the Mandarin
+            // model; lift them so 倉頡/速成 offer them before rare characters sharing the code.
+            characterRank = HKCharacterBoost.applying(
+                to: LanguageModel.characterScores(fromLines: lines))
             associatedPhrases = AssociatedPhrases(lines: lines,
                                                   hkPhrases: HKAssociatedPhrases.phrases)
         } else {

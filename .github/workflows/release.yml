@@ -10,10 +10,15 @@ name: Release
 #   DEVELOPER_ID_CERT_P12_BASE64, DEVELOPER_ID_CERT_PASSWORD,
 #   NOTARY_KEY_P8_BASE64, NOTARY_KEY_ID, NOTARY_ISSUER_ID,
 #   PUBLIC_RELEASE_TOKEN, SPARKLE_EDDSA_PRIVATE_KEY
+# Tag-triggered releases are OFF until the repository has the secrets listed above (a Developer ID
+# certificate and a notarytool key are required, and the shared pipeline also needs
+# PUBLIC_RELEASE_TOKEN for its Homebrew step). Until then releases are built locally with
+# tools/package-release.sh (ad-hoc signed) and attached by hand — see docs/RELEASE.md. To turn
+# tag releases back on, add the secrets and restore:
+#   push:
+#     tags:
+#       - 'v*'
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch: {}
 
 # The reusable release workflow creates the GitHub Release and uploads assets,
@@ -114,7 +119,7 @@ jobs:
       # and cross-repo is what needed PUBLIC_RELEASE_TOKEN. That secret is still required, just not
       # for the appcast: dragon-release-ci uses it for the Homebrew cask bump and the site-changelog
       # dispatch, and skips both with a warning when it is unset. So keep inheriting it.
-      appcast_repo: thatkey/thatkey-macos
+      appcast_repo: Stoneip/thatkey-macos
       release_title_prefix: 'ThatKey'
       bot_name: KeyKey Release Bot
       assert_tag_matches_plist: true

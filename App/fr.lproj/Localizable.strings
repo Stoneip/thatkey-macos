@@ -67,8 +67,10 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey n’a pas pu vérifier sa propre signature. Réinstallez-le depuis la dernière version, puis réessayez.";
 
 /* What's New pane */
-"app.whatsNew.summary" = "Correction des points d’interrogation encadrés dans les candidats Yahoo 速成.";
-"app.whatsNew.changed1" = "Avec 三代倉頡, 速成 ne propose plus les caractères non pris en charge qui apparaissaient comme des points d’interrogation encadrés.";
+"app.whatsNew.summary" = "Première version de ThatKey : expressions cantonaises de Hong Kong, icônes de barre des menus par méthode et réglages mieux rangés.";
+"app.whatsNew.added1" = "Les expressions associées (聯想字詞) comptent désormais environ 1 500 expressions cantonaises de Hong Kong, et des caractères courants comme 嘅, 咗 et 啲 passent en premier en 倉頡 et 速成.";
+"app.whatsNew.added2" = "Une icône de barre des menus distincte pour chaque méthode de saisie (倉, 速, 注 et 拼), et une icône d’app Retina plus nette.";
+"app.whatsNew.changed1" = "Réglages ▸ Général est regroupé en Saisie, Expressions associées, Candidats, Cangjie et Simplex, et Zhuyin.";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "Désactiver les méthodes de saisie de ThatKey dans les sources de saisie";

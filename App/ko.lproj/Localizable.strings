@@ -67,8 +67,10 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey가 자신의 서명을 확인할 수 없습니다. 최신 릴리스로 다시 설치한 다음 다시 시도하십시오.";
 
 /* What's New pane */
-"app.whatsNew.summary" = "Yahoo 速成 후보에 물음표 상자가 표시되는 문제를 수정했습니다.";
-"app.whatsNew.changed1" = "三代倉頡을 선택하면 速成 후보에서 물음표 상자로 표시되던 지원하지 않는 문자를 제외합니다.";
+"app.whatsNew.summary" = "ThatKey 첫 릴리스: 홍콩 광둥어 연관 구문, 입력 방식별 메뉴 막대 아이콘, 정돈된 설정 화면.";
+"app.whatsNew.added1" = "연관 구문에 홍콩 광둥어 구문 약 1,500개를 추가했고, 창힐과 속성에서 嘅·咗·啲 같은 일상 글자를 먼저 보여 줍니다.";
+"app.whatsNew.added2" = "입력 방식마다 별도의 메뉴 막대 아이콘(倉·速·注·拼)을 제공하고 Retina 앱 아이콘을 더 선명하게 바꿨습니다.";
+"app.whatsNew.changed1" = "설정 ▸ 일반을 입력, 연관 구문, 후보, 창힐과 속성, 주음 섹션으로 정리했습니다.";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "입력 소스에서 ThatKey의 입력 방식 사용 중지";

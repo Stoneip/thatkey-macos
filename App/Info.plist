@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.20.1</string>
+	<string>2.21.0</string>
 	<key>CFBundleVersion</key>
-	<string>23</string>
+	<string>24</string>
 	<key>ComponentInputModeDict</key>
 	<dict>
 		<key>tsInputMethodIconFileKey</key>
@@ -128,9 +128,9 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/thatkey/thatkey-macos/main/docs/thatkey/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/Stoneip/thatkey-macos/main/docs/thatkey/appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>p+F/ivF5bAYcmuNuCMNHcRv123A6LHFpCBagFm7Adu8=</string>
+	<string>rDKKKAqzqxRqDCb+u35xADG23bsqK5hO4t3hyJjIe/0=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 	<key>TISInputSourceID</key>

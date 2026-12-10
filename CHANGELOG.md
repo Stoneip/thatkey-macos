@@ -1,9 +1,17 @@
-# What's New in Yahoo! KeyKey 2
+# What's New in ThatKey
+
+ThatKey is a fork of [yahoo-keykey-2-macos](https://github.com/teddychan/yahoo-keykey-2-macos). Versions up to 2.20.1 below are upstream's history, listed under their original name, Yahoo! KeyKey 2.
 
 A plain-language list of changes in each version, newest first.
 
-## Unreleased
+## 2.21.0 — first ThatKey release
 
+- ThatKey is now its own project, with its own name, settings, learning data and update channel. Nothing is shared with Yahoo! KeyKey 2 (`com.thatkey.inputmethod.thatkey`).
+- Added about 1,500 Hong Kong Cantonese phrases to 聯想字詞 (associated phrases).
+- In 倉頡 and 速成 (5th-generation table), everyday Cantonese characters — 嘅 咗 啲 哋 嚟 喺 唔 冇 諗 佢 咁 嘢 啱 俾 嗰 咩 揾 攞 瞓 搵 — now come ahead of rare characters that share the same code.
+- Each input method has its own menu-bar icon (倉 / 速 / 注 / 拼), and the app icon is sharper on Retina displays.
+- Settings ▸ General is grouped into Typing, Associated phrases, Candidates, Cangjie & Simplex and Zhuyin.
+- About and CREDITS name both Yahoo! KeyKey and yahoo-keykey-2-macos.
 - Added an optional 倉頡 setting, 重碼時，空白鍵先不出字（微軟倉頡習慣）. When a code matches more than one character, the first Space keeps the candidate list open. A number key picks, a second Space works as usual (it types the first candidate, or turns the page when the matches fill more than one page), and typing the next radical (or the * wildcard) types the first candidate on screen. It stays off until you enable it.
 
 ## 2.20.1

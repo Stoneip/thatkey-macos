@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Engine bug that also exists upstream
+    url: https://github.com/teddychan/yahoo-keykey-2-macos/issues
+    about: The typing engine is shared with yahoo-keykey-2-macos; report it there too.

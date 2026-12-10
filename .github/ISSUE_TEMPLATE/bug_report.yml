@@ -1,0 +1,36 @@
+name: Bug report
+description: Something typed wrongly, a crash, or ThatKey not showing up
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [known_issues.md](https://github.com/Stoneip/thatkey-macos/blob/main/known_issues.md) first, and **log out and back in** after installing — macOS only finds new input methods at login.
+  - type: input
+    id: version
+    attributes:
+      label: ThatKey version
+      description: Settings ▸ About
+    validations: {required: true}
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations: {required: true}
+  - type: dropdown
+    id: method
+    attributes:
+      label: Input method
+      options: [倉頡 (Cangjie), 速成 (Simplex), 注音 (Zhuyin), 拼音 (Pinyin), All / not sure]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you type, what did you expect, what happened?
+    validations: {required: true}
+  - type: checkboxes
+    id: upstream
+    attributes:
+      label: Also in upstream?
+      options:
+        - label: I checked whether yahoo-keykey-2-macos behaves the same (optional)

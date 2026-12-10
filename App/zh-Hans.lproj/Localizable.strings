@@ -67,8 +67,10 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey 无法确认自己的签名。请从最新版本重新安装后再试一次。";
 
 /* What's New pane */
-"app.whatsNew.summary" = "修复 Yahoo 速成候选字显示问号方框的问题。";
-"app.whatsNew.changed1" = "选用三代仓颉时，速成不再列出会显示为问号方框的不支持字符。";
+"app.whatsNew.summary" = "ThatKey 首个版本：香港粤语联想词、各输入法专属菜单栏图标，以及更整齐的设置页。";
+"app.whatsNew.added1" = "联想词新增约 1,500 条香港粤语词语；仓颉与速成中，嘅、咗、啲等常用字会排在前面。";
+"app.whatsNew.added2" = "每个输入法有独立的菜单栏图标：仓、速、注、拼，并更新为更清晰的 Retina 应用图标。";
+"app.whatsNew.changed1" = "设置的「通用」页分成打字、联想词、候选字、仓颉与速成、注音几个区块。";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "从输入源中停用 ThatKey 的输入方式";

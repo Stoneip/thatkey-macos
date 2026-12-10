@@ -67,8 +67,10 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey could not confirm its own signature. Reinstall it from the latest release and try again.";
 
 /* What's New pane */
-"app.whatsNew.summary" = "Fixed missing characters in Yahoo 速成 candidates.";
-"app.whatsNew.changed1" = "With 三代倉頡 selected, 速成 no longer lists unsupported characters that appear as boxed question marks.";
+"app.whatsNew.summary" = "First ThatKey release: Hong Kong Cantonese phrases, per-mode menu-bar icons and a tidier Settings page.";
+"app.whatsNew.added1" = "Associated phrases (聯想字詞) now include about 1,500 Hong Kong Cantonese phrases, and everyday characters like 嘅, 咗 and 啲 come first in 倉頡 and 速成.";
+"app.whatsNew.added2" = "A separate menu-bar icon for each input method: 倉, 速, 注 and 拼, plus a sharper Retina app icon.";
+"app.whatsNew.changed1" = "Settings ▸ General is grouped into Typing, Associated phrases, Candidates, Cangjie & Simplex and Zhuyin.";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "Disable ThatKey's input methods from Input Sources";

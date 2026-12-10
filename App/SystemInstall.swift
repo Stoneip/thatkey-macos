@@ -27,7 +27,7 @@ enum SystemInstall {
     static let directory = "/Library/Input Methods"
 
     /// The Homebrew cask that installs KeyKey — the token `Casks/thatkey.rb` in
-    /// thatkey/homebrew-tap declares.
+    /// Stoneip/homebrew-tap declares.
     static let homebrewCask = "thatkey"
 
     enum Location: Equatable {
