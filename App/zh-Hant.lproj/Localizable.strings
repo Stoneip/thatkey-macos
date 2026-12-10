@@ -68,10 +68,9 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey 無法確認自己的簽署。請從最新版本重新安裝後再試一次。";
 
 /* What's New pane */
-"app.whatsNew.summary" = "ThatKey 首個版本：香港廣東話聯想詞、各輸入法專屬選單列圖示，以及更整齊的設定頁。";
-"app.whatsNew.added1" = "聯想字詞新增約 1,500 條香港廣東話詞語；倉頡與速成中，嘅、咗、啲等常用字會排在前面。";
-"app.whatsNew.added2" = "每個輸入法有獨立的選單列圖示：倉、速、注、拼，並更新為更清晰的 Retina App 圖示。";
-"app.whatsNew.changed1" = "設定的「一般」頁分成打字、聯想字詞、候選字、倉頡與速成、注音幾個區塊。";
+"app.whatsNew.summary" = "旅遊 eSIM：可在 ThatKey 的輸入法選單與設定中瀏覽並購買 ThateSIM 上網方案。";
+"app.whatsNew.added1" = "輸入法選單新增「買 eSIM…」，設定新增 eSIM 分頁：選擇目的地與天數，再到瀏覽器的 thatesim.com 購買。";
+"app.whatsNew.added2" = "ThatKey 只會在 eSIM 分頁開啟時載入公開的方案列表，不處理付款或登入，也不會讀取你輸入的內容。";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "從輸入來源中停用 ThatKey 的輸入方式";

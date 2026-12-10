@@ -68,10 +68,9 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey n’a pas pu vérifier sa propre signature. Réinstallez-le depuis la dernière version, puis réessayez.";
 
 /* What's New pane */
-"app.whatsNew.summary" = "Première version de ThatKey : expressions cantonaises de Hong Kong, icônes de barre des menus par méthode et réglages mieux rangés.";
-"app.whatsNew.added1" = "Les expressions associées (聯想字詞) comptent désormais environ 1 500 expressions cantonaises de Hong Kong, et des caractères courants comme 嘅, 咗 et 啲 passent en premier en 倉頡 et 速成.";
-"app.whatsNew.added2" = "Une icône de barre des menus distincte pour chaque méthode de saisie (倉, 速, 注 et 拼), et une icône d’app Retina plus nette.";
-"app.whatsNew.changed1" = "Réglages ▸ Général est regroupé en Saisie, Expressions associées, Candidats, Cangjie et Simplex, et Zhuyin.";
+"app.whatsNew.summary" = "eSIM de voyage : consultez et achetez les forfaits data ThateSIM depuis le menu de saisie et les Réglages de ThatKey.";
+"app.whatsNew.added1" = "Nouveau « Acheter une eSIM… » dans le menu de saisie et un onglet eSIM dans les Réglages : choisissez destination et durée, puis achetez sur thatesim.com dans votre navigateur.";
+"app.whatsNew.added2" = "ThatKey ne charge la liste publique des forfaits que lorsque l’onglet eSIM est ouvert. Il ne gère jamais paiement ni connexion et ne lit jamais ce que vous saisissez.";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "Désactiver les méthodes de saisie de ThatKey dans les sources de saisie";

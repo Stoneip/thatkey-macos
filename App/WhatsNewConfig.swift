@@ -6,7 +6,7 @@ import DragonKit
 // binary isn't. That makes the entries and the date the only things to keep in sync with
 // CHANGELOG.md on release.
 //
-// Keys are the fleet's stable set (app.whatsNew.summary, .added1, .changed1, …), not named after
+// Keys are the fleet's stable set (app.whatsNew.summary, .added1, .added2, …), not named after
 // this release's content — a release just overwrites the same keys' text in every locale's .strings
 // file rather than adding new ones and stranding the last release's.
 enum WhatsNewConfig {
@@ -19,9 +19,6 @@ enum WhatsNewConfig {
                 ChangeSection(kind: .added, entries: [
                     L("app.whatsNew.added1"),
                     L("app.whatsNew.added2"),
-                ]),
-                ChangeSection(kind: .changed, entries: [
-                    L("app.whatsNew.changed1"),
                 ]),
             ]
         )

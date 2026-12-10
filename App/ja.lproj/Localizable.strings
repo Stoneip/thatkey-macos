@@ -68,10 +68,9 @@
 "keykey.general.installSignatureUnreadable" = "ThatKey は自身の署名を確認できませんでした。最新のリリースから再インストールして、もう一度お試しください。";
 
 /* What's New pane */
-"app.whatsNew.summary" = "ThatKey 初のリリース：香港広東語の連想フレーズ、入力方式ごとのメニューバーアイコン、整理された設定画面。";
-"app.whatsNew.added1" = "連想フレーズに香港広東語のフレーズを約 1,500 件追加。倉頡と速成では 嘅・咗・啲 などの日常的な文字を先頭に表示します。";
-"app.whatsNew.added2" = "入力方式ごとに別のメニューバーアイコン（倉・速・注・拼）を用意し、Retina 対応のアプリアイコンも刷新しました。";
-"app.whatsNew.changed1" = "設定の「一般」を、入力・連想フレーズ・候補・倉頡と速成・注音のセクションに整理しました。";
+"app.whatsNew.summary" = "旅行用 eSIM：ThatKey の入力メニューと設定から、ThateSIM のデータプランを見て購入できます。";
+"app.whatsNew.added1" = "入力メニューに「eSIM を購入…」、設定に eSIM タブを追加。目的地と日数を選び、ブラウザの thatesim.com で購入します。";
+"app.whatsNew.added2" = "ThatKey は eSIM タブを開いている間だけ公開プラン一覧を読み込みます。支払いやサインインは扱わず、入力内容も読み取りません。";
 
 /* Uninstall pane checklist */
 "keykey.uninstall.item.inputSources" = "入力ソースから ThatKey の入力方式を無効にする";

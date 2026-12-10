@@ -4,7 +4,7 @@ ThatKey is a fork of [yahoo-keykey-2-macos](https://github.com/teddychan/yahoo-k
 
 A plain-language list of changes in each version, newest first.
 
-## Unreleased
+## 2.22.0
 
 - Added a Travel eSIM tab. Choose 買 eSIM… in the input menu (or Settings ▸ eSIM) to browse ThateSIM data plans by destination and trip length, then buy in your browser on thatesim.com. ThatKey only fetches the public plan list while that tab is open; it never handles payment or login, and never reads what you type.
 
