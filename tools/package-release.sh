@@ -143,7 +143,11 @@ EOF
 echo "==> Creating ZIP: $ZIP"
 rm -f "$ZIP"
 # No --keepParent: archive root holds ThatKey.app + Install.txt side by side.
-ditto -c -k "$STAGE" "$ZIP"
+# Strip extended attributes and archive without them (--norsrc --noextattr): otherwise ditto
+# writes AppleDouble "._B" / "._Current" entries next to Sparkle's symlinks, and a plain `unzip`
+# (or Homebrew) extracts them as real files, which breaks the app's code-signature seal.
+xattr -cr "$STAGE"
+ditto -c -k --norsrc --noextattr "$STAGE" "$ZIP"
 
 rm -rf "$STAGE"
 

@@ -13,7 +13,7 @@ version parse turned a `workflow_dispatch` on a branch into version `main`) and 
 the `whats_new_path` input, so a release whose What's New text never changed is rejected —
 see the caller's comments for why that input names the `.strings` files too.
 
-**A release ships exactly one file: the `.zip`. No `.pkg`, no `.dmg`.** That `.zip`
+**A release ships the `.zip` (and, for ThatKey, the double-click `.dmg`).** No `.pkg`. That `.zip`
 (`ThatKey-<version>.zip`) is the user download, the Sparkle update payload, and
 what the Homebrew cask `Casks/thatkey.rb` installs from.
 
@@ -187,9 +187,13 @@ bump, so the cask in `Stoneip/homebrew-tap` is updated by hand. Until that chang
 
 1. Bump `CFBundleShortVersionString` / `CFBundleVersion` in `App/Info.plist`, the What's New
    strings and `CHANGELOG.md`.
-2. `tools/package-release.sh` → `build/ThatKey-<version>.zip` (ad-hoc signed).
-3. `gh release create v<version> build/ThatKey-<version>.zip` with notes that say the build is not
-   notarized.
+2. `tools/package-release.sh` → `build/ThatKey-<version>.zip` (ad-hoc signed), and
+   `tools/package-dmg.sh` → `build/ThatKey-<version>.dmg`. The disk image holds a double-click
+   `Install ThatKey.command` (source: `installer/dmg/`) that installs the hidden `.ThatKey.app`
+   and clears the quarantine flag; Finder is scripted to style its window, so run it from a
+   logged-in desktop session, not over SSH or CI.
+3. `gh release create v<version> build/ThatKey-<version>.dmg build/ThatKey-<version>.zip` with
+   notes that say the build is not notarized (right-click ▸ Open on first launch of the installer).
 4. Update `version` and `sha256` in `Casks/thatkey.rb` in `Stoneip/homebrew-tap`.
 
 The Sparkle EdDSA key pair exists: the public half is `SUPublicEDKey` in `App/Info.plist`, the

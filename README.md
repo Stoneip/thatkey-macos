@@ -55,14 +55,27 @@ well. The full list of ThatKey-specific changes is in
 - **macOS 26 Tahoe** or later
 - A Mac with **Apple Silicon** — there is no Intel version
 - Release builds are currently **ad-hoc signed and not notarized** (a Developer ID certificate
-  is not set up yet). macOS blocks a downloaded copy until you remove the quarantine flag —
-  the Install steps below show the one command. Building from source avoids this.
+  is not set up yet). The **disk image installer** clears macOS's download quarantine flag for
+  you; if you install another way, the steps below show the one command. Building from source
+  also avoids it.
 
 ## Install
 
 > [!IMPORTANT]
 > Whichever way you install, **log out and back in afterwards**. macOS only looks for new input
 > methods when you log in — this is the most common reason KeyKey seems not to work.
+
+### Disk image (easiest)
+
+1. Download `ThatKey-<version>.dmg` from the
+   [latest release](https://github.com/Stoneip/thatkey-macos/releases/latest) and open it.
+2. Double-click **Install ThatKey**. If macOS says it cannot verify the file (the build is not
+   notarized yet), **right-click it ▸ Open ▸ Open** once.
+3. Enter your password when asked — ThatKey is installed for all users in
+   `/Library/Input Methods`, which keeps it working under secure input. Decline the password
+   prompt and it installs just for you in `~/Library/Input Methods` instead.
+4. **Log out and back in** (the installer offers to do it), then add the input source — steps 4
+   and 5 under [Manual](#manual).
 
 ### Homebrew
 
@@ -103,12 +116,15 @@ Not showing up? See
 
 ### Update
 
-- **In-app:** open the input menu from the menu bar and choose **檢查更新…**
+- **Disk image:** download the newest `.dmg` and run **Install ThatKey** again — it replaces the
+  installed copy.
+- **In-app 檢查更新…** is wired to ThatKey's own update feed, but no release has been published
+  to it yet (releases are manual for now), so for the moment update with one of the other ways.
 - **Homebrew:** `brew upgrade --cask thatkey`. A copy Homebrew installed before 2.16.0
   stays in `~/Library/Input Methods` until you run `brew reinstall --cask thatkey` once,
   which moves it to `/Library/Input Methods`.
 - **Manual:** download the newest `.zip` and replace the app in `~/Library/Input Methods`.
-  Installed for all users? Update with **檢查更新…** instead — copying the zip's app into
+  Installed for all users? Use the disk image or Homebrew instead — copying the zip's app into
   `~/Library/Input Methods`, as its `Install.txt` says, would leave a second copy.
 
 Log out and back in afterwards, so macOS reloads the input method. Installed for all users, each
@@ -302,9 +318,10 @@ and the root `Package.swift`) and installs a separate
 **ThatKey Debug** input method with its own bundle id, so it never collides with an
 installed release copy. It reports the **target version** — the release being developed toward —
 so a fix for 2.13.0 builds as `v2.13.1 Debug` and no modified code ever wears a released number.
-See [Versioning convention](docs/RELEASE.md#versioning-convention). Signed release builds come
-from [`.github/workflows/release.yml`](.github/workflows/release.yml) on a `v*` tag — see
-[docs/RELEASE.md](docs/RELEASE.md).
+See [Versioning convention](docs/RELEASE.md#versioning-convention). Releases are currently
+built by hand (`tools/package-dmg.sh` and `tools/package-release.sh`); the Developer ID
+pipeline in [`.github/workflows/release.yml`](.github/workflows/release.yml) is parked until a
+certificate exists — see [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Tests
 

@@ -12,6 +12,7 @@ A plain-language list of changes in each version, newest first.
 - Each input method has its own menu-bar icon (倉 / 速 / 注 / 拼), and the app icon is sharper on Retina displays.
 - Settings ▸ General is grouped into Typing, Associated phrases, Candidates, Cangjie & Simplex and Zhuyin.
 - About and CREDITS name both Yahoo! KeyKey and yahoo-keykey-2-macos.
+- Added a double-click disk image installer (`ThatKey-<version>.dmg`).
 - Added an optional 倉頡 setting, 重碼時，空白鍵先不出字（微軟倉頡習慣）. When a code matches more than one character, the first Space keeps the candidate list open. A number key picks, a second Space works as usual (it types the first candidate, or turns the page when the matches fill more than one page), and typing the next radical (or the * wildcard) types the first candidate on screen. It stays off until you enable it.
 
 ## 2.20.1
