@@ -66,17 +66,15 @@ well. The full list of ThatKey-specific changes is in
 
 ### Homebrew
 
-> [!NOTE]
-> The Homebrew tap does not exist yet — this is a TODO placeholder, not a working cask.
-
 ```sh
 brew install --cask stoneip/tap/thatkey
 ```
 
-<!-- TODO: create Stoneip/homebrew-tap and wire the release workflow's cask bump to it. -->
-Once the tap is live, the cask installs for all users, in `/Library/Input Methods`, so
-Homebrew asks for your password — that is what keeps ThatKey working when another app turns
-on secure input (see [known issue #2](known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on)).
+The cask lives in [Stoneip/homebrew-tap](https://github.com/Stoneip/homebrew-tap) and installs for
+all users, in `/Library/Input Methods`, so Homebrew asks for your password — that is what keeps
+ThatKey working when another app turns on secure input (see
+[known issue #2](known_issues.md#2-倉頡-is-greyed-out-and-will-not-turn-on)). It also clears the
+quarantine flag, because the build is not notarized yet.
 
 ### Manual
 
