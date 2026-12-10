@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "Основные";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "Ввод";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "Переместить ThatKey в Корзину";
 
 "keykey.backup.restoreConfirmation" = "Заменить текущие настройки этой резервной копией? Восстановленные настройки применятся сразу.";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "Купить eSIM…";
+"keykey.esim.section" = "eSIM для поездок";
+"keykey.esim.intro" = "Выберите направление и посмотрите тарифы eSIM от ThateSIM для поездки. Оплата завершается на thatesim.com в вашем браузере.";
+"keykey.esim.privacy" = "ThatKey загружает публичный список тарифов только пока открыта эта вкладка. Он никогда не читает то, что вы вводите, а оплата и вход выполняются на thatesim.com, а не в ThatKey.";
+"keykey.esim.destination" = "Направление";
+"keykey.esim.search" = "Поиск направления";
+"keykey.esim.choose" = "Выберите направление…";
+"keykey.esim.noMatches" = "Подходящих направлений нет.";
+"keykey.esim.plans" = "Тарифы";
+"keykey.esim.loading" = "Загрузка…";
+"keykey.esim.loadFailed" = "Не удалось загрузить список. Проверьте подключение и повторите попытку.";
+"keykey.esim.retry" = "Повторить";
+"keykey.esim.noPlans" = "Для этого направления сейчас нет тарифов.";
+"keykey.esim.buy" = "Купить…";
+"keykey.esim.days" = "%d дн.";
+"keykey.esim.buyHint" = "Цены указаны в HKD; при оплате отображается ваша местная валюта. Кнопка «Купить…» открывает thatesim.com в браузере: войдите через Google и оплатите. QR-код eSIM появится после оплаты — отсканируйте его на телефоне, который возьмёте в поездку.";
+"keykey.esim.browse" = "Все направления на thatesim.com";
+"keykey.esim.duration" = "Срок";
+"keykey.esim.duration.any" = "Любой";
+"keykey.esim.duration.upTo3" = "1–3 дн.";
+"keykey.esim.duration.4to7" = "4–7 дн.";
+"keykey.esim.duration.8to15" = "8–15 дн.";
+"keykey.esim.duration.16plus" = "16+ дн.";
+"keykey.esim.showMore" = "Показать ещё (ещё %d)";

@@ -42,6 +42,7 @@ well. The full list of ThatKey-specific changes is in
 - [Requirements](#requirements)
 - [Install](#install)
 - [Features](#features)
+- [Privacy](#privacy)
 - [Input methods](#input-methods)
 - [Troubleshooting](#troubleshooting)
 - [Building from source](#building-from-source)
@@ -182,7 +183,22 @@ rm -rf ~/Library/HTTPStorages/com.thatkey.inputmethod.thatkey
   full-width space (　) in all four input methods.
 - **Backup and restore** — save your settings to a folder from **設定…** and bring them back
   later, handy when setting up a new Mac.
+- **Travel eSIM (optional)** — choose **買 eSIM…** in the input menu (or Settings ▸ eSIM) to
+  browse [ThateSIM](https://thatesim.com) data plans by destination and trip length. **Buy…**
+  opens thatesim.com in your browser, where you sign in and pay; ThatKey never handles a
+  payment or login. See [Privacy](#privacy).
 - **Free and open source** — MIT licensed, built from this repository.
+
+### Privacy
+
+An input method sees everything you type, so ThatKey keeps its network use to the minimum:
+
+- Typing, candidates and your learning data never leave your Mac. There is no analytics or
+  telemetry, and no background network traffic.
+- The only requests ThatKey makes are to Sparkle's update feed (when you check for updates) and,
+  only while **Settings ▸ eSIM** is open, to thatesim.com's public plan list. Those requests carry
+  no cookies, account or device identifier, and nothing you have typed.
+- Buying an eSIM happens entirely in your browser on thatesim.com.
 
 > [!NOTE]
 > ThatKey is not affiliated with, or endorsed by, Yahoo. It is an independent project

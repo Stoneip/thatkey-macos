@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "General";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "Typing";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "Move ThatKey to the Trash";
 
 "keykey.backup.restoreConfirmation" = "Replace your current settings with this backup? The restored settings apply immediately.";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "Buy eSIM…";
+"keykey.esim.section" = "Travel eSIM";
+"keykey.esim.intro" = "Buy a data eSIM for your trip from ThateSIM. Pick a destination here, then finish payment on thatesim.com in your browser.";
+"keykey.esim.privacy" = "ThatKey only downloads the public plan list while this tab is open. It never reads what you type, and payment and sign-in happen on thatesim.com, not in ThatKey.";
+"keykey.esim.destination" = "Destination";
+"keykey.esim.search" = "Search destinations";
+"keykey.esim.choose" = "Choose a destination…";
+"keykey.esim.noMatches" = "No matching destinations.";
+"keykey.esim.plans" = "Plans";
+"keykey.esim.loading" = "Loading…";
+"keykey.esim.loadFailed" = "Couldn't load the list. Check your connection and try again.";
+"keykey.esim.retry" = "Try Again";
+"keykey.esim.noPlans" = "No plans are available for this destination right now.";
+"keykey.esim.buy" = "Buy…";
+"keykey.esim.days" = "%d days";
+"keykey.esim.buyHint" = "Prices are in HKD; checkout shows your local currency. “Buy…” opens thatesim.com in your browser, where you sign in with Google and pay. The eSIM QR code appears after payment: scan it on the phone you will travel with.";
+"keykey.esim.browse" = "Browse all destinations on thatesim.com";
+"keykey.esim.duration" = "Duration";
+"keykey.esim.duration.any" = "Any length";
+"keykey.esim.duration.upTo3" = "1–3 days";
+"keykey.esim.duration.4to7" = "4–7 days";
+"keykey.esim.duration.8to15" = "8–15 days";
+"keykey.esim.duration.16plus" = "16+ days";
+"keykey.esim.showMore" = "Show more (%d more)";

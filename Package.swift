@@ -46,7 +46,7 @@ let package = Package(
                 "main.swift", "InputController.swift", "KeyEventPolicy.swift", "SharedResources.swift",
                 "InputEngine.swift", "InputMethodModule.swift", "CandidateWindow.swift", "Preferences.swift",
                 "SettingsModel.swift", "GeneralPane.swift", "AboutConfig.swift", "WhatsNewConfig.swift",
-                "AppMenuController.swift", "SystemInstall.swift",
+                "AppMenuController.swift", "SystemInstall.swift", "ESimCatalog.swift", "ESimPane.swift",
             ],
             linkerSettings: [
                 .linkedFramework("InputMethodKit"),

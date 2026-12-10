@@ -8,7 +8,7 @@ import DragonKitUpdates
 // showing the window, so About opens About, Updates opens Updates, etc. Uninstall has no menu
 // entry point by design (see DragonAppMenu) — its pane is reached from the sidebar.
 //
-// Sidebar order (host-owned): General → Sync & Backup → What's New → Updates → About →
+// Sidebar order (host-owned): General → eSIM → Sync & Backup → What's New → Updates → About →
 // Uninstall. No Permissions pane (KeyKey uses no Accessibility/Input-Monitoring). No Quit /
 // launch-at-login (an IME is system-managed).
 @MainActor
@@ -45,6 +45,7 @@ final class AppMenuController {
     private var settingsPanes: [AnySettingsPane] {
         [
             AnySettingsPane(GeneralPane(model: model)),
+            AnySettingsPane(ESimPane()),
             AnySettingsPane(BackupSettingsPane(config: backupConfig)),
             AnySettingsPane(WhatsNewSettingsPane(content: WhatsNewConfig.content)),
             AnySettingsPane(UpdatesSettingsPane(updater: updater)),
@@ -149,6 +150,13 @@ final class AppMenuController {
 
     func openSettings() {
         selection.paneID = "general"
+        model.syncFromPreferences()
+        settingsController.show()
+    }
+
+    /// The input menu's 「買 eSIM…」: opens Settings straight on the eSIM tab (ThateSIM plans).
+    func openESim() {
+        selection.paneID = "esim"
         model.syncFromPreferences()
         settingsController.show()
     }

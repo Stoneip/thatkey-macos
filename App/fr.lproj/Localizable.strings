@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "Général";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "Saisie";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "Placer ThatKey dans la corbeille";
 
 "keykey.backup.restoreConfirmation" = "Remplacer vos réglages actuels par cette sauvegarde ? Les réglages restaurés s’appliquent immédiatement.";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "Acheter une eSIM…";
+"keykey.esim.section" = "eSIM de voyage";
+"keykey.esim.intro" = "Découvrez les eSIM data de ThateSIM pour votre voyage. Choisissez une destination ici, puis terminez le paiement sur thatesim.com dans votre navigateur.";
+"keykey.esim.privacy" = "ThatKey ne télécharge la liste publique des forfaits que lorsque cet onglet est ouvert. Il ne lit jamais ce que vous saisissez, et le paiement et la connexion se font sur thatesim.com, pas dans ThatKey.";
+"keykey.esim.destination" = "Destination";
+"keykey.esim.search" = "Rechercher une destination";
+"keykey.esim.choose" = "Choisir une destination…";
+"keykey.esim.noMatches" = "Aucune destination correspondante.";
+"keykey.esim.plans" = "Forfaits";
+"keykey.esim.loading" = "Chargement…";
+"keykey.esim.loadFailed" = "Impossible de charger la liste. Vérifiez votre connexion et réessayez.";
+"keykey.esim.retry" = "Réessayer";
+"keykey.esim.noPlans" = "Aucun forfait n’est disponible pour cette destination pour le moment.";
+"keykey.esim.buy" = "Acheter…";
+"keykey.esim.days" = "%d jours";
+"keykey.esim.buyHint" = "Les prix sont affichés en HKD ; le paiement affiche votre devise locale. « Acheter… » ouvre thatesim.com dans votre navigateur, où vous vous connectez avec Google et payez. Le QR code de l’eSIM s’affiche après le paiement : scannez-le avec le téléphone que vous emporterez.";
+"keykey.esim.browse" = "Voir toutes les destinations sur thatesim.com";
+"keykey.esim.duration" = "Durée";
+"keykey.esim.duration.any" = "Toutes";
+"keykey.esim.duration.upTo3" = "1–3 jours";
+"keykey.esim.duration.4to7" = "4–7 jours";
+"keykey.esim.duration.8to15" = "8–15 jours";
+"keykey.esim.duration.16plus" = "16 jours et +";
+"keykey.esim.showMore" = "Afficher plus (%d de plus)";

@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "General";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "Escritura";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "Mover ThatKey a la Papelera";
 
 "keykey.backup.restoreConfirmation" = "¿Quieres sustituir los ajustes actuales por esta copia de seguridad? Los ajustes restaurados se aplican de inmediato.";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "Comprar eSIM…";
+"keykey.esim.section" = "eSIM de viaje";
+"keykey.esim.intro" = "Consulta las eSIM de datos de ThateSIM para tu viaje. Elige un destino aquí y termina el pago en thatesim.com, en tu navegador.";
+"keykey.esim.privacy" = "ThatKey solo descarga la lista pública de planes mientras esta pestaña está abierta. Nunca lee lo que escribes, y el pago y el inicio de sesión se hacen en thatesim.com, no en ThatKey.";
+"keykey.esim.destination" = "Destino";
+"keykey.esim.search" = "Buscar destinos";
+"keykey.esim.choose" = "Elige un destino…";
+"keykey.esim.noMatches" = "No hay destinos que coincidan.";
+"keykey.esim.plans" = "Planes";
+"keykey.esim.loading" = "Cargando…";
+"keykey.esim.loadFailed" = "No se pudo cargar la lista. Comprueba tu conexión e inténtalo de nuevo.";
+"keykey.esim.retry" = "Reintentar";
+"keykey.esim.noPlans" = "No hay planes disponibles para este destino ahora mismo.";
+"keykey.esim.buy" = "Comprar…";
+"keykey.esim.days" = "%d días";
+"keykey.esim.buyHint" = "Los precios se muestran en HKD; al pagar verás tu moneda local. «Comprar…» abre thatesim.com en tu navegador, donde inicias sesión con Google y pagas. El código QR de la eSIM aparece tras el pago: escanéalo con el teléfono que llevarás de viaje.";
+"keykey.esim.browse" = "Ver todos los destinos en thatesim.com";
+"keykey.esim.duration" = "Duración";
+"keykey.esim.duration.any" = "Cualquiera";
+"keykey.esim.duration.upTo3" = "1–3 días";
+"keykey.esim.duration.4to7" = "4–7 días";
+"keykey.esim.duration.8to15" = "8–15 días";
+"keykey.esim.duration.16plus" = "16+ días";
+"keykey.esim.showMore" = "Mostrar más (%d más)";

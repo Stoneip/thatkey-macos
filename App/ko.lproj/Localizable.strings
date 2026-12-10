@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "일반";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "입력";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "ThatKey를 휴지통으로 이동";
 
 "keykey.backup.restoreConfirmation" = "현재 설정을 이 백업으로 바꾸시겠습니까? 복원한 설정은 즉시 적용됩니다.";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "eSIM 구매…";
+"keykey.esim.section" = "여행용 eSIM";
+"keykey.esim.intro" = "목적지를 선택해 ThateSIM의 여행용 데이터 eSIM을 확인하세요. 결제는 브라우저에서 thatesim.com으로 진행됩니다.";
+"keykey.esim.privacy" = "ThatKey는 이 탭이 열려 있는 동안에만 공개된 요금제 목록을 내려받습니다. 입력한 내용을 읽지 않으며, 결제와 로그인은 ThatKey가 아닌 thatesim.com에서 이루어집니다.";
+"keykey.esim.destination" = "목적지";
+"keykey.esim.search" = "목적지 검색";
+"keykey.esim.choose" = "목적지 선택…";
+"keykey.esim.noMatches" = "일치하는 목적지가 없습니다.";
+"keykey.esim.plans" = "요금제";
+"keykey.esim.loading" = "불러오는 중…";
+"keykey.esim.loadFailed" = "목록을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.";
+"keykey.esim.retry" = "다시 시도";
+"keykey.esim.noPlans" = "이 목적지에는 지금 이용할 수 있는 요금제가 없습니다.";
+"keykey.esim.buy" = "구매…";
+"keykey.esim.days" = "%d일";
+"keykey.esim.buyHint" = "가격은 홍콩 달러로 표시되며, 결제 화면에서는 거주 지역의 통화로 표시됩니다. “구매…”를 누르면 브라우저에서 thatesim.com이 열리고 Google로 로그인해 결제합니다. 결제 후 eSIM QR 코드가 표시되면 여행에 가져갈 휴대폰으로 스캔하세요.";
+"keykey.esim.browse" = "thatesim.com에서 모든 목적지 보기";
+"keykey.esim.duration" = "기간";
+"keykey.esim.duration.any" = "전체";
+"keykey.esim.duration.upTo3" = "1–3일";
+"keykey.esim.duration.4to7" = "4–7일";
+"keykey.esim.duration.8to15" = "8–15일";
+"keykey.esim.duration.16plus" = "16일 이상";
+"keykey.esim.showMore" = "더 보기 (%d개 더)";

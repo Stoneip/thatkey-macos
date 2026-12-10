@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "一般";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "入力";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "ThatKey をゴミ箱に入れる";
 
 "keykey.backup.restoreConfirmation" = "現在の設定をこのバックアップで置き換えますか？復元した設定はすぐに適用されます。";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "eSIM を購入…";
+"keykey.esim.section" = "旅行用 eSIM";
+"keykey.esim.intro" = "ThateSIM の旅行用データ eSIM を、目的地を選んで確認できます。お支払いはブラウザで thatesim.com にて行います。";
+"keykey.esim.privacy" = "ThatKey は、このタブを開いている間だけ公開プラン一覧をダウンロードします。入力内容を読み取ることはなく、お支払いとサインインは ThatKey ではなく thatesim.com で行われます。";
+"keykey.esim.destination" = "目的地";
+"keykey.esim.search" = "目的地を検索";
+"keykey.esim.choose" = "目的地を選択…";
+"keykey.esim.noMatches" = "一致する目的地がありません。";
+"keykey.esim.plans" = "プラン";
+"keykey.esim.loading" = "読み込み中…";
+"keykey.esim.loadFailed" = "一覧を読み込めませんでした。接続を確認してもう一度お試しください。";
+"keykey.esim.retry" = "再試行";
+"keykey.esim.noPlans" = "この目的地のプランは現在ありません。";
+"keykey.esim.buy" = "購入…";
+"keykey.esim.days" = "%d 日";
+"keykey.esim.buyHint" = "価格は香港ドル表示で、決済画面ではお住まいの地域の通貨で表示されます。「購入…」を押すとブラウザで thatesim.com が開き、Google でサインインして支払います。支払い後に eSIM の QR コードが表示されるので、旅行に持っていくスマートフォンで読み取ってください。";
+"keykey.esim.browse" = "thatesim.com ですべての目的地を見る";
+"keykey.esim.duration" = "日数";
+"keykey.esim.duration.any" = "指定なし";
+"keykey.esim.duration.upTo3" = "1〜3日";
+"keykey.esim.duration.4to7" = "4〜7日";
+"keykey.esim.duration.8to15" = "8〜15日";
+"keykey.esim.duration.16plus" = "16日以上";
+"keykey.esim.showMore" = "さらに表示（残り %d 件）";

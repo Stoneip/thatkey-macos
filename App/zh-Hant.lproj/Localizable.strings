@@ -3,6 +3,7 @@
 
 /* Sidebar pane title (General). Other panes use DragonKit's built-in titles. */
 "keykey.pane.general" = "一般";
+"keykey.pane.esim" = "eSIM";
 
 /* General pane */
 "keykey.general.typing" = "打字";
@@ -78,3 +79,29 @@
 "keykey.uninstall.item.trash" = "將 ThatKey 移到垃圾桶";
 
 "keykey.backup.restoreConfirmation" = "要以此備份取代目前的設定嗎？還原的設定會立即套用。";
+
+/* eSIM tab (ThateSIM) */
+"keykey.esim.menu" = "買 eSIM…";
+"keykey.esim.section" = "旅遊 eSIM";
+"keykey.esim.intro" = "在 ThatKey 選擇目的地，瀏覽 ThateSIM 的旅遊上網 eSIM 方案，再於瀏覽器完成付款。";
+"keykey.esim.privacy" = "ThatKey 只會在你開啟此分頁時下載公開的方案列表，絕不會讀取你輸入的內容。付款與登入都在 thatesim.com 完成，不經過 ThatKey。";
+"keykey.esim.destination" = "目的地";
+"keykey.esim.search" = "搜尋目的地";
+"keykey.esim.choose" = "選擇目的地…";
+"keykey.esim.noMatches" = "找不到相符的目的地。";
+"keykey.esim.plans" = "方案";
+"keykey.esim.loading" = "載入中…";
+"keykey.esim.loadFailed" = "無法載入列表，請檢查網路連線後再試。";
+"keykey.esim.retry" = "重試";
+"keykey.esim.noPlans" = "此目的地目前沒有可用方案。";
+"keykey.esim.buy" = "購買…";
+"keykey.esim.days" = "%d 天";
+"keykey.esim.buyHint" = "價格以港幣顯示，結帳時會顯示你所在地區的貨幣。按「購買…」會在瀏覽器開啟 thatesim.com，以 Google 登入並付款；付款後會顯示 eSIM QR code，請用出發時攜帶的手機掃描。";
+"keykey.esim.browse" = "在 thatesim.com 瀏覽所有目的地";
+"keykey.esim.duration" = "天數";
+"keykey.esim.duration.any" = "不限";
+"keykey.esim.duration.upTo3" = "1–3 天";
+"keykey.esim.duration.4to7" = "4–7 天";
+"keykey.esim.duration.8to15" = "8–15 天";
+"keykey.esim.duration.16plus" = "16 天以上";
+"keykey.esim.showMore" = "顯示更多（還有 %d 個）";

@@ -237,6 +237,18 @@ final class InputController: IMKInputController {
             }
         }
 
+        // 3a. eSIM entry (ThateSIM travel data plans). Opens Settings ▸ eSIM; nothing is fetched
+        // until the user is on that tab, and purchase happens on thatesim.com in the browser.
+        // Top-level and re-pointed at a controller selector for the same IMK-dispatch reason as
+        // the app items below.
+        menu.addItem(.separator())
+        // L() is main-actor; IMK calls menu() on the main thread (see the note on the app items).
+        let esimTitle = MainActor.assumeIsolated { L("keykey.esim.menu") }
+        let esim = NSMenuItem(title: esimTitle, action: #selector(openESim), keyEquivalent: "")
+        esim.target = self
+        esim.image = NSImage(systemSymbolName: "simcard", accessibilityDescription: nil)
+        menu.addItem(esim)
+
         // 3. App menu grouping (§5A): About · Check for updates · Settings.
         // Sourced from the shared DragonAppMenu — the one source of truth for the app-item
         // order, naming, and icons, so the Dragon apps can't drift the way hand-rolled NSMenus
@@ -373,6 +385,10 @@ final class InputController: IMKInputController {
     // to reach the (main-actor) shared settings window controller is safe.
     @objc private func checkForUpdates() {
         MainActor.assumeIsolated { AppMenuController.shared.checkForUpdates() }
+    }
+
+    @objc private func openESim() {
+        MainActor.assumeIsolated { AppMenuController.shared.openESim() }
     }
 
     @objc private func openAbout() {
